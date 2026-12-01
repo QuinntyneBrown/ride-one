@@ -18,6 +18,13 @@ number, and come back to beat it.
 The frontend is the product: an Angular app that talks to the bike over Web Bluetooth in Chrome or
 Edge, and finishes a ride on the device without a network.
 
+<p align="center">
+  <img src="docs/readme/ride-dark.gif" alt="Telo Ride 1 in dark mode: pairing the simulated bike, choosing Ibiza Sunset Strip on The Class, the flyover and countdown, riding the course, the finish banner and Class Done" width="640">
+</p>
+
+<sub>A ride against the simulated bike (<code>?simulate</code>) in dark mode at 1194 × 834; the middle of the
+20-minute class is sped up.</sub>
+
 ## Contents
 
 - [The ride](#the-ride)
