@@ -1,10 +1,9 @@
 // Acceptance test
-// Traces to: L2-177 AC1, AC2
+// Traces to: L2-177 AC1, AC2, AC3
 // Description: the course on a low-power tablet stays within its budgets. At the heaviest of its five steps, wherever
 // the clock has put the rider, a frame sends the GPU no more than 120,000 triangles in no more than 140 draw calls,
 // and makes no shadow map; the map carries no texture; the model is no more than 3 MB gzipped and the music no more
-// than 4 MB. The course is drawn in software, once, in the smallest landscape window. (AC3's steps are proved by
-// world/src/frame-budget.spec.ts.)
+// than 4 MB. The course is drawn in software, once, in the smallest landscape window.
 //
 // Given the course at its heaviest step, when frames are drawn at 25 places from the grid to the finish, then none
 // exceeds 120,000 triangles or 140 draw calls, and no shadow map is made.
@@ -21,6 +20,30 @@ import { IbizaFlyoverPage } from './pages/ibiza-flyover.page';
 import { expect, test } from './fixtures/test';
 
 const MEGABYTE = 1024 * 1024;
+
+test.describe('Automatic course detail', () => {
+  test.use({ deviceScaleFactor: 1.5 });
+  // Given a 60 Hz display, when the ride gets only one frame per 22 ms, then resolution drops
+  // one step every 90 running intervals. A pause before them must cost no frames.
+  test('Ibiza lowers resolution when running below 60 fps (L2-177 AC3)', async ({
+    page,
+    bluetooth,
+  }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 844, height: 390 });
+    const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+    await courseDrawnOnPausedClock(page, ride, 30);
+    await page.clock.runFor(48);
+    expect(await ride.courseResolution()).toBeCloseTo(1, 2);
+    await ride.pause.click();
+    await page.clock.runFor(3000);
+    await ride.resume.click();
+    await page.clock.runFor(16 * 96);
+    expect(await ride.courseResolution(), 'the pause costs no running frames').toBeCloseTo(1.5, 2);
+    for (let i = 0; i < 96; i++) await page.clock.fastForward(22);
+    expect(await ride.courseResolution()).toBeCloseTo(1, 2);
+  });
+});
 
 test('a frame anywhere on the course is within 120,000 triangles and 140 draw calls, with no shadow map (L2-177 AC1)', async ({
   page,

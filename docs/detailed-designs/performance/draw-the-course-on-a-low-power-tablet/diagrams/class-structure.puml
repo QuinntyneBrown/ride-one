@@ -25,8 +25,8 @@ class FrameBudget {
 
 class "frame-budget.ts" as fb <<constants>> {
   JUDGED_FRAMES = 90
-  AT_PACE = 1.1
-  TOO_SLOW = 1.6
+  TARGET_PERIOD = 1000 / 60
+  JITTER = 0.5
 }
 
 class FrameScheduler <<service>> {
@@ -43,12 +43,11 @@ class ThreeCourseRenderer {
   -tier: number
   -budget: FrameBudget
   -period: number | null
-  -lastFrameAt: number | null
   -pinned: boolean
   +setFramePeriod(ms: number): void
   +pauseBudget(): void
   +resize(width, height, pixelRatio): void
-  -judge(): void
+  -judge(intervalMs: number): void
   -step(by: number): void
   -choose(): void
   -warm(renderer): void

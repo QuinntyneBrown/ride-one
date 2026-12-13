@@ -327,3 +327,5 @@ At the top of the stroke the shoe travels towards the front wheel.
 **The first beat.** Given the rider approaches one of the 17 efforts, when they see the start of the climb, then a fan of luminous bars rises over the road, with warm and cool light on a dark arch. Successive ribs lead into the effort. The centre of the road stays clear.
 
 **The last light.** Given the final straight, when the rider reaches the last seconds of the class, then a gold and coral sunburst frames the horizon, luminous ribbons sweep towards it, spectators cheer from the sides and coloured confetti flutters in the opening. The finish banner and roll-out keep their timing.
+
+**Class Ride · Ibiza at lower resolution.** Given the course in `pages/class-ride/ibiza-view.svg`, when the display misses frames, then the same view fills the box at a lower resolution. The rider keeps the same stroke, the effort gates stay in place and the readouts stay sharp. A pause holds the picture at its current resolution.

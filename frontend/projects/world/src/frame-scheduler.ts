@@ -13,8 +13,8 @@ interface Measure {
 @Injectable({ providedIn: 'root' })
 export class FrameScheduler {
   private readonly document = inject(DOCUMENT);
-  private readonly _now = signal(performance.now());
-  /** The time of the latest frame while the loop runs. */
+  private readonly _now = signal<number | null>(null);
+  /** The latest running tick, null before each loop starts. */
   readonly now = this._now.asReadonly();
 
   private readonly draws = new Set<() => void>();
@@ -37,7 +37,7 @@ export class FrameScheduler {
     return () => {
       if (stopped) return;
       stopped = true;
-      this.loops--;
+      if (--this.loops === 0) this._now.set(null);
     };
   }
 

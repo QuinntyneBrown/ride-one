@@ -1,13 +1,10 @@
-/** Frames judged before a step, and how their average time must compare with the display's frame period (L2-177 AC3). */
+/** Only distinct animation ticks during a running ride count toward the window (L2-177 AC3). */
 const JUDGED_FRAMES = 90;
-const TOO_SLOW = 1.6;
-const AT_PACE = 1.1;
+const TARGET_PERIOD = 1000 / 60;
+/** Allow half a refresh of clock jitter over the whole window. */
+const JITTER = 0.5;
 
-/**
- * Which of the course's steps to draw at, from what the frames cost. Every 90 frames it judges their average against
- * the display's frame period: within 1.1 of it, a step up; over 1.6 of it, a step down (to the lowest at the least)
- * and no step up after.
- */
+/** Raise detail at display pace. Two missed target refreshes cost one step and rule out further increases. */
 export class FrameBudget {
   tier: number;
   private settled = false;
@@ -25,15 +22,20 @@ export class FrameBudget {
   frame(ms: number, period: number): number {
     this.spent += ms;
     if (++this.judged < JUDGED_FRAMES) return 0;
-    const average = this.spent / this.judged;
+    const spent = this.spent;
+    const target = Math.max(TARGET_PERIOD, period);
     this.restart();
-    if (average > period * TOO_SLOW) {
+    if (spent >= (JUDGED_FRAMES + 2 - JITTER) * target) {
       this.settled = true;
       if (this.tier > 0) {
         this.tier--;
         return -1;
       }
-    } else if (!this.settled && average <= period * AT_PACE && this.tier < this.steps - 1) {
+    } else if (
+      !this.settled &&
+      spent <= (JUDGED_FRAMES + JITTER) * period &&
+      this.tier < this.steps - 1
+    ) {
       this.tier++;
       return 1;
     }

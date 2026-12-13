@@ -1,17 +1,16 @@
 // Unit test
 // Traces to: L2-177 AC3
-// Description: the course is judged on 90 frames at a time against the display's frame period: an average within 1.1
-// of it steps up a step of the five, an average over 1.6 of it steps down (to the lowest at the least) and never up
-// again, and anything between holds. A step is taken once per 90 frames.
+// A window of 90 intervals can raise detail at display pace. Missing two target refreshes
+// costs a step, and a lost step cannot be regained in the same ride.
 import { FrameBudget } from './frame-budget';
 
-const PERIOD = 16;
+const PERIOD = 1000 / 60;
 
 /** Judges `frames` frames of `cost` ms each, and returns each step the budget took. */
-function run(budget: FrameBudget, frames: number, cost: number): number[] {
+function run(budget: FrameBudget, frames: number, cost: number, period = PERIOD): number[] {
   const steps: number[] = [];
   for (let frame = 0; frame < frames; frame++) {
-    const step = budget.frame(cost, PERIOD);
+    const step = budget.frame(cost, period);
     if (step !== 0) steps.push(step);
   }
   return steps;
@@ -31,15 +30,30 @@ describe('FrameBudget', () => {
     expect(budget.tier).toBe(4);
   });
 
-  it('steps up at an average of 1.1 of the period, and holds above it', () => {
-    expect(run(new FrameBudget(5, 1), 90, PERIOD * 1.1)).toEqual([1]);
-    expect(run(new FrameBudget(5, 1), 90, PERIOD * 1.2)).toEqual([]);
+  it.each([1.1, 1.2, 1.5])('steps down when each frame takes %s refreshes at 60 Hz', (factor) => {
+    const budget = new FrameBudget(5, 2);
+    expect(run(budget, 90 * 3, PERIOD * factor)).toEqual([-1, -1]);
+    expect(budget.tier).toBe(0);
   });
 
-  it('holds between 1.1 and 1.6 of the period', () => {
+  it.each([
+    [0, 1],
+    [1, 0],
+    [2, -1],
+  ])('judges a 60 Hz window with %i missed refreshes', (missed, step) => {
+    const budget = new FrameBudget(5, 1);
+    expect(run(budget, 89, PERIOD)).toEqual([]);
+    expect(budget.frame((1 + missed) * PERIOD, PERIOD)).toBe(step);
+  });
+
+  it('holds at 80 fps on a 120 Hz screen and steps down at 55 fps', () => {
     const budget = new FrameBudget(5, 2);
-    expect(run(budget, 90 * 3, PERIOD * 1.5)).toEqual([]);
-    expect(budget.tier).toBe(2);
+    expect(run(budget, 90, 1000 / 80, 1000 / 120)).toEqual([]);
+    expect(run(budget, 90, 1000 / 55, 1000 / 120)).toEqual([-1]);
+  });
+
+  it('can raise detail at 30 fps on a 30 Hz screen', () => {
+    expect(run(new FrameBudget(5, 1), 90, 1000 / 30, 1000 / 30)).toEqual([1]);
   });
 
   it('steps down over 1.6 of the period, to the lowest at the least, and steps up no more', () => {
@@ -57,7 +71,7 @@ describe('FrameBudget', () => {
       const step = budget.frame(frame === 0 ? 400 : 10, PERIOD);
       if (step !== 0) steps.push(step);
     }
-    // One 400 ms frame among 89 of 10 ms averages 14.3 ms: within 1.1 of the period.
+    // One 400 ms frame among 89 of 10 ms averages 14.3 ms: faster than display pace.
     expect(steps).toEqual([1]);
   });
 

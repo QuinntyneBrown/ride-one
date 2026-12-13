@@ -23,10 +23,17 @@ export class SceneDriver {
 
   constructor(private readonly renderer: CourseRenderer) {}
 
+  /** The next display tick starts a new interval after the screen changes or the tab returns. */
+  hold(): void {
+    this.last = null;
+  }
+
   /** Draws the frame at `now` (ms); the rider and the pedals move only while the ride runs (L2-174 AC5). */
-  frame(now: number, input: SceneInput): void {
-    const dt = this.last === null ? 0 : Math.min(Math.max((now - this.last) / 1000, 0), MAX_STEP);
-    this.last = now;
+  frame(now: number | null, input: SceneInput): void {
+    const tick = input.running ? now : null;
+    const intervalMs = this.last === null || tick === null ? 0 : Math.max(0, tick - this.last);
+    this.last = tick;
+    const dt = Math.min(intervalMs / 1000, MAX_STEP);
     if (input.running) {
       const turns = (Math.max(0, input.cadenceRpm ?? 0) * dt) / 60;
       this.crank = (this.crank + turns * 2 * Math.PI) % (2 * Math.PI);
@@ -37,11 +44,14 @@ export class SceneDriver {
     if (this.time === null) this.time = input.elapsed;
     else if (input.running) this.time += dt;
     this.time = Math.min(Math.max(this.time, input.elapsed), input.elapsed + 1);
-    this.renderer.draw({
-      time: this.time,
-      crank: this.crank,
-      reducedMotion: input.reducedMotion,
-      flyover: input.flyover ?? null,
-    });
+    this.renderer.draw(
+      {
+        time: this.time,
+        crank: this.crank,
+        reducedMotion: input.reducedMotion,
+        flyover: input.flyover ?? null,
+      },
+      intervalMs,
+    );
   }
 }

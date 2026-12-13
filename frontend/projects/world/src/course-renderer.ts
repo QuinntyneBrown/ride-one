@@ -256,7 +256,6 @@ export class ThreeCourseRenderer implements CourseRenderer {
   /** Judges the frames and says when the tier steps (frame-budget.ts); it starts where the tier does. */
   private readonly budget = new FrameBudget(TIERS.length, START);
   private period: number | null = null;
-  private lastFrameAt: number | null = null;
   /** The share of the flyover's flight flown, or `null` when the chase camera draws the ride (L2-179 AC2). */
   private flyover: number | null = null;
   private readonly flying: FlyoverCamera = { metres: 0, behind: 0, above: 0, ahead: 0 };
@@ -352,7 +351,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.camera.updateProjectionMatrix();
   }
 
-  draw(frame: CourseFrame): void {
+  draw(frame: CourseFrame, intervalMs: number): void {
     const { renderer, course, you } = this;
     if (!renderer || !course || !you) return;
     // The class is ridden by its clock: the clock's second places the rider (L2-174 AC2).
@@ -379,18 +378,16 @@ export class ThreeCourseRenderer implements CourseRenderer {
     if (this.rain) this.rain.mesh.visible = !frame.reducedMotion;
     if (!frame.reducedMotion) this.animate(frame.time);
     this.render();
-    this.judge();
+    this.judge(intervalMs);
   }
 
   setFramePeriod(ms: number): void {
     this.period = ms;
-    this.lastFrameAt = null;
     this.budget.restart();
   }
 
   pauseBudget(): void {
     this.period = null;
-    this.lastFrameAt = null;
   }
 
   dispose(): void {
@@ -889,12 +886,9 @@ export class ThreeCourseRenderer implements CourseRenderer {
   }
 
   /** Steps the tier down when the judged frames ran slower than the display allows, and up while they keep its pace. */
-  private judge(): void {
-    const now = performance.now();
-    const last = this.lastFrameAt;
-    this.lastFrameAt = now;
-    if (this.pinned || this.period === null || last === null) return;
-    const step = this.budget.frame(now - last, this.period);
+  private judge(intervalMs: number): void {
+    if (this.pinned || this.period === null || intervalMs === 0) return;
+    const step = this.budget.frame(intervalMs, this.period);
     if (step !== 0) this.step(step);
   }
 

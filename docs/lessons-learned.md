@@ -344,6 +344,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** The detailed crowd brought the busiest approach to 129,948 triangles. Reusing the imported geometry bounds also drew far too many distant objects.
 - **New lesson.** Recompute bounds from the unpacked mesh, extend only the confetti bound for drift and cull the articulated spectators in short sections. That brought the peak in the same sample down to 93,388 triangles.
 
+### Ibiza · Running frame intervals (2026-12-13)
+
+- **Applied from earlier.** L41 exposed a false positive. A ride that already dropped to the lowest step on a pause passed a check of slow frames alone. Checking the intervening smooth window made it fail for the right reason.
+- **What slowed it down.** The animation loop kept a timestamp across stops. After a pause, 60 rpm advanced the crank a quarter turn on the first tick. Time measured after drawing also counted repeat draws for bike readings.
+- **New lesson.** Use the interval between distinct running ticks for both motion and the detail decision. Give the budget the full interval even when the stroke is capped after a hitch. A 1.5 pixel ratio makes the upward and downward steps visible in the same acceptance check.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on

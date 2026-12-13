@@ -31,15 +31,15 @@ gpu --> sched : Their times
 sched --> scene : The frame period, snapped to a common refresh rate
 scene -> renderer : start(...), then setFramePeriod(period)
 note over renderer : The first frame is drawn at step 1:\n1 device pixel a CSS pixel, no bloom (L2-177 AC3)
-loop each frame drawn
+loop each distinct running frame after the first
   renderer -> gpu : Render
   renderer -> budget : frame(ms since the last frame, period)
   alt fewer than 90 frames judged
     budget --> renderer : 0
-  else average within 1.1 of the period, and never stepped down
+  else within 90.5 display periods, and never stepped down
     budget --> renderer : +1
     renderer -> renderer : step(+1): 1.5, then 1.5 with bloom, then 2 with bloom
-  else average over 1.6 of the period
+  else at least 91.5 target periods (60 Hz or display rate if lower)
     budget -> budget : settled = true: no step up after this
     budget --> renderer : -1, or 0 at the lowest step (0.75)
     renderer -> renderer : step(-1)

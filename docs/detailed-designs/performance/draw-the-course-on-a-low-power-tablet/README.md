@@ -27,7 +27,7 @@ Local terms:
 - **device pixels a CSS pixel**: the canvas's resolution against its size on the page
 - **bloom**: soft glow drawn over the neon, the bulbs and the sun in a second pass
 - **frame period**: time between two frames of the display, 16.7 ms at 60 Hz
-- **judged frames**: the 90 frames whose average time decides a step
+- **judged frames**: the 90 running intervals whose total time decides a step
 - **fineness**: how many triangles the rider's body is made of; its file holds two
 - **chunk**: one piece of the map along the road, drawn only while it is near the camera
 - **reference tablet**: the 11-inch tablet in landscape (1194 × 834) the budgets are set for
@@ -110,11 +110,17 @@ renderer applies them.
   median interval, leaving out the first and any over 100 ms, snapped to the nearest of 30, 48,
   50, 60, 75, 90, 120, 144, 165 and 240 Hz; 60 Hz with fewer than 10 usable intervals.
 - **`FrameBudget`** (built by slice 37.7, `world/src/frame-budget.ts`, with unit tests). A pure
-  class the renderer asks once a frame with the time since the last frame. Every 90 frames it
-  compares their average with the frame period. An average within 1.1 of the period steps up. An
-  average over 1.6 of it steps down, to step 0 at the least, and sets `settled`, after which the
-  budget steps up no more.
-- **`ThreeCourseRenderer.judge()` and `step(by)`** (exist). `judge` runs after each `draw`; it
+  class that sums 90 intervals between distinct running animation timestamps. The target period
+  is the larger of the measured period and 1000/60 ms. Within 90.5 measured periods it may
+  step up. At 91.5 target periods or more it steps down once to a minimum of step 0, then
+  stays at or below that step. The half period allows for jitter. On a 60 Hz display a single
+  missed refresh holds the step and two reduce it. At 120 Hz, 80 frames a second holds.
+- **Running time.** `FrameScheduler.now` is null before the first tick and when the loop
+  stops. The driver forgets the last tick while the display is measured again.
+  `SceneDriver` starts the stroke from the next tick, with no turns
+  added for the gap. It passes the running interval alongside the frame. A held frame clears
+  the last timestamp and a repeated draw at one timestamp adds no interval.
+- **`ThreeCourseRenderer.judge(intervalMs)` and `step(by)`** (exist). `judge` runs after each `draw`; it
   judges nothing while a step is pinned, while no period is set, or on the first frame after a
   pause. `step` changes the step, resizes to the new pixel ratio and calls `SunShadow.detail`. The
   bloom pipeline is built once and used only at the steps that have it.
@@ -183,7 +189,7 @@ requirement cited beside it.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-177` | `L1-022` | At any place on the course, a frame shall send the GPU no more than 120,000 triangles in no more than 140 draw calls, with no shadow map and no texture on the map. The course's model shall be no more than 3 MB gzipped as served, and the music no more than 4 MB. When a ride in Ibiza opens, the course shall first be drawn at 1 device pixel a CSS pixel with no bloom; given 90 frames that average within 1.1 of the display's frame period, it shall step up through 1.5, 1.5 with bloom and 2 with bloom; given 90 frames that average over 1.6 of it, it shall step down (to 0.75 at the least) and shall step up no more. In a ride in Ibiza on the reference tablet, the readouts shall stay within `L2-134` and no frame of the interface shall take longer than 100 ms (`L2-136` AC3). Over a full 20:00 ride in Ibiza, the page's memory shall grow by at most 50 MB from the first minute to the last (`L2-138` AC1). When the rider is made, their body shall have the finer of its file's two finenesses (5,684 triangles) on the three highest of the five steps and the coarser (1,530) on the two lowest, and their helmet, shoes and bike shall be made more coarsely at each step below the highest: the same shape, kit and colours in fewer triangles. |
+| `L2-177` | `L1-022` | At any place on the course, a frame shall send the GPU no more than 120,000 triangles in no more than 140 draw calls, with no shadow map and no texture on the map. The course's model shall be no more than 3 MB gzipped as served, and the music no more than 4 MB. When a ride in Ibiza opens, the course shall first be drawn at 1 device pixel a CSS pixel with no bloom; over 90 distinct running intervals it may step up within 90.5 display periods and shall step down at 91.5 target periods or more, to 0.75 at the least, with no later step up. The target is 60 frames a second or the display rate if lower. Paused and hidden time is excluded. In a ride in Ibiza on the reference tablet, the readouts shall stay within `L2-134` and no frame of the interface shall take longer than 100 ms (`L2-136` AC3). Over a full 20:00 ride in Ibiza, the page's memory shall grow by at most 50 MB from the first minute to the last (`L2-138` AC1). When the rider is made, their body shall have the finer of its file's two finenesses (5,684 triangles) on the three highest of the five steps and the coarser (1,530) on the two lowest, and their helmet, shoes and bike shall be made more coarsely at each step below the highest: the same shape, kit and colours in fewer triangles. |
 
 ## Diagrams
 
@@ -219,8 +225,9 @@ to the test-only hook.
 
 ### Behaviour: step the quality by measured frames
 
-The ride opens at step 1. After each 90 frames the budget compares their average with the display's
-frame period: at pace, one step up; too slow, one step down and no step up after.
+The ride opens at step 1. Given a 60 Hz screen, when 90 running intervals take 22 ms each,
+the next picture uses step 0. Given a pause during a smooth ride, when the rider resumes, the
+first tick adds no time and the next 90 intervals at display pace can still raise detail.
 
 ![Sequence diagram for stepping the quality by measured frames](diagrams/sequence-step-the-quality.png)
 
