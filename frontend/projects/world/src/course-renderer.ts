@@ -52,7 +52,7 @@ import { colourLightMap, lampLightMap } from './lamp-light-map';
 import { skyMaterial } from './sky-material';
 import { arcadeMaterial } from './arcade-material';
 import { pineMaterial, landMaterial } from './headland-material';
-import { palmMaterial } from './palm-material';
+import { palmMaterial, shadeMaterial } from './palm-material';
 import { type Rain, rain } from './rain';
 import { RiderBatch } from './rider-batch';
 import { RiderBody } from './rider-body';
@@ -95,6 +95,7 @@ const DRAW_DISTANCE: Readonly<Record<string, number>> = {
   Beams: 460,
   Leaves: 210,
   Palms: 205,
+  Shade: 86,
   Pines: 370,
   Arcades: 245,
   Confetti: 300,
@@ -453,6 +454,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
       Solid: new MeshLambertMaterial(lit),
       Leaves: new MeshLambertMaterial({ ...lit, side: DoubleSide }),
       Palms: palmMaterial(),
+      Shade: shadeMaterial(),
       Sea: new MeshLambertMaterial(lit),
       Conillera: new MeshLambertMaterial({ ...lit, emissive: 0x835878, fog: false }),
       Glow: new MeshBasicMaterial(glow),

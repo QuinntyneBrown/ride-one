@@ -321,3 +321,5 @@ At the top of the stroke the shoe travels towards the front wheel.
 **Pine groves and limestone.** Given the open stretch beside the bay, when the rider approaches the climb, then pine groves break up the inland skyline and layers of pale rock and scrub run down the cliff to the sea.
 
 **Flowered arcades.** Given the beach clubs at dusk, when the rider passes the terraces, then flowering vines trail over whitewashed arches, lit windows and shaded balconies. The corner signs show a sunset.
+
+**Dappled promenade.** Given the sun crosses the road, when the rider passes the avenue, then soft palm shadows fall away from the sun across the kerbs, lanes and patterned promenade. A blue mosaic follows the warm stone paving on each side.

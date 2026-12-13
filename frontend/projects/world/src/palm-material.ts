@@ -1,7 +1,22 @@
 // The trunk and the three layers of the crown share one draw per stretch of road.
 // Blender lays out a frond along U, with its midrib at V=0 and its edges at ±1.
-import { abs, float, fract, fwidth, max, mix, smoothstep, step, uv, vertexColor } from 'three/tsl';
-import { DoubleSide, MeshLambertNodeMaterial } from 'three/webgpu';
+import {
+  atan,
+  positionView,
+  sin,
+  vec2,
+  abs,
+  float,
+  fract,
+  fwidth,
+  max,
+  mix,
+  smoothstep,
+  step,
+  uv,
+  vertexColor,
+} from 'three/tsl';
+import { MeshBasicNodeMaterial, DoubleSide, MeshLambertNodeMaterial } from 'three/webgpu';
 
 export function palmMaterial(): MeshLambertNodeMaterial {
   const u = uv().x;
@@ -25,5 +40,45 @@ export function palmMaterial(): MeshLambertNodeMaterial {
   material.emissiveNode = foliage.mul(0.22);
   material.opacityNode = max(bark, max(rib, blade));
   material.alphaTest = 0.5;
+  return material;
+}
+
+// In Blender each palm leaves its footprint on the nearby strips, with
+// U from root to crown and V in metres perpendicular to the trunk.
+export function shadeMaterial(): MeshBasicNodeMaterial {
+  const run = uv().x;
+  const across = float(1).sub(uv().y);
+  const at = vec2(run.sub(1).mul(2.05), across.mul(0.21));
+  const away = at.length();
+  const angle = atan(at.y, at.x);
+  const reach = sin(angle.mul(5)).mul(0.118).add(0.84);
+  const shredded = sin(away.mul(71).add(sin(angle.mul(9)).mul(2.1))).mul(
+    smoothstep(5, 26, positionView.z.negate()).oneMinus(),
+  );
+  const blades = sin(
+    angle
+      .mul(11)
+      .add(away.mul(1.4))
+      .add(sin(angle.mul(4)))
+      .add(shredded.mul(0.53)),
+  )
+    .mul(0.5)
+    .add(0.5);
+  const crown = smoothstep(0.25, reach, away)
+    .oneMinus()
+    .mul(mix(0.11, 1, blades).mul(shredded.mul(0.27).add(0.83)))
+    .max(smoothstep(0.16, 0.58, away).oneMinus().mul(0.83));
+  const trunk = smoothstep(0.09, run.clamp().mul(0.46).add(0.32), abs(across))
+    .oneMinus()
+    .mul(smoothstep(0.83, 1, run).oneMinus())
+    .mul(smoothstep(-0.01, 0.01, run));
+  const fade = smoothstep(34, 72, positionView.z.negate()).oneMinus();
+  const material = new MeshBasicNodeMaterial({
+    transparent: true,
+    depthWrite: false,
+    color: 0x130e2d,
+    fog: false,
+  });
+  material.opacityNode = max(trunk.mul(0.64), crown.mul(0.74)).mul(fade);
   return material;
 }

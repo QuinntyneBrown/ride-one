@@ -32,6 +32,7 @@ async function colours(
     let turquoise = 0;
     let pine = 0;
     let petals = 0;
+    let mosaic = 0;
     let gaps = 0;
     let red = 0,
       gold = 0,
@@ -48,11 +49,12 @@ async function colours(
       if (g > r + 35 && b > r + 37 && g > 95 && g > b - 35) turquoise++;
       if (g > r + 13 && g > b + 7 && g > 32 && r < 90) pine++;
       if (r > 169 && r > g + 86 && b > g + 21 && b < r - 12) petals++;
+      if (b > r + 26 && b > g + 10 && r < 105 && b > 75) mosaic++;
       if (r > 235 && g < 95 && b < 85) red++;
       if (r > 248 && g > 223 && b > 164) gold++;
       if (b > r + 30 && b > g + 10 && g > 75) blue++;
     }
-    return { red, petals, pine, turquoise, gold, blue, gaps };
+    return { red, mosaic, petals, pine, turquoise, gold, blue, gaps };
   }, shot.toString('base64'));
 }
 
@@ -134,4 +136,16 @@ test('bougainvillea over the terrace', async ({ page, bluetooth, course }) => {
   await page.clock.fastForward(20000);
   await page.clock.runFor(208);
   expect((await colours(page, ride, 0.71, 0.01, 0.285, 0.37)).petals).toBeGreaterThan(1250);
+});
+
+// Given the bay, when the bend reveals the promenade, then a band of blue tile follows the kerb.
+test('blue mosaic on the promenade', async ({ page, bluetooth, course }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await course.pin('low');
+  const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+  await courseDrawnOnPausedClock(page, ride, 30);
+  await page.clock.fastForward(70000);
+  await page.clock.runFor(208);
+  expect((await colours(page, ride, 0.79, 0.416, 0.19, 0.078)).mosaic).toBeGreaterThan(340);
 });
