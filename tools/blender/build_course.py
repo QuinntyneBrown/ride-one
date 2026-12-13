@@ -337,6 +337,7 @@ MATERIALS: dict[str, dict] = {
     "wall": {"color": 0xF6F1EA, "rough": 0.8},
     "stone": {"color": 0xB9A58C, "rough": 0.95},
     "sand": {"color": 0xE6CFA0, "rough": 1.0},
+    "arcade": {"color": 0xFFEDCF, "double": True},
     "pine": {"color": 0x336346, "double": True},
     "terrain": {"color": 0xFFFFFF, "rough": 1.0, "vertex": True},
     "sea": {"color": 0x1F9AA6, "rough": 0.15, "metal": 0.1},
@@ -534,6 +535,8 @@ def group_of(mat: str) -> tuple[str, bool]:
         return "Palms", True
     if mat == "confetti":
         return "Confetti", True
+    if mat == "arcade":
+        return "Arcades", True
     if mat == "pine":
         return "Pines", True
     if mat == "terrain":
@@ -567,7 +570,7 @@ def group_material(name: str):
                 setattr(mat, key, value)
             except (AttributeError, TypeError):
                 pass
-    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms", "Pines")
+    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms", "Pines", "Arcades")
     return mat
 
 
@@ -626,7 +629,7 @@ def assemble(road: "Road", col) -> dict:
                     shade = 0.74 + 0.3 * smoothstep(0.0, 4.5, lift) if lift > 0.2 else (0.62 if lift < -0.3 else 1.0)
                     c = (c[0] * shade, c[1] * shade, c[2] * shade, 1.0)
                 key = (round(v[0], 3), round(v[1], 3), round(v[2], 3), round(c[0], 3), round(c[1], 3), round(c[2], 3))
-                if group in ("Windows", "Fences", "Halos", "Palms", "Pines"):
+                if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades"):
                     key = (*key, *part.uvs[i])
                 if walled:
                     _, near, _ = road.tree.find((v[0], v[1], 0.0))
@@ -637,7 +640,7 @@ def assemble(road: "Road", col) -> dict:
                     at = mesh["index"][key] = len(mesh["verts"])
                     mesh["verts"].append(v)
                     mesh["cols"].append(c)
-                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines"):
+                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades"):
                         mesh["uvs"].append(part.uvs[i])
                     if walled:
                         mesh["uvs"].append(wall_uv)
@@ -1148,6 +1151,8 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
 
     # Whitewashed beach clubs on the right: a terrace under a pergola, glowing doors, neon, a dancing crowd.
     clubs: list[int] = []
+    arcade = B["arcade"] = Builder("Arcades", "arcade")
+    arcade.uvs = []
 
     def club(i: int, width: float, dancers: int) -> None:
         yaw = s[i]["h"]
@@ -1159,38 +1164,54 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         white, wood = B["whitewash"], B["wood"]
         white.box(P(i, 0, mid, base - z), (width, 8.0, floor + 6.4 - base), yaw)
         white.box(P(i, rng.uniform(-2, 2), mid - 1.0, 6.52), (width * 0.55, 5.4, 2.9), yaw)
-        # The terrace: a low wall to the promenade, a pergola over it.
-        white.box(P(i, 0, -(front - 4.0), 0.12), (width, 0.35, 0.85), yaw)
-        for along in (-width / 2 + 0.4, 0.0, width / 2 - 0.4):
-            for off in (front - 3.8, front - 0.4):
-                wood.box(P(i, along, -off, 0.12), (0.24, 0.24, 3.5), yaw)
-        for off in (front - 3.8, front - 0.4):
-            wood.box(P(i, 0, -off, 3.6), (width + 0.6, 0.26, 0.22), yaw)
-        slats = int(width / 1.6)
-        for k in range(slats + 1):
-            wood.box(P(i, -width / 2 + k * width / slats, -(front - 2.1), 3.82), (0.14, 4.6, 0.12), yaw)
-        # The upper balcony's pergola.
-        for along in (-width / 2 + 0.5, width / 2 - 0.5):
-            wood.box(P(i, along, -(front + 0.5), 6.52), (0.2, 0.2, 2.6), yaw)
-        wood.box(P(i, 0, -(front + 0.5), 9.1), (width, 0.24, 0.2), yaw)
-        for k in range(slats + 1):
-            wood.box(P(i, -width / 2 + k * width / slats, -(front + 1.6), 9.3), (0.12, 2.6, 0.1), yaw)
+        # Wrap an open loggia around the terrace. Each unit of U cuts
+        # out one arch. Negative U marks the sunset on the end panel.
+        half = width / 2
+        bays = round(width / 4)
+        lip = 4.45 - front
+
+        def panel(a, b, bottom, top, start, end):
+            def corner(point, height):
+                return P(i, *point, height)
+            arcade.quad(corner(a, bottom), corner(b, bottom), corner(b, top), corner(a, top))
+            arcade.uvs.extend(((start, 0), (end, 0), (end, 1), (start, 1)))
+
+        panel((-half, lip), (half, lip), .12, 4.55, 0, bays)
+        for side in (-half, half):
+            panel((side, -front), (side, lip), .12, 4.55, 0, 1)
+            panel((side, lip-.05), (side, -front), 4.5, 7.12, 0, 1)
+        panel((-half, lip-.05), (half, lip-.05), 4.5, 7.12, 0, bays)
+        white.box(P(i, 0, lip, .12), (width, .22, .55), yaw)
+        for level in (4.38, 7.05):
+            white.box(P(i, 0, lip-2.18, level), (width+.35, 4.99, .18), yaw)
+            wood.box(P(i, 0, lip+.32, level), (width+.42, .14, .11), yaw)
+        white.box(P(i, 0, lip, 4.48), (width, .22, .65), yaw)
+        for k in range(bays+1):
+            along = -half + k*width/bays
+            white.box(P(i, along, lip-.18, .12), (.37, .39, 4.3), yaw)
+        # A candy-striped sail casts shade on the rooftop terrace.
+        for along in (-half + .5, half - .5):
+            wood.box(P(i, along, lip-.45, 7.22), (.15,.15,1.32), yaw)
+        for k in range(bays*6):
+            a, b = [(j/(bays*6)-.5)*width for j in (k,k+1)]
+            B["awning" if k%2 else "awning-white"].quad(
+                P(i,a,lip-.44,8.54), P(i,b,lip-.44,8.54), P(i,b,-front,9.21), P(i,a,-front,9.21))
         # Doors glowing warm, and neon shapes on the wall above them.
         doors = max(2, int(width / 5))
         for k in range(doors):
             along = -width / 2 + (k + 0.5) * width / doors
             # An arched doorway glowing warm, under a striped awning.
             off = -(front - 0.07)
-            B["glow-door"].box(P(i, along, off, 0.12), (1.5, 0.14, 2.1), yaw)
+            kit.window(i, along, off + .03, .2, 1.75, 2.06, True, yaw)
             # The doorway's glow in the dusk, and its warm light on the terrace before it.
             kit.halo(P(i, along, off + 0.3, 1.6), "glow-door")
             kit.light(P(i, along, off + 2.2, 0), "glow-door", 6.5, 0.55)
             for k2 in range(6):
                 a0, a1 = math.pi * k2 / 6, math.pi * (k2 + 1) / 6
                 B["glow-door"].tri(
-                    P(i, along, off - 0.07, 2.22),
-                    P(i, along + math.cos(a0) * 0.75, off - 0.07, 2.22 + math.sin(a0) * 0.75),
-                    P(i, along + math.cos(a1) * 0.75, off - 0.07, 2.22 + math.sin(a1) * 0.75),
+                    P(i, along, off + .03, 2.32),
+                    P(i, along + math.cos(a1) * .85, off + .03, 2.32 + math.sin(a1) * .85),
+                    P(i, along + math.cos(a0) * .85, off + .03, 2.32 + math.sin(a0) * .85),
                 )
             for k2 in range(6):
                 u0, u1 = along - 1.2 + k2 * 0.4, along - 1.2 + (k2 + 1) * 0.4
@@ -1203,30 +1224,30 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
             along = -width / 2 + (k + 0.5) * width / panes
             # A window in its frame, under a lintel and over a sill, lit or dark: the app draws the room behind it.
             kit.window(i, along, -(front - 0.06), 4.3, 1.1, 1.5, rng.random() < 0.45, yaw)
+        # Keep the same number of draws from the layout seed as the
+        # neon frames. Use the centres and dimensions for roof shutters.
         for k in range(rng.choice((2, 3))):
-            neon = B[NEONS[(len(clubs) + k) % len(NEONS)]]
-            along = -width / 2 + (k + 0.5) * width / 3 + rng.uniform(-0.6, 0.6)
-            w, h, t = rng.uniform(1.4, 2.6), rng.uniform(1.0, 1.9), 0.12
-            up = 6.7
-            off = -(front - 0.1)
-            neon.box(P(i, along, off, up), (w, t, t), yaw)
-            neon.box(P(i, along, off, up + h), (w, t, t), yaw)
-            neon.box(P(i, along - w / 2, off, up), (t, t, h + t), yaw)
-            neon.box(P(i, along + w / 2, off, up), (t, t, h + t), yaw)
-        # A tall neon sign standing off the corner.
-        sign = B[NEONS[(len(clubs) + 3) % len(NEONS)]]
-        sign.box(P(i, -width / 2 - 0.4, -(front - 0.5), 3.4), (0.16, 0.9, 3.4), yaw)
+            along = -half + (k + .5) * width / 3 + rng.uniform(-.6, .6)
+            w, h = rng.uniform(1.4, 2.6), rng.uniform(1, 1.9)
+            wood.box(P(i, along, lip-2, 7.21), (w, .12, h), yaw)
+        # A bracket and a round illuminated sign face approaching riders.
+        wood.box(P(i, -half-.14, lip+1.26, 5.88), (.2, 2.86, .12), yaw)
+        panel((-half-.14, lip+2.65), (-half-.14, lip+.31), 3.56, 5.9, -2, -1)
         # The sign's glow, and its colour on the terrace and the road before the club.
         sign_glow = NEONS[(len(clubs) + 3) % len(NEONS)]
         kit.halo(P(i, -width / 2 - 0.4, -(front - 0.9), 5.2), sign_glow)
         kit.light(P(i, -width / 2 - 0.4, -(front - 3.0), 0), sign_glow, 9.0, 0.6)
         kit.light(P(i, 0, -(front - 5.0), 0), NEONS[len(clubs) % len(NEONS)], 12.0, 0.45)
-        # Bougainvillea spilling over a corner, and bushes in pots.
-        for _ in range(5):
-            blob(B["bougainvillea"], P(i, width / 2 - rng.uniform(0, 2.2), -(front - rng.uniform(0.2, 0.9)), rng.uniform(3.6, 6.4)), rng.uniform(0.6, 1.1))
+        # Leave the layout seed where the former five flower clusters
+        # (four placement and fifteen shape samples each) and two bushes
+        # (fifteen samples each) left it. All planting lives on panels now.
+        for _ in range(5 * 19 + 2 * 15):
+            rng.random()
         for along in (-width / 2 + 1.2, width / 2 - 1.2):
-            B["stone"].box(P(i, along, -(front - 4.6), 0.12), (0.7, 0.7, 0.6), yaw)
-            blob(B["bush"], P(i, along, -(front - 4.6), 1.1), 0.6)
+            kit.prism(B["stone"], P(i, along, lip+.5, .12), .31, .62, 6, .48)
+            for a in (0, math.pi / 2):
+                x, y = math.cos(a)*.68, math.sin(a)*.68
+                panel((along-x,lip+.5-y), (along+x,lip+.5+y), .71, 1.78, -4, -3)
         for _ in range(dancers):
             c = P(i, rng.uniform(-width / 2 + 0.8, width / 2 - 0.8), -rng.uniform(front - 3.4, front - 0.9), 0.12)
             person(c, yaw + math.pi / 2 + rng.uniform(-0.5, 0.5))

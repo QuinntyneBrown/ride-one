@@ -50,6 +50,7 @@ import { haloMaterial } from './halo-material';
 import { colouredGlow, LampGlow } from './lamp-glow';
 import { colourLightMap, lampLightMap } from './lamp-light-map';
 import { skyMaterial } from './sky-material';
+import { arcadeMaterial } from './arcade-material';
 import { pineMaterial, landMaterial } from './headland-material';
 import { palmMaterial } from './palm-material';
 import { type Rain, rain } from './rain';
@@ -95,6 +96,7 @@ const DRAW_DISTANCE: Readonly<Record<string, number>> = {
   Leaves: 210,
   Palms: 205,
   Pines: 370,
+  Arcades: 245,
   Confetti: 300,
 };
 /** The start lights are drawn until the rider is this many metres up the road. */
@@ -447,6 +449,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
     const materials: Record<string, Material> = {
       Land: landMaterial(detail),
       Pines: pineMaterial(detail),
+      Arcades: arcadeMaterial(detail),
       Solid: new MeshLambertMaterial(lit),
       Leaves: new MeshLambertMaterial({ ...lit, side: DoubleSide }),
       Palms: palmMaterial(),

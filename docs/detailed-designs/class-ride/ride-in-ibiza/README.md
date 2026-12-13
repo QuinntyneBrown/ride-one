@@ -308,3 +308,7 @@ Open the view over a low stone parapet. Set the moorings outside the submerged s
 ### Pine groves and limestone (L2-174 AC18)
 
 Place clusters of stone pines on gently sloping dry ground in the course build. Draw crossed silhouettes with a forked trunk and sunlit crowns using the shared detail tile. Shade the land by slope, elevation and layers of weathering. Fade the cliff into mist at the waterline. Reuse the existing map chunks for the rock and bound the reach of the groves.
+
+### Flowered arcades (L2-174 AC19)
+
+Build a deep colonnade with open arches at promenade level, a balcony with a striped canopy, and corner panels. Use one cutout material with local coordinates for the openings, plaster reveals, warm lighting around the piers, flowers and the sunset sign. Reuse the terrace lights and remove the floating boxes and decorative slats they replace.

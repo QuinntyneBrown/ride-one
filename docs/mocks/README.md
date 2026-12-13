@@ -319,3 +319,5 @@ At the top of the stroke the shoe travels towards the front wheel.
 **Anchorage.** Given the bay on the first effort, when the rider draws level with the anchorage, then white and coral sails rise above a band of turquoise water with sunlit wave crests. The low step keeps both the sails and the reflections.
 
 **Pine groves and limestone.** Given the open stretch beside the bay, when the rider approaches the climb, then pine groves break up the inland skyline and layers of pale rock and scrub run down the cliff to the sea.
+
+**Flowered arcades.** Given the beach clubs at dusk, when the rider passes the terraces, then flowering vines trail over whitewashed arches, lit windows and shaded balconies. The corner signs show a sunset.
