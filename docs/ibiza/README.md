@@ -29,6 +29,19 @@ These are local Chromium measurements on an Apple M5 Pro, with fourfold CPU thro
 
 Both samples fell just below a strict 60.00 FPS cutoff. They measure the browser submitting new course frames on a desktop GPU. Sustained display performance over a full class on a low-power tablet remains unverified.
 
+### Automatic detail during Class Ride
+
+The renderer now counts distinct running animation ticks. On a 60 Hz display, a window of 90 running intervals can raise detail when all refreshes arrive, holds with one missed refresh and lowers detail with two. A pause adds no time to the window or the pedal stroke. In the WebGL 2 acceptance check, the first transition to bloom linked eight new graphics programs before the change and zero afterward.
+
+The [tablet measurement](../../tools/ibiza-frames/README.md) observes animation timestamps with course graphics work. The production build ran in Chromium on the same M5 Pro with the simulated bike at 80 rpm, 4× CPU throttling, a 1194 × 834 touch viewport and a device pixel ratio of 2. The browser kept its frame limit and the renderer chose its own resolution. These intervals use the browser's animation timeline. The earlier final-approach check used wall time at callbacks, so the two measurements describe different parts of drawing a frame.
+
+| Renderer | Duration | Average FPS | Slowest minute | 95th percentile | Longest interval | Intervals over 20 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| WebGL 2 | 1 min | 60.002 | 60.002 | 16.8 ms | 16.8 ms | 0 |
+| WebGPU | 20 min | 60.002 | 60.002 (minute 20) | 16.7 ms | 16.8 ms | 0 |
+
+The [unrounded results and setup](automatic-detail.json) include 72,003 WebGPU intervals over 1,200,002.1 ms and 3,601 WebGL 2 intervals over 60,014.2 ms. Both runs reached a drawing width of 2,324 pixels. A desktop can start work at this rate even if a separate device would drop frames. A low-power tablet still needs a presentation trace.
+
 ## Each change against its predecessor
 
 | Pass | Before | After |

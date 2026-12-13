@@ -1,0 +1,63 @@
+{
+  "build": "d1bcb11cd01c3904e602246f7da90175686214eb",
+  "date": "2026-12-13",
+  "system": "Apple M5 Pro, macOS 26.5.1",
+  "browser": "Headless Chromium 159.0.8154.6",
+  "flags": [
+    "--enable-gpu",
+    "--use-angle=metal"
+  ],
+  "cpuThrottlingRate": 4,
+  "gpuThrottled": false,
+  "viewportCssPx": [
+    1194,
+    834
+  ],
+  "touch": true,
+  "cadenceRpm": 80,
+  "telemetryIntervalMs": 1500,
+  "clock": "real time",
+  "start": "First running Class Ride frames after skipping the flyover",
+  "detail": "automatic",
+  "source": "Browser animation timestamps with course graphics work, via tools/ibiza-frames/measure.js",
+  "samples": [
+    {
+      "backend": "WebGPU",
+      "pixelRatio": 2,
+      "drawingWidths": [
+        1162,
+        1743,
+        2324
+      ],
+      "intervals": 72003,
+      "durationMs": 1200002.1,
+      "fps": 60.00239499580875,
+      "p95Ms": 16.700000000186265,
+      "longestMs": 16.800000000046566,
+      "over20": 0,
+      "slowestMinute": {
+        "minute": 20,
+        "fps": 60.00230008816986
+      }
+    },
+    {
+      "backend": "WebGL 2",
+      "pixelRatio": 2,
+      "drawingWidths": [
+        1162,
+        1743,
+        2324
+      ],
+      "intervals": 3601,
+      "durationMs": 60014.200000000004,
+      "fps": 60.00246608302701,
+      "p95Ms": 16.799999999995634,
+      "longestMs": 16.80000000000291,
+      "over20": 0,
+      "slowestMinute": {
+        "minute": 1,
+        "fps": 60.00246608302701
+      }
+    }
+  ]
+}
