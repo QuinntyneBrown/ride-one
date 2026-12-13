@@ -85,3 +85,12 @@ worlds' playlists, 165 MB, and the production build was 214,928 KB in 331 files.
   not repaired here. The heap check `e2e/heap/enter-and-leave.heap.ts` now waits for the course's
   canvas instead of World loading's button; it was kept compiling and not run.
 - ADR 0044's "wired to the two rides the app has" is over: both ways are one ride.
+
+## Telo Ride 1 · Frame timing (2026-12-13)
+
+The course keeps ADR 0034's five steps. For L2-177 AC3 the renderer receives the running
+interval between animation timestamps alongside `CourseFrame`. This lets it distinguish a missed refresh from
+a second draw for the same bike reading or a pause. Counting elapsed time after each draw
+could hide missed frames and charge the rider for time spent paused. Detail can increase
+only at the display's pace. Sustained misses against 60 frames a second on a capable display
+reduce detail. A test on the device is still needed to establish the delivered frame rate.

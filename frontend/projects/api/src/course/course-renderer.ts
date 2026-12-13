@@ -39,7 +39,8 @@ export interface CourseRenderer {
     segments: readonly Segment[],
   ): Promise<boolean>;
   resize(width: number, height: number, pixelRatio: number): void;
-  draw(frame: CourseFrame): void;
+  /** Milliseconds between running animation ticks, zero for a held, repeated or first frame. */
+  draw(frame: CourseFrame, intervalMs: number): void;
   /** Judges frames against the display's measured frame period from now on (L2-177 AC3). */
   setFramePeriod(ms: number): void;
   /** Judges no frame until the next `setFramePeriod`: the period is being measured. */

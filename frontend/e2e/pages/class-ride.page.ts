@@ -313,6 +313,13 @@ export class ClassRidePage {
     };
   }
 
+  /** Course drawing resolution per CSS pixel, independent of the surrounding readouts. */
+  courseResolution(): Promise<number> {
+    return this.courseCanvas.evaluate(
+      (canvas) => (canvas as HTMLCanvasElement).width / canvas.clientWidth,
+    );
+  }
+
   /** The width the segment's progress bar is filled to, as a share of the bar (0 to 1). */
   segmentProgress(): Promise<number> {
     return this.segmentFill.evaluate(

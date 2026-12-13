@@ -48,6 +48,7 @@ class FakeRenderer implements CourseRenderer {
   readonly backend = 'webgl2' as const;
   readonly calls: string[] = [];
   draws = 0;
+  crank = 0;
   /** Whether the last frame drawn was still. */
   reducedMotion: boolean | null = null;
   /** The seconds each frame placed the rider by. */
@@ -61,6 +62,7 @@ class FakeRenderer implements CourseRenderer {
   }
   draw(frame: CourseFrame): void {
     this.draws++;
+    this.crank = frame.crank;
     this.reducedMotion = frame.reducedMotion;
     this.times.push(frame.time);
   }
@@ -143,6 +145,32 @@ describe('CourseScene reduced motion (L2-142)', () => {
 
 describe('CourseScene frame period (L2-177 AC3)', () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it.each(['pause', 'screen change'])('never pedals through a %s', async (gap) => {
+    const { fixture, frames, screens, renderer } = await ridingScene(16);
+    fixture.componentRef.setInput('cadenceRpm', 60);
+    await settle(fixture);
+    frames.refresh(16);
+    await settle(fixture);
+    frames.refresh(16);
+    await settle(fixture);
+    const held = renderer.crank;
+    if (gap === 'pause') fixture.componentRef.setInput('running', false);
+    else screens.move();
+    await settle(fixture);
+    frames.refresh(5_000);
+    if (gap === 'pause') fixture.componentRef.setInput('running', true);
+    else frames.refresh(16, 30);
+    await settle(fixture);
+    if (gap === 'pause') {
+      frames.refresh(16);
+      await settle(fixture);
+    }
+    expect(renderer.crank).toBe(held);
+    frames.refresh(16);
+    await settle(fixture);
+    expect(renderer.crank).toBeCloseTo(held + 0.016 * 2 * Math.PI, 9);
+  });
 
   it('measures the display before the scene starts, then hands the renderer the period', async () => {
     const { renderer, before } = await ridingScene(1000 / 30);

@@ -109,6 +109,7 @@ export class CourseScene implements AfterViewInit {
     const remeasure = () => {
       const r = renderer;
       if (!r || destroyed || untracked(this.measuring)) return;
+      untracked(this.driver)?.hold();
       r.pauseBudget();
       this.measuring.set(true);
       void this.frames.measurePeriod().then((period) => {

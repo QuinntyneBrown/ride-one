@@ -65,6 +65,24 @@ export class FakeWebGl {
     });
   }
 
+  /** Count graphics programs as WebGL 2 prepares them, across changes in drawing resolution. */
+  async countPrograms(): Promise<void> {
+    await this.page.addInitScript(() => {
+      const counted = window as unknown as { __programs: number };
+      counted.__programs = 0;
+      const gl = WebGL2RenderingContext.prototype;
+      const link = gl.linkProgram;
+      gl.linkProgram = function (this: WebGL2RenderingContext, program: WebGLProgram) {
+        counted.__programs++;
+        link.call(this, program);
+      };
+    });
+  }
+
+  programs(): Promise<number> {
+    return this.page.evaluate(() => (window as unknown as { __programs: number }).__programs);
+  }
+
   /** The WebGL 2 draw calls made since the page loaded (after `countDraws`). */
   draws(): Promise<number> {
     return this.page.evaluate(() => (window as unknown as { __draws: number }).__draws);

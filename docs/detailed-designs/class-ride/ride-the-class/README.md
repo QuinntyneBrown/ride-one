@@ -244,7 +244,8 @@ of it was carried over from Telo Ride's class ride at `/classes/:id/ride`; slice
 - **The course's budgets** (slice 37.7; `L2-177` AC1 to AC3). The renderer reports `shadowMap` with its triangles and
   draw calls to the test-only hook; the model has no texture and gzips well under 3 MB, the music is under 4 MB. The
   steps are judged by `FrameBudget` (`world`'s `frame-budget.ts`, a pure class the renderer asks once per frame): every
-  90 frames the average against the display's period steps up within 1.1, down over 1.6 and never up after. Measured
+  90 distinct running intervals allow one step up within 90.5 display periods or one step down at 91.5 target
+  periods. The target is 60 frames a second or the display rate if lower. A step down bars later increases. Measured
   at the heaviest step, the course drew up to 130,130 triangles at the finish, over the 120,000; the map's draw
   distance at the top three steps (`DRAWN_FAR`) is now 0.75 of its groups' (0.65 and 0.7 at the lowest two), and
   the most of 25 places along the course is 111,570 triangles in 85 draw calls or fewer.

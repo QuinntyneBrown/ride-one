@@ -11,7 +11,7 @@ Container_Boundary(world, "world library") {
   Component(sched, "FrameScheduler", "Root service", "measurePeriod(): intervals of empty frames")
   Component(period, "estimateFramePeriod", "Pure function", "Median interval snapped to a common refresh rate")
   Component(renderer, "ThreeCourseRenderer", "CourseRenderer", "TIERS, DRAWN_FAR, RIDER_DETAIL; judge() and step()")
-  Component(budget, "FrameBudget", "Pure class", "Every 90 frames: up within 1.1, down over 1.6, never up after")
+  Component(budget, "FrameBudget", "Pure class", "Over 90 intervals raise detail at display pace, lower it when missing 60 Hz or a slower display rate")
   Component(chunks, "choose and warm", "Renderer methods", "Only chunks near the camera are in the scene")
   Component(kit, "CourseCyclistKit, RiderBody", "Classes", "The rider at the fineness of the step they are made at")
   Component(shadow, "SunShadow", "Class", "STEPS: texels, readings, frames a picture serves")
