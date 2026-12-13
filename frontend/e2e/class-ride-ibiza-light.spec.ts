@@ -28,14 +28,18 @@ async function colours(
     ctx.drawImage(bitmap, 0, 0);
     const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
     bitmap.close();
-    let red = 0;
+    let red = 0,
+      gold = 0,
+      blue = 0;
     for (let i = 0; i < pixels.length; i += 4) {
       const r = pixels[i]!,
         g = pixels[i + 1]!,
         b = pixels[i + 2]!;
       if (r > 235 && g < 95 && b < 85) red++;
+      if (r > 248 && g > 223 && b > 164) gold++;
+      if (b > r + 30 && b > g + 10 && g > 75) blue++;
     }
-    return { red };
+    return { red, gold, blue };
   }, shot.toString('base64'));
 }
 
@@ -50,4 +54,20 @@ test('the rear lamp shines at dusk without bloom', async ({ page, bluetooth, cou
   await page.clock.fastForward(12000);
   await page.clock.runFor(64);
   expect((await colours(page, ride, 0.29, 0.52, 0.075, 0.1)).red).toBeGreaterThan(10);
+});
+
+// Given a turn towards the headland, when the road faces the setting sun,
+// the sky has a bright core and a bank of cooler cloud above the horizon.
+test('sky light changes with the direction of the road', async ({ page, bluetooth, course }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await course.pin('low');
+  const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+  await courseDrawnOnPausedClock(page, ride, 30);
+  await page.clock.fastForward(500000);
+  await page.clock.runFor(208);
+  expect((await colours(page, ride, 0.13, 0, 0.76, 0.23)).gold).toBeGreaterThan(200);
+  await page.clock.fastForward(375000);
+  await page.clock.runFor(208);
+  expect((await colours(page, ride, 0.2, 0, 0.72, 0.14)).blue).toBeGreaterThan(1000);
 });

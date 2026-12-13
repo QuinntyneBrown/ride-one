@@ -309,3 +309,5 @@ the drive side visible, the road ahead open and the existing controls in place.
 At the top of the stroke the shoe travels towards the front wheel.
 
 **The rider at dusk.** Given the sunset on the course, when the rider is seen from behind, then the seat post carries a steady red light even at the lowest step. Pale bands on the signal jersey, silver socks and the helmet catch the last light against cool shadows.
+
+**Sunset over the headland.** Given the rider turns into the sun, when the headland comes into view, then a white-gold disc lights the edges of layered clouds. Haze separates the distant shore from the near palms. Away from the sun the upper sky is cool blue.

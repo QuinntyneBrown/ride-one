@@ -60,3 +60,4 @@ asked for by the owner after riding Ibiza; it is the rider's, and sits above jou
 Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation and local checks. Device measurements are recorded separately.
 
 - 1. Drive-side chase and cadence — 100% implemented.
+- 2. Sunset over the headland — 100% implemented.

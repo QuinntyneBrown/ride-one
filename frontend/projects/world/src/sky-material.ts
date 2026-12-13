@@ -1,118 +1,52 @@
-// The sky a course is drawn under (L2-166 AC17), worked out a pixel: the course's own colours from the horizon up,
-// cloud drifting across it, a glow round the sun or the moon and a paler band of haze along the horizon; and when
-// the sky is dark, stars that the cloud hides. It reads the ground's detail texture for the cloud, so the map's file
-// carries no picture of a sky.
-import {
-  float,
-  floor,
-  fract,
-  mix,
-  positionLocal,
-  sin,
-  smoothstep,
-  texture,
-  uniform,
-  vec2,
-  vec3,
-} from 'three/tsl';
-import {
-  BackSide,
-  Color,
-  type DataTexture,
-  type Material,
-  MeshBasicNodeMaterial,
-  type Node,
-} from 'three/webgpu';
+// Ibiza at sunset. All colours here are scene linear, before the renderer's tone curve.
+import { float, mix, positionLocal, smoothstep, texture, uniform, vec2, vec3 } from 'three/tsl';
+import { BackSide, Color, type DataTexture, MeshBasicNodeMaterial } from 'three/webgpu';
 import type { CourseLook } from './course';
 
-/** A sky whose top is darker than this is a night sky: it has stars. */
-const NIGHT = 0.02;
-/** How fast the cloud drifts, in turns of its texture a second. */
-const DRIFT = 0.0012;
-
-/** The sky's material and the clock that moves its cloud. */
-export interface Sky {
-  readonly material: Material;
-  /** Moves the cloud on to `seconds` of the ride's clock. */
-  at(seconds: number): void;
-}
-
-/**
- * The sky's material, for a dome centred on the camera. `sun` is where the light comes from, a unit vector in the
- * map's axes; `detail` is the ground's detail texture (surface-detail.ts).
- */
+/** The same detail tile as the road. Three reads on the visible sky, no extra render pass. */
 export function skyMaterial(
   look: CourseLook,
   sun: readonly [number, number, number],
   detail: DataTexture,
-): Sky {
-  const colours = look.sky.map((hex) => new Color(hex));
-  const stop = (i: number) => vec3(colours[i]!.r, colours[i]!.g, colours[i]!.b);
+) {
   const time = uniform(0);
-  const toward = positionLocal.normalize();
-  const height = toward.y.max(0);
+  const direction = positionLocal.normalize();
+  const height = direction.y.max(0);
+  const distance = direction.sub(vec3(...sun)).length();
+  const dusk = new Color(look.haze);
+  const amber = vec3(dusk.r, dusk.g, dusk.b);
+  // A deeper blue away from the sun and a warm belt where the light crosses more air.
+  const facing = distance.mul(-1.9).exp();
+  const high = mix(vec3(0.066, 0.165, 0.37), vec3(0.44, 0.26, 0.46), facing);
+  const belt = mix(vec3(0.91, 0.44, 0.42), vec3(1.8, 0.59, 0.24), facing);
+  const sky = mix(belt, high, smoothstep(0.01, 0.38, height));
+  const haze = mix(sky, amber.mul(1.45), height.mul(-24).exp());
 
-  // The course's colours, horizon up, crowded towards the horizon.
-  const band = height.pow(0.55).mul(colours.length - 1);
-  let air: Node<'vec3'> = stop(0);
-  for (let i = 1; i < colours.length; i++) air = mix(air, stop(i), band.sub(i - 1).clamp(0, 1));
-
-  // Cloud: the detail texture's patches, laid on a flat ceiling and read at two scales, one drifting past the other.
-  const ceiling = toward.xz.div(toward.y.add(0.16));
-  const drift = vec2(time.mul(DRIFT), time.mul(DRIFT * 0.4));
-  const billow = texture(detail, ceiling.mul(0.11).add(drift)).g;
-  const wisp = texture(detail, ceiling.mul(0.37).sub(drift.mul(1.7))).g;
-  const cover = smoothstep(0.5, 0.86, billow.mul(0.68).add(wisp.mul(0.42)))
-    // No cloud in the haze on the horizon, and thinner overhead.
-    .mul(smoothstep(0.015, 0.12, height))
-    .mul(float(1).sub(height.mul(0.5)));
-  // A cloud is lit from below by the horizon: its colour, lightened, and darker where the cloud is thick.
-  const zenith = colours[colours.length - 1]!;
-  const night = Math.max(zenith.r, zenith.g, zenith.b) < NIGHT;
-  const lit = mix(stop(0), vec3(1, 1, 1), night ? 0.12 : 0.5).mul(mix(1.15, 0.72, billow));
-
-  // The sun or the moon: a tight glow and a wide one, in the light's colour.
-  const light = new Color(look.light.colour);
-  const near = toward.dot(vec3(sun[0], sun[1], sun[2])).max(0);
-  const glow = near
-    .pow(350)
-    .mul(0.7)
-    .add(near.pow(24).mul(night ? 0.1 : 0.22));
-
-  let sky: Node<'vec3'> = air;
-  if (night) {
-    // Stars: one in a few of the squares of a grid laid on the sky, each its own size and twinkling to its own beat.
-    const grid = toward.xz.div(toward.y.abs().add(0.35)).mul(95);
-    const square = floor(grid);
-    const pick = fract(sin(square.dot(vec2(12.9898, 78.233))).mul(43758.5453));
-    const at = fract(grid)
-      .sub(vec2(0.5, 0.5))
-      .sub(vec2(pick.mul(37).fract().sub(0.5), pick.mul(91).fract().sub(0.5)).mul(0.6));
-    const size = pick.mul(53).fract().mul(0.1).add(0.05);
-    const star = smoothstep(size, 0, at.length())
-      .mul(smoothstep(0.86, 0.9, pick))
-      .mul(
-        sin(time.mul(pick.mul(3).add(1.2)).add(pick.mul(40)))
-          .mul(0.3)
-          .add(0.7),
-      );
-    sky = sky.add(vec3(0.85, 0.9, 1).mul(star.mul(smoothstep(0.03, 0.3, height)).mul(1.3)));
-  }
-  sky = mix(sky, lit, cover.mul(night ? 0.55 : 0.85));
-  sky = sky.add(vec3(light.r, light.g, light.b).mul(glow.mul(cover.mul(0.6).oneMinus())));
-  // The haze along the horizon: the lights of the land, or the day's dust.
-  const haze = new Color(look.haze);
-  sky = mix(
-    sky,
-    vec3(haze.r, haze.g, haze.b).mul(night ? 1.5 : 1.05),
-    height.mul(-9).exp().mul(0.75),
-  );
-
+  // Project onto a horizontal deck. Low clouds crowd together at the horizon.
+  // Wind advects the broad bank and shears the fine edge in another direction.
+  const plane = direction.xz.div(height.add(0.105));
+  const wind = vec2(time.mul(0.0023), time.mul(-0.0007));
+  const bank = texture(detail, plane.mul(0.19).add(wind)).g;
+  const roll = texture(detail, plane.mul(0.67).add(wind.mul(2.3))).g;
+  const tuft = texture(detail, plane.mul(2.85).sub(wind)).g;
+  const density = bank.mul(0.55).add(roll.mul(0.31)).add(tuft.mul(0.14));
+  const cloud = smoothstep(0.45, 0.56, density).mul(smoothstep(0.02, 0.095, height));
+  const shade = mix(vec3(0.12, 0.13, 0.27), vec3(0.56, 0.24, 0.32), facing);
+  const edge = mix(vec3(0.96, 0.49, 0.43), vec3(2.4, 0.97, 0.43), facing);
+  const vapour = mix(edge, shade, smoothstep(0.48, 0.71, density));
+  const air = mix(haze, vapour, cloud.mul(0.9));
+  // A broad scattering lobe and a sharper aureole. The disc is part of the
+  // dome so the headland, palm fronds and buildings all cut into it naturally.
+  const halo = distance.mul(-5).exp().mul(1.6).add(distance.mul(-25).exp().mul(5));
+  const light = vec3(1, 0.53, 0.23)
+    .mul(halo)
+    .mul(float(1).sub(cloud.mul(0.63)));
+  const disc = smoothstep(0.036, 0.04, distance).oneMinus();
   const material = new MeshBasicNodeMaterial({ side: BackSide, fog: false, depthWrite: false });
-  material.colorNode = sky;
+  material.colorNode = air.add(light).add(vec3(9, 7, 4).mul(disc));
   return {
     material,
-    at: (seconds) => {
+    at: (seconds: number) => {
       time.value = seconds;
     },
   };

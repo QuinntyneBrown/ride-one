@@ -17,4 +17,5 @@
     <circle cx="18" cy="128" r="20" fill="#15172a"/>
   </g>
 <circle cx="249" cy="252" r="8" fill="#fc142d" opacity=".45"/><circle cx="249" cy="252" r="4" fill="#fff1c6"/>
+<path fill="#ffe2b5" opacity=".8" d="M0 42L142 50L278 83L90 60L0 62ZM720 40L630 55L518 86L720 60Z"/>
 </svg>
