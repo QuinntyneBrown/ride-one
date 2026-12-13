@@ -29,7 +29,7 @@ export class CourseSceneHost {
   readonly label = input<string | null>(null);
   readonly segments = input.required<readonly Segment[]>();
   readonly elapsed = input.required<number>();
-  readonly speedKmh = input.required<number | null>();
+  readonly cadenceRpm = input.required<number | null>();
   readonly running = input.required<boolean>();
   /** The share of the flyover's flight flown, or `null` for the chase camera of the ride (L2-179 AC2). */
   readonly flyover = input<number | null>(null);
@@ -65,7 +65,7 @@ export class CourseSceneHost {
     scene.setInput('label', this.label() ?? this.name());
     scene.setInput('segments', this.segments());
     scene.setInput('elapsed', this.elapsed());
-    scene.setInput('speedKmh', this.speedKmh());
+    scene.setInput('cadenceRpm', this.cadenceRpm());
     scene.setInput('running', this.running());
     scene.setInput('reducedMotion', this.display.reducedMotion());
     scene.setInput('flyover', this.flyover());

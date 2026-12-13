@@ -300,3 +300,12 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 | Diagnostic recording (`diagnostic-recording`) | [✅](dialogs/diagnostic-recording/default.html) | ➖ | ➖ | [✅](dialogs/diagnostic-recording/note-ready.html) | [✅](dialogs/diagnostic-recording/note-added.html) | [✅](dialogs/diagnostic-recording/capturing.html) | [✅](dialogs/diagnostic-recording/capture-kept.html) | [✅](dialogs/diagnostic-recording/capture-refused.html) | [✅](dialogs/diagnostic-recording/capture-unsupported.html) | [✅](dialogs/diagnostic-recording/saved.html) | [✅](dialogs/diagnostic-recording/save-failed.html) | [✅](dialogs/diagnostic-recording/limit-reached.html) | `L2-178` |
 
 <!-- coverage:end -->
+
+### Ibiza Sunset Strip in motion
+
+[Course framing study](pages/class-ride/ibiza-view.svg) for the live canvas in Class Ride.
+Keep the solo cyclist left of centre on wide screens with both wheels in frame,
+the drive side visible, the road ahead open and the existing controls in place.
+At the top of the stroke the shoe travels towards the front wheel.
+
+**The rider at dusk.** Given the sunset on the course, when the rider is seen from behind, then the seat post carries a steady red light even at the lowest step. Pale bands on the signal jersey, silver socks and the helmet catch the last light against cool shadows.

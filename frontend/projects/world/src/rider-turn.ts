@@ -6,7 +6,7 @@
 export type BodyRegion = 'skin' | 'shorts' | 'gripper' | 'sock' | 'glove' | 'hair' | 'kit';
 
 /**
- * How far into a baked turn of `seconds` the cranks are at `angle` radians: 0 with the crank at the top, running
+ * How far into a baked turn of `seconds` the cranks are at `angle` radians: 0 with the right crank at the top, running
  * evenly, and beginning again with each turn. Never `seconds` itself, which is the start of the next turn.
  */
 export function turnTime(angle: number, seconds: number): number {

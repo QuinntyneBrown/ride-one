@@ -24,6 +24,8 @@ export interface CourseProbe {
 
 /** What the renderer reports of the frame just drawn, kept current as it draws. */
 export interface CourseDrawn {
+  /** Right pedal in bike axes (m), worst ankle separation (m) and rider position across the frame. */
+  stroke: { rightY: number; rightZ: number; ankleGap: number; riderX: number };
   tier: number;
   backend: string;
   drawCalls: number;

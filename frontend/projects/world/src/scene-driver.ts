@@ -5,8 +5,8 @@ import type { CourseRenderer } from '@telo/api';
 export interface SceneInput {
   /** The ride clock's whole seconds. */
   readonly elapsed: number;
-  /** The bike's speed, which turns the pedals; it never places the rider (L2-174 AC2). */
-  readonly speedKmh: number | null;
+  /** The bike's cadence, which turns the pedals; it never places the rider (L2-174 AC2). */
+  readonly cadenceRpm: number | null;
   readonly running: boolean;
   readonly reducedMotion: boolean;
   /** The share of the flyover's flight flown, or `null` when the chase camera draws the ride (L2-179 AC2). */
@@ -15,8 +15,6 @@ export interface SceneInput {
 
 /** The longest step one frame takes, so the pedals do not leap after a hidden tab. */
 const MAX_STEP = 0.25;
-/** Metres per turn of the pedals, near a road bike in a middle gear. */
-const METRES_PER_TURN = 5;
 
 export class SceneDriver {
   private crank = 0;
@@ -30,8 +28,8 @@ export class SceneDriver {
     const dt = this.last === null ? 0 : Math.min(Math.max((now - this.last) / 1000, 0), MAX_STEP);
     this.last = now;
     if (input.running) {
-      const metres = ((input.speedKmh ?? 0) / 3.6) * dt;
-      this.crank = (this.crank + (metres / METRES_PER_TURN) * 2 * Math.PI) % (2 * Math.PI);
+      const turns = (Math.max(0, input.cadenceRpm ?? 0) * dt) / 60;
+      this.crank = (this.crank + turns * 2 * Math.PI) % (2 * Math.PI);
     }
     // The ride clock counts whole seconds; the scene's time runs on between them, never more than a second ahead of
     // the clock and never behind it. The first frame is at the clock's second, wherever the ride has got to

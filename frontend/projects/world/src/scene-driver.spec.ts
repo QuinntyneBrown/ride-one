@@ -26,22 +26,22 @@ class FakeRenderer implements CourseRenderer {
 
 const input = (change: Partial<SceneInput> = {}): SceneInput => ({
   elapsed: 100,
-  speedKmh: 36,
+  cadenceRpm: 120,
   running: true,
   reducedMotion: false,
   ...change,
 });
 
-/** A turn of the pedals covers 5 m. */
+/** Radians in one turn. */
 const TURN = 2 * Math.PI;
 
 describe('SceneDriver', () => {
-  it('turns the pedals by the bike’s speed while running', () => {
+  it('turns the pedals by the reported cadence while running', () => {
     const renderer = new FakeRenderer();
     const driver = new SceneDriver(renderer);
     driver.frame(1000, input());
     driver.frame(1100, input());
-    // 36 km/h is 10 m/s; 0.1 s later the bike is 1 m on, a fifth of a turn.
+    // 120 rpm is two turns per second; 0.1 s later, a fifth of a turn.
     expect(renderer.frames[0]!.crank).toBe(0);
     expect(renderer.frames[1]!.crank).toBeCloseTo(TURN / 5, 9);
   });
@@ -59,15 +59,15 @@ describe('SceneDriver', () => {
     const driver = new SceneDriver(renderer);
     driver.frame(0, input());
     driver.frame(60_000, input());
-    // A quarter second at 10 m/s is 2.5 m, half a turn.
+    // A quarter second at 120 rpm is half a turn.
     expect(renderer.frames[1]!.crank).toBeCloseTo(TURN / 2, 9);
   });
 
-  it('hands the renderer the moment and reduced motion, and a bike that reports no speed turns nothing', () => {
+  it('hands the renderer the moment and reduced motion, and a bike that reports no cadence turns nothing', () => {
     const renderer = new FakeRenderer();
     const driver = new SceneDriver(renderer);
-    driver.frame(0, input({ reducedMotion: true, speedKmh: null }));
-    driver.frame(100, input({ reducedMotion: true, speedKmh: null }));
+    driver.frame(0, input({ reducedMotion: true, cadenceRpm: null }));
+    driver.frame(100, input({ reducedMotion: true, cadenceRpm: null }));
     expect(renderer.frames[1]).toEqual({
       time: 100.1,
       crank: 0,

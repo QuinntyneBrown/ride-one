@@ -148,3 +148,9 @@ the plan built riding in Ibiza (L2-174 to L2-177).
   built in one change.
 - **Journey 37** follows journey 31: 37.1 builds on Class Ride as designed (31.1) and on the
   choice 30.2 built; 37.2 to 37.8 follow 37.1; 37.9 waits for the record (32.1).
+
+## Ibiza rendering
+
+Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation and local checks. Device measurements are recorded separately.
+
+- 1. Drive-side chase and cadence — 100% implemented.

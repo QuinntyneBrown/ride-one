@@ -41,8 +41,8 @@ export class CourseScene implements AfterViewInit {
   readonly segments = input.required<readonly Segment[]>();
   /** The ride clock's whole seconds, which place the rider (L2-174 AC2). */
   readonly elapsed = input.required<number>();
-  /** The bike's speed, which turns the pedals. */
-  readonly speedKmh = input.required<number | null>();
+  /** The bike's cadence, which turns the pedals. */
+  readonly cadenceRpm = input.required<number | null>();
   /** Whether the ride runs; a ride that is paused or waits for its bike holds the course still (L2-174 AC5). */
   readonly running = input.required<boolean>();
   /** Reduce motion as the app asks for it; null follows this device's `prefers-reduced-motion`. */
@@ -209,7 +209,7 @@ export class CourseScene implements AfterViewInit {
       if (!driver || this.measuring() || !this.visible()) return;
       driver.frame(this.frames.now(), {
         elapsed: this.elapsed(),
-        speedKmh: this.speedKmh(),
+        cadenceRpm: this.cadenceRpm(),
         running: this.running(),
         reducedMotion: this.reducedMotion() ?? this.motion.reduced(),
         flyover: this.flyover(),

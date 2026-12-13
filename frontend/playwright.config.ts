@@ -16,6 +16,10 @@ export default defineConfig({
   reporter: process.env['CI'] ? 'github' : 'list',
   use: {
     ...devices['Desktop Chrome'],
+    // Opt into the Mac's GPU locally. Concurrent software-rendered flyovers can
+    // starve the clock that brings Class Ride up after Skip.
+    launchOptions:
+      process.env['E2E_METAL'] === '1' ? { args: ['--enable-gpu', '--use-angle=metal'] } : {},
     baseURL: `http://localhost:${port}`,
     locale: 'en-US',
     timezoneId: 'UTC',

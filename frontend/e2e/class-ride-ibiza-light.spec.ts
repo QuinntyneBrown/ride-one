@@ -1,0 +1,53 @@
+// L2-174. Inspect light reaching the course box, including at the lowest step
+// without bloom. A small region can move with the frame. No screenshot baseline.
+import { courseDrawnOnPausedClock, startRideInIbizaOnPausedClock } from './fixtures/class-ride';
+import { test, expect } from './fixtures/test';
+import type { Page } from '@playwright/test';
+import type { ClassRidePage } from './pages/class-ride.page';
+
+async function colours(
+  page: Page,
+  ride: ClassRidePage,
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+) {
+  const box = (await ride.courseCanvas.boundingBox())!;
+  const clip = {
+    x: box.x + box.width * left,
+    y: box.y + box.height * top,
+    width: box.width * width,
+    height: box.height * height,
+  };
+  const shot = await page.screenshot({ clip });
+  return page.evaluate(async (data) => {
+    const bytes = Uint8Array.from(atob(data), (x) => x.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
+    ctx.drawImage(bitmap, 0, 0);
+    const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    bitmap.close();
+    let red = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const r = pixels[i]!,
+        g = pixels[i + 1]!,
+        b = pixels[i + 2]!;
+      if (r > 235 && g < 95 && b < 85) red++;
+    }
+    return { red };
+  }, shot.toString('base64'));
+}
+
+// Given the lowest detail, when the rider passes the first terraces,
+// the rear light is a distinct red point on the seat post.
+test('the rear lamp shines at dusk without bloom', async ({ page, bluetooth, course }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await course.pin('low');
+  const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+  await courseDrawnOnPausedClock(page, ride, 30);
+  await page.clock.fastForward(12000);
+  await page.clock.runFor(64);
+  expect((await colours(page, ride, 0.29, 0.52, 0.075, 0.1)).red).toBeGreaterThan(10);
+});

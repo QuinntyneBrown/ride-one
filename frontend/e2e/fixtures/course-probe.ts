@@ -10,6 +10,8 @@ export type Tier = 'low' | 'medium' | 'high' | 'ultra';
 
 /** What the renderer reports of the course while the hook is set. */
 export interface CourseDrawn {
+  /** Right pedal in bike axes (m), worst ankle separation (m) and rider position across the frame. */
+  stroke: { rightY: number; rightZ: number; ankleGap: number; riderX: number };
   /** The step of five the course is drawn at, from 0, the lowest (L2-177 AC3). */
   readonly tier: number;
   readonly backend: 'webgpu' | 'webgl2';
@@ -53,16 +55,17 @@ export class CourseProbe {
    * Call before the page loads: the course is drawn at `tier` and never leaves it. With `above`, the camera looks
    * straight down on the rider from that many metres; with `shadow` false the rider throws no shadow.
    */
-  async pin(tier: Tier = 'low', above = 0, shadow = true): Promise<void> {
+  async pin(tier: Tier = 'low', above = 0, shadow = true, from = 0): Promise<void> {
     await this.page.addInitScript(
-      ([pinned, height, thrown]) => {
+      ([pinned, height, thrown, metres]) => {
         (window as unknown as Record<string, unknown>)['__wzWorldRide'] = {
           tier: pinned,
           above: height,
           shadow: thrown,
+          from: metres,
         };
       },
-      [tier, above, shadow] as const,
+      [tier, above, shadow, from] as const,
     );
   }
 

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390">
+  <title>Ibiza Sunset Strip · the course box, seen from behind the right shoulder</title>
+  <defs>
+    <linearGradient id="air" x2="0" y2="1"><stop stop-color="#63517e"/><stop offset=".72" stop-color="#ff9679"/><stop offset="1" stop-color="#ffd397"/></linearGradient>
+  </defs>
+  <path fill="url(#air)" d="M0 0H720V156H0z"/>
+  <circle cx="420" cy="103" r="29" fill="#fff3bf"/>
+  <path fill="#686288" d="M0 102L190 145L280 134L410 149L720 98V390H0"/>
+  <path fill="#373443" d="M0 333L364 140H435L720 336V390H0"/>
+  <path fill="#ffc547" d="M212 390L395 140L232 390Z"/>
+  <g transform="translate(256 0)" fill="none" stroke="#161623" stroke-width="6">
+    <ellipse cx="-30" cy="300" rx="16" ry="43"/><ellipse cx="45" cy="253" rx="12" ry="34"/>
+    <path stroke="#f33e1c" d="M-30 300L0 290L32 225L-9 246L0 290M-30 300L-9 246M45 253L32 225"/>
+    <path stroke-width="19" d="M-10 231L-31 249L-12 308M-10 231L34 218L15 275"/>
+    <path stroke="#f75832" stroke-width="63" d="M-10 226L9 159"/>
+    <path stroke="#fff" d="M-31 170L32 179M-32 181L31 190"/>
+    <circle cx="18" cy="128" r="20" fill="#15172a"/>
+  </g>
+<circle cx="249" cy="252" r="8" fill="#fc142d" opacity=".45"/><circle cx="249" cy="252" r="4" fill="#fff1c6"/>
+</svg>
