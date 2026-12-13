@@ -292,3 +292,7 @@ Use the bike’s lamp geometry with additive falloff and keep it out of the shad
 ### Sunset over the headland (L2-174 AC14)
 
 Use one dome centred on the camera. Read three scales of the shared detail texture on a cloud plane. Shade cloud banks from indigo to coral to peach at their thin edges. Keep the solar disc pinned to the same world direction as the shadows and reflections, and let the terrain occlude it. Advance drift on ride time. Give distant land and the island the same atmospheric perspective. No bloom is needed on low.
+
+### Light on the road after a shower (L2-174 AC15)
+
+Reuse the ground material and the existing mipped grain, cracks and wear channels. Use a grazing-angle reflection of the sky and a rough solar highlight driven by the course sun and the actual camera. Interrupt the sheen with open pores and cracks. Keep every effect in the surface draw, without a reflection buffer or another pass.

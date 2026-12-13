@@ -503,6 +503,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
       detail,
       this.course!.file.roadHalfWidth,
       lamps,
+      this.course!.file.sun,
       courseWet(this.course!.file),
       new Color(look.haze),
       coloured,
@@ -622,7 +623,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.disposables.push(dome, sky.material);
 
     // Cool indirect light in the shadows separates the cyclist from the amber sun.
-    const fill = new HemisphereLight(0xacccff, 0x5c5277, 1.65);
+    const fill = new HemisphereLight(look.fill[0], look.fill[1], 1.65);
     this.scene.add(fill, this.sun, this.sun.target);
     this.disposables.push(fill, this.sun);
 

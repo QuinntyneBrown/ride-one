@@ -6,6 +6,8 @@
 // map's file, no light for the GPU to add up.
 import {
   abs,
+  cameraPosition,
+  positionWorld,
   float,
   max,
   mix,
@@ -74,6 +76,7 @@ export function groundMaterial(
   detail: DataTexture,
   roadHalfWidth: number,
   lamps: CourseLamps | null,
+  sun: readonly [number, number, number],
   wet = 0,
   haze: Color | null = null,
   coloured: Node<'vec3'> | null = null,
@@ -88,7 +91,7 @@ export function groundMaterial(
   const middle = texture(detail, place.mul(0.19).add(vec2(0.37, 0.11)));
   const broad = texture(detail, place.mul(0.027).add(vec2(0.11, 0.53)));
 
-  const onRoad = smoothstep(roadHalfWidth + 0.05, roadHalfWidth - 0.05, abs(left));
+  const onRoad = smoothstep(roadHalfWidth - 0.05, roadHalfWidth + 0.05, abs(left)).oneMinus();
   // Paint is the only pale thing on the ground.
   const painted = smoothstep(0.25, 0.45, base.g);
   const grain = fine.r.mul(0.6).add(middle.r.mul(0.4));
@@ -120,14 +123,22 @@ export function groundMaterial(
     .mul(middle.b.mul(0.5).oneMinus());
   const dry = mix(mix(beside, asphalt, onRoad), paint, painted);
   // Standing water: it lies in the broad patches and the wheel tracks' hollows, more of it the wetter the ground.
-  const water =
+  // Paving seams and drainage run along the direction of travel.
+  const seams = texture(detail, place.mul(vec2(0.83, 0.075))).g;
+  const damp =
     wet > 0
       ? smoothstep(
           1 - wet,
           1.12 - wet * 0.6,
-          broad.g.mul(0.75).add(middle.g.mul(0.35)).add(worn.mul(0.12)),
+          broad.g.mul(0.36).add(middle.g.mul(0.33)).add(seams.mul(0.31)).add(worn.mul(0.19)),
         )
       : float(0);
+  // Drier ridges and pits break the edges of the pools. Paint sits proud.
+  const water = damp
+    .mul(cracks.oneMinus())
+    .mul(onRoad)
+    .mul(painted.oneMinus())
+    .mul(mix(0.57, 1, grain));
   // Wet ground is darker.
   const colour = dry.mul(mix(float(1), float(0.55), water.mul(painted.oneMinus())));
 
@@ -194,7 +205,24 @@ export function groundMaterial(
           .y.max(0),
       )
       .pow(5);
-    emitted = emitted.add(vec3(haze.r, haze.g, haze.b).mul(glance.mul(water).mul(MIRROR.sky)));
+    // Reflect cool skylight overhead and the warmer horizon at grazing angles.
+    const horizon = vec3(haze.r, haze.g, haze.b);
+    const sky = mix(vec3(0.1, 0.26, 0.55), horizon.mul(MIRROR.sky), glance);
+    const film = water.mul(0.67).add(onRoad.mul(0.22)).mul(painted.oneMinus());
+    // The elongated sun glint is narrow across the bearing but rough along
+    // the road. Break it into flecks with the aggregate already read above.
+    const ray = positionWorld.sub(cameraPosition).normalize();
+    const bearing = ray.xz.dot(vec2(sun[0], sun[2])).max(0);
+    const side = ray.x.mul(sun[2]).sub(ray.z.mul(sun[0])).add(grain.sub(0.5).mul(0.065));
+    const streak = side.mul(side).mul(-250).exp().mul(bearing);
+    const sparkle = smoothstep(0.35, 0.81, grain).mul(water.mul(0.8).add(0.2));
+    const glint = vec3(1, 0.63, 0.34)
+      .mul(streak)
+      .mul(sparkle.mul(14).add(0.09))
+      .mul(smoothstep(0.26, 0.67, ray.y.abs()).mul(0.94).oneMinus())
+      .mul(onRoad)
+      .mul(painted.oneMinus());
+    emitted = emitted.add(sky.mul(film)).add(glint);
   }
   if (coloured) {
     // Neon and the bridges' cables: their colour on the ground, and brighter where it lies in water.

@@ -155,3 +155,4 @@ Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation a
 
 - 1. Drive-side chase and cadence — 100% implemented.
 - 2. Sunset over the headland — 100% implemented.
+- 3. Reflections on damp asphalt — 100% implemented.
