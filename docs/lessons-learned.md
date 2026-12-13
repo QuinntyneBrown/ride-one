@@ -332,6 +332,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** The pale pavement went through the worn paint branch, which hid the first strip of mosaic.
 - **New lesson.** Set the edge finish after road paint. Let the distant blue wave blur to a single strip when its narrow outer lines would shimmer.
 
+### Ibiza 9 · The first beat (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** A dense patch on the climb sent 126,920 triangles to the GPU. Nearby lights pulled in several distant arches.
+- **New lesson.** Cut the glow and halo groups into normal road sections. The denser run then peaked below 98,000 triangles, and the largest call count stayed below 100.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on

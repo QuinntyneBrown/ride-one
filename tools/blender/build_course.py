@@ -523,7 +523,7 @@ FENCES_PART = "Fences"
 # spreads to face the eye (L2-166 AC21; `Kit.halo` in themes.py). Its UV is the corner.
 HALOS_PART = "Halos"
 WALL_KINDS = {"whitewash": 3, "tower": 3, "wall": 3}
-WIDER = {"Land": 4, "Beams": 6, "Glow": 6, "Leaves": 4, "Halos": 4, "Ground": 2}
+WIDER = {"Land": 4, "Beams": 6, "Leaves": 4, "Ground": 2}
 WHOLE = {"sea": "Sea", "sky": "Sky", "sun": "Sun", "island": "Conillera", "lamp-red": "StartRed", "lamp-green": "StartGreen"}
 
 
@@ -763,12 +763,12 @@ def build_road(road: Road, st: list[dict], length: float, col) -> None:
         strip(sand, i, -(kerb + TERRACE), 0.12, -(kerb + TERRACE + 8.0), -2.4)
 
     def chevron(d: float, lane: float) -> None:
-        for back in (0.0, 1.5):
-            tip, tail = d + 2.2 - back, d - back
+        for back in (0.0, 1.15, 2.3):
+            tip, tail = d + 1.84 - back, d - back
             for side in (1, -1):
                 a = road.pos(tail, lane + 1.5 * side, 0.03)
-                b_ = road.pos(tail - 0.7, lane + 1.5 * side, 0.03)
-                c = road.pos(tip - 0.7, lane, 0.03)
+                b_ = road.pos(tail - 0.43, lane + 1.5 * side, 0.03)
+                c = road.pos(tip - 0.43, lane, 0.03)
                 e = road.pos(tip, lane, 0.03)
                 chev.quad(a, b_, c, e) if side > 0 else chev.quad(e, c, b_, a)
 
@@ -1111,24 +1111,23 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
 
     def arch(d: float, radius: float, thick: float, deep: float, b: Builder, bulbs: bool = False) -> None:
         """A round arch over the road, feet on the sidewalks."""
-        i = road.index(d)
-        seg = 22
+        seg = 32
         for k in range(seg):
             a0, a1 = math.pi * k / seg, math.pi * (k + 1) / seg
             ring = []
             for a in (a0, a1):
                 for r in (radius - thick / 2, radius + thick / 2):
                     for along in (-deep / 2, deep / 2):
-                        ring.append(P(i, along, math.cos(a) * r, math.sin(a) * r - 0.2))
+                        ring.append(road.pos(d + along, math.cos(a) * r, math.sin(a) * r - 0.2))
             # ring: a0[(inner,back),(inner,front),(outer,back),(outer,front)], then a1 the same
             i0b, i0f, o0b, o0f, i1b, i1f, o1b, o1f = ring
-            b.quad(i0b, i1b, i1f, i0f)
-            b.quad(o0f, o1f, o1b, o0b)
-            b.quad(i0b, o0b, o1b, i1b)
-            b.quad(i0f, i1f, o1f, o0f)
+            b.quad(i0f, i1f, i1b, i0b)
+            b.quad(o0b, o1b, o1f, o0f)
+            b.quad(i1b, o1b, o0b, i0b)
+            b.quad(o0f, o1f, i1f, i0f)
             if bulbs:
                 for along in (-deep / 2 - 0.12, deep / 2 + 0.12):
-                    diamond(B["bulb"], P(i, along, math.cos((a0 + a1) / 2) * radius, math.sin((a0 + a1) / 2) * radius - 0.2), 0.16)
+                    diamond(B["bulb"], road.pos(d + along, math.cos((a0 + a1) / 2) * radius, math.sin((a0 + a1) / 2) * radius - 0.2), 0.16)
 
     tail, fin = road.index(length - 220), road.index(length)
     az = math.atan2(s[fin]["y"] - s[tail]["y"], s[fin]["x"] - s[tail]["x"])
@@ -1380,17 +1379,48 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
     beams(P(fi, 30, -(front + 2), 8.0), s[fi]["h"] + math.pi / 2, 4)
     beams(P(i0, 70, -(front + 2), 8.0), yaw0 + math.pi / 2, 3)
 
-    # A round neon arch at the foot of every effort, and cyan flags where each recovery begins.
+    def beat_gate(d: float, number: int) -> None:
+        """The effort starts at the leading edge. Alternating ribs carry its colour up the hill."""
+        hot, cool = B[("neon-pink","glow-door","neon-violet")[number % 3]], B["neon-cyan"]
+        arch(d+.68, 6.86, 1.16, 1.36, B["dark"])
+        arch(d+.53, 6.28, .14, 1.28, cool)
+        arch(d-.07, 7.37, .13, .18, hot)
+        for j in range(3):
+            arch(d+4+j*3.6, 6.68-j*.12, .17, .29, (hot, cool, hot)[j])
+        # Each bar has a letterbox of dark frame, a luminous face and a
+        # floating peak. The two halves mirror one another around the crest.
+        for j in range(63):
+            angle = (j+.5)*math.pi/63
+            beat = abs(j-31)
+            peak = .54 + (1.08, .21, .66, .14, .42)[beat%5] + .55*math.cos(beat*.8)
+            peak *= smoothstep(0, .57, math.sin(angle))
+            def band(mat, inner, outer, depth, half):
+                def vertex(r, a):
+                    return road.pos(d+depth, r*math.cos(a), r*math.sin(a)-.2)
+                a,b = angle-half, angle+half
+                mat.quad(vertex(inner,a),vertex(inner,b),vertex(outer,b),vertex(outer,a))
+            band(B["dark"], 7.38, 7.78+peak, .1, .021)
+            band(hot if beat%4 else B["bulb"], 7.48, 7.71+peak, .02, .015)
+            band(cool, 7.85+peak, 7.99+peak, .02, .015)
+            band(cool if beat%6<3 else hot, 6.58, 7.09, -.04, .018)
+            if j % 5 == 1:
+                kit.halo(road.pos(d-.2,6.81*math.cos(angle),6.81*math.sin(angle)-.2),"neon-cyan")
+
+    # A fan of bars at every effort and descending cyan lights at recovery.
     efforts = 0
     for stage in st:
         if stage["kind"] == "work" and stage["from"] > 1:
-            arch(stage["from"], kerb + 1.4, 0.5, 0.7, B[NEONS[efforts % len(NEONS)]])
-            arch(stage["from"] + 0.9, kerb + 0.75, 0.16, 0.3, B[NEONS[(efforts + 2) % len(NEONS)]])
+            beat_gate(stage["from"], efforts)
             efforts += 1
         elif stage["kind"] == "recover":
             i = road.index(stage["from"])
             for side in (1, -1):
-                B["neon-cyan"].box(P(i, 0, (kerb + 0.6) * side, 0.12), (0.1, 0.5, 4.2), s[i]["h"])
+                for j in range(5):
+                    at = stage["from"] + j * 1.6
+                    height = 4.1 - j * .61
+                    off = side*(kerb+.62)
+                    B["dark"].box(road.pos(at, off, .12), (.21, .42, height), s[i]["h"])
+                    B["neon-cyan"].box(road.pos(at, off, height*.27), (.26, .47, height*.74), s[i]["h"])
 
     # The DJ terrace on a rock above the strip, mid-course and above the finish: decks, stacks, beams, a crowd.
     for share in (0.37, 0.975):
