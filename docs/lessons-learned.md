@@ -338,6 +338,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** A dense patch on the climb sent 126,920 triangles to the GPU. Nearby lights pulled in several distant arches.
 - **New lesson.** Cut the glow and halo groups into normal road sections. The denser run then peaked below 98,000 triangles, and the largest call count stayed below 100.
 
+### Ibiza 10 · The last light (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** The detailed crowd brought the busiest approach to 129,948 triangles. Reusing the imported geometry bounds also drew far too many distant objects.
+- **New lesson.** Recompute bounds from the unpacked mesh, extend only the confetti bound for drift and cull the articulated spectators in short sections. That brought the peak in the same sample down to 93,388 triangles.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on

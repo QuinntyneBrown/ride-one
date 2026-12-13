@@ -34,6 +34,7 @@ async function colours(
     let petals = 0;
     let mosaic = 0;
     let cyan = 0;
+    let coral = 0;
     let gaps = 0;
     let red = 0,
       gold = 0,
@@ -52,11 +53,12 @@ async function colours(
       if (r > 169 && r > g + 86 && b > g + 21 && b < r - 12) petals++;
       if (b > r + 26 && b > g + 10 && r < 105 && b > 75) mosaic++;
       if (b > 188 && g > 175 && r < 128) cyan++;
+      if (r > 213 && g < 123 && b < 139 && b > 39) coral++;
       if (r > 235 && g < 95 && b < 85) red++;
       if (r > 248 && g > 223 && b > 164) gold++;
       if (b > r + 30 && b > g + 10 && g > 75) blue++;
     }
-    return { red, cyan, mosaic, petals, pine, turquoise, gold, blue, gaps };
+    return { red, coral, cyan, mosaic, petals, pine, turquoise, gold, blue, gaps };
   }, shot.toString('base64'));
 }
 
@@ -162,4 +164,16 @@ test('light bars on the first effort', async ({ page, bluetooth, course }) => {
   await page.clock.fastForward(148000);
   await page.clock.runFor(208);
   expect((await colours(page, ride, 0.22, 0.01, 0.56, 0.37)).cyan).toBeGreaterThan(630);
+});
+
+// Given the final straight, when the rider approaches the golden arch, then coral rays reach over the road.
+test('the final sunburst frames the sunset', async ({ page, bluetooth, course }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await course.pin('low');
+  const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+  await courseDrawnOnPausedClock(page, ride, 30);
+  await page.clock.fastForward(1196000);
+  await page.clock.runFor(208);
+  expect((await colours(page, ride, 0.23, 0.015, 0.54, 0.268)).coral).toBeGreaterThan(4000);
 });

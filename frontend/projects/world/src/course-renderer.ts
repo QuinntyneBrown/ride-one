@@ -44,6 +44,7 @@ import {
   parseCourse,
 } from './course';
 import { CourseCyclistKit, type RiderModel as Cyclist } from './course-cyclist';
+import { confettiMaterial } from './confetti-material';
 import { fenceMaterial } from './fence-material';
 import { type GroundEye, groundMaterial, surfaceTexture } from './ground-material';
 import { haloMaterial } from './halo-material';
@@ -87,6 +88,7 @@ const DRAW_DISTANCE: Readonly<Record<string, number>> = {
   Land: 950,
   Ground: 420,
   Solid: 250,
+  Spectators: 112,
   Walls: 220,
   Windows: 160,
   Fences: 120,
@@ -223,7 +225,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
   private startRed: Mesh | null = null;
   private startGreen: Mesh | null = null;
   private beams: MeshBasicMaterial | null = null;
-  private readonly confetti: Mesh[] = [];
+  private confettiClock: ((seconds: number) => void) | null = null;
   /** The rider's shadow in the sun: their own figure, laid on the road (sun-shadow.ts). */
   private sunShadow: SunShadow | null = null;
   /** Under street lamps the rider's shadow is the lamps' instead (rider-shadows.ts). */
@@ -405,7 +407,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
     for (const { mesh } of this.chunks) mesh.geometry.dispose();
     this.near.clear();
     this.chunks.length = 0;
-    this.confetti.length = 0;
+    this.confettiClock = null;
     for (const d of this.disposables) d.dispose();
     this.disposables.length = 0;
     this.you = null;
@@ -443,6 +445,8 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.sun.color.setHex(look.light.colour);
     this.sun.intensity = look.light.intensity;
     const detail = surfaceTexture();
+    const paper = confettiMaterial();
+    this.confettiClock = paper.at;
     // The map comes as a few groups of meshes, coloured by vertex and cut into chunks along the road (ADR 0034).
     // Each group shares a material. Detail comes from a small generated tile.
     const lit = { vertexColors: true, flatShading: true } as const;
@@ -452,13 +456,14 @@ export class ThreeCourseRenderer implements CourseRenderer {
       Pines: pineMaterial(detail),
       Arcades: arcadeMaterial(detail),
       Solid: new MeshLambertMaterial(lit),
+      Spectators: new MeshLambertMaterial(lit),
       Leaves: new MeshLambertMaterial({ ...lit, side: DoubleSide }),
       Palms: palmMaterial(),
       Shade: shadeMaterial(),
       Sea: new MeshLambertMaterial(lit),
       Conillera: new MeshLambertMaterial({ ...lit, emissive: 0x835878, fog: false }),
       Glow: new MeshBasicMaterial(glow),
-      Confetti: new MeshBasicMaterial({ ...glow, side: DoubleSide }),
+      Confetti: paper.material,
       StartRed: new MeshBasicMaterial(glow),
       StartGreen: new MeshBasicMaterial(glow),
       Beams: new MeshBasicMaterial({
@@ -583,13 +588,14 @@ export class ThreeCourseRenderer implements CourseRenderer {
       // The map is set once and never moves: its matrices are worked out here, not every frame.
       mesh.matrixAutoUpdate = false;
       mesh.updateMatrix();
-      if (group === 'Confetti') this.confetti.push(mesh);
       if (group === 'StartRed') this.startRed = mesh;
       if (group === 'StartGreen') this.startGreen = mesh;
       if (chunk !== undefined) {
         mesh.geometry.computeBoundingSphere();
         const sphere = mesh.geometry.boundingSphere;
         if (sphere) {
+          // Confetti alone moves in unquantised metres (pack_glb.py).
+          if (group === 'Confetti') sphere.radius += 10;
           // A mesh's positions are steps of its own box, put back by its place and scale in the map (pack_glb.py):
           // its middle and its reach are worked out in the map's axes, not its own.
           mesh.updateMatrixWorld(true);
@@ -614,10 +620,9 @@ export class ThreeCourseRenderer implements CourseRenderer {
     // The map is some hundreds of chunks, and a frame draws a few dozen of them. A chunk that is only hidden is
     // still walked twice by every frame (to place it and to ask whether it is in view), so the chunks are taken out
     // of the map and only those near the camera are in the scene (`choose`). Each keeps its place in the world as
-    // its own, worked out here once. The confetti moves in the map's axes and stays where it is.
+    // its own, worked out here once. The confetti moves in the vertex shader.
     this.scene.add(this.near);
     for (const chunk of this.chunks) {
-      if (chunk.group === 'Confetti') continue;
       chunk.mesh.matrix.copy(chunk.mesh.matrixWorld);
       this.near.add(chunk.mesh);
       chunk.near = true;
@@ -786,11 +791,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.skyClock?.(time);
     this.waterClock?.(time);
     this.rain?.at(time);
-    for (const confetti of this.confetti) {
-      confetti.position.y = 0.45 * Math.sin(time * 1.3);
-      confetti.rotation.y = 0.012 * Math.sin(time * 0.9);
-      confetti.updateMatrix();
-    }
+    this.confettiClock?.(time);
   }
 
   /** Draws only the chunks of the map near enough to the camera; the haze hides the rest. */
@@ -806,12 +807,8 @@ export class ThreeCourseRenderer implements CourseRenderer {
       const reach = chunk.reach * far;
       const show = dx * dx + dy * dy + dz * dz < reach * reach;
       chunk.mesh.visible = show;
-      // In the scene only while it is near; a chunk the map still holds (the confetti) is hidden, not taken out.
-      if (
-        show !== chunk.near &&
-        chunk.mesh.parent !== this.map &&
-        chunk.mesh.parent?.parent !== this.map
-      ) {
+      // Walk the map only as far as this step can draw it.
+      if (show !== chunk.near) {
         if (show) this.near.add(chunk.mesh);
         else this.near.remove(chunk.mesh);
         chunk.near = show;

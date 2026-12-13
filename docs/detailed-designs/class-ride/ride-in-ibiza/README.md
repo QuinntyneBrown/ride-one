@@ -320,3 +320,7 @@ Project each planted palm along the same sunset bearing as the bicycle. Use the 
 ### The first beat (L2-174 AC21)
 
 Centre the illuminated arch on the actual start metre of each effort. Use a dark structural section, a luminous inset, a stepped radial crest like a music level meter and smaller accent rings following the grade. Echo that rhythm in the cyan recovery markers and painted chevrons. Place them in the existing groups without another render pass.
+
+### The last light (L2-174 AC22)
+
+Build the golden gateway around the same finish metre. Sweep the bands overhead from both kerbs toward a radiant crown. Use tapered articulated silhouettes for the crowd with varied posture and summer clothing. Each slip of confetti carries its own phase and corner in its UV. Drive the drift, turning and fall with one uniform on the course clock, preserving pause and teardown. Use the existing glow groups and a single material for the confetti.
