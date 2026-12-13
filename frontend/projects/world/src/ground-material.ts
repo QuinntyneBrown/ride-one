@@ -6,6 +6,9 @@
 // map's file, no light for the GPU to add up.
 import {
   abs,
+  fract,
+  fwidth,
+  sin,
   cameraPosition,
   positionWorld,
   float,
@@ -117,11 +120,34 @@ export function groundMaterial(
     cracks.mul(0.6).oneMinus(),
   );
   // Pavements and shoulders: their own colour, mottled.
-  const beside = base
+  const edge = base
     .mul(grain.mul(0.7).add(0.5))
     .mul(mix(0.6, 1.05, broad.g))
     .mul(middle.b.mul(0.5).oneMinus());
-  const dry = mix(mix(beside, asphalt, onRoad), paint, painted);
+  // Limestone blocks in a staggered bond with an inlaid blue wave.
+  // Filter the grout as it disappears into the distance.
+  const offset = abs(left).sub(roadHalfWidth);
+  const row = offset.mul(1.55);
+  const bond = vec2(row, along.mul(0.82).add(row.floor().mul(0.5)));
+  const gap = abs(fract(bond).sub(0.5));
+  const grout = smoothstep(0.476, 0.5, max(gap.x, gap.y)).mul(
+    smoothstep(0.035, 0.27, fwidth(bond.y)).oneMinus(),
+  );
+  const wave = abs(offset.sub(2.03).add(sin(along.mul(1.62)).mul(0.39)));
+  const line = smoothstep(0.18, 0.23, wave)
+    .oneMinus()
+    .add(smoothstep(0.027, 0.051, abs(wave.sub(0.39))).oneMinus());
+  const border = mix(
+    line,
+    smoothstep(0.2, 0.86, abs(offset.sub(2.03)))
+      .oneMinus()
+      .mul(0.49),
+    smoothstep(0.08, 0.38, fwidth(along)),
+  );
+  const tint = mix(vec3(0.86, 0.63, 0.42), vec3(0.006, 0.115, 0.29), border);
+  const stone = tint.mul(middle.r.mul(0.44).add(0.73)).mul(mix(0.97, 0.32, grout));
+  const paving = smoothstep(0.59, 0.62, offset).mul(smoothstep(4.2, 4.4, offset).oneMinus());
+  const dry = mix(mix(mix(edge, asphalt, onRoad), paint, painted), stone, paving);
   // Standing water: it lies in the broad patches and the wheel tracks' hollows, more of it the wetter the ground.
   // Paving seams and drainage run along the direction of travel.
   const seams = texture(detail, place.mul(vec2(0.83, 0.075))).g;

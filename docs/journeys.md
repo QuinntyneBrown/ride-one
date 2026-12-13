@@ -66,3 +66,4 @@ Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation a
 - 5. The anchorage — 100% implemented.
 - 6. Pine groves and limestone — 100% implemented.
 - 7. Flowered arcades — 100% implemented.
+- 8. Dappled promenade — 100% implemented.

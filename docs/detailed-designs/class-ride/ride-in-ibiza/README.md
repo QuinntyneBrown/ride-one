@@ -312,3 +312,7 @@ Place clusters of stone pines on gently sloping dry ground in the course build. 
 ### Flowered arcades (L2-174 AC19)
 
 Build a deep colonnade with open arches at promenade level, a balcony with a striped canopy, and corner panels. Use one cutout material with local coordinates for the openings, plaster reveals, warm lighting around the piers, flowers and the sunset sign. Reuse the terrace lights and remove the floating boxes and decorative slats they replace.
+
+### Dappled promenade (L2-174 AC20)
+
+Project each planted palm along the same sunset bearing as the bicycle. Use the minimum altitude from AC12 and clip each patch to the strips of the road and promenade. Each patch stores coordinates in the plane of the shadow. Soften the trunk and break the crown into fronds in the material without rendering a shadow map. Draw a wave border in local road coordinates with fine grout that fades at distance.

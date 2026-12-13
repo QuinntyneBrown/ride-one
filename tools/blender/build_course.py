@@ -338,6 +338,7 @@ MATERIALS: dict[str, dict] = {
     "stone": {"color": 0xB9A58C, "rough": 0.95},
     "sand": {"color": 0xE6CFA0, "rough": 1.0},
     "arcade": {"color": 0xFFEDCF, "double": True},
+    "shade": {"color": 0x221635, "double": True},
     "pine": {"color": 0x336346, "double": True},
     "terrain": {"color": 0xFFFFFF, "rough": 1.0, "vertex": True},
     "sea": {"color": 0x1F9AA6, "rough": 0.15, "metal": 0.1},
@@ -537,6 +538,8 @@ def group_of(mat: str) -> tuple[str, bool]:
         return "Confetti", True
     if mat == "arcade":
         return "Arcades", True
+    if mat == "shade":
+        return "Shade", True
     if mat == "pine":
         return "Pines", True
     if mat == "terrain":
@@ -570,7 +573,7 @@ def group_material(name: str):
                 setattr(mat, key, value)
             except (AttributeError, TypeError):
                 pass
-    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms", "Pines", "Arcades")
+    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms", "Pines", "Arcades", "Shade")
     return mat
 
 
@@ -603,7 +606,7 @@ def assemble(road: "Road", col) -> dict:
                 cx = sum(part.verts[i][0] for i in face) / len(face)
                 cy = sum(part.verts[i][1] for i in face) / len(face)
                 _, j, _ = road.tree.find((cx, cy, 0.0))
-                span = per_chunk // 3 if group == "Palms" else per_chunk * WIDER.get(group, 1)
+                span = per_chunk // 3 if group in ("Palms", "Shade") else per_chunk * WIDER.get(group, 1)
                 name = f"{group}_{j // span:03d}"
             mesh = meshes.setdefault(name, {"group": group, "verts": [], "cols": [], "uvs": [], "faces": [], "index": {}})
             ids = []
@@ -629,7 +632,7 @@ def assemble(road: "Road", col) -> dict:
                     shade = 0.74 + 0.3 * smoothstep(0.0, 4.5, lift) if lift > 0.2 else (0.62 if lift < -0.3 else 1.0)
                     c = (c[0] * shade, c[1] * shade, c[2] * shade, 1.0)
                 key = (round(v[0], 3), round(v[1], 3), round(v[2], 3), round(c[0], 3), round(c[1], 3), round(c[2], 3))
-                if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades"):
+                if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades", "Shade"):
                     key = (*key, *part.uvs[i])
                 if walled:
                     _, near, _ = road.tree.find((v[0], v[1], 0.0))
@@ -640,7 +643,7 @@ def assemble(road: "Road", col) -> dict:
                     at = mesh["index"][key] = len(mesh["verts"])
                     mesh["verts"].append(v)
                     mesh["cols"].append(c)
-                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades"):
+                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades", "Shade"):
                         mesh["uvs"].append(part.uvs[i])
                     if walled:
                         mesh["uvs"].append(wall_uv)
@@ -899,7 +902,7 @@ def build_terrain(road: Road, col, cell: float = 18.0):
     return obj, height_at
 
 
-def palm(trunk: Builder, leaf: Builder, dark_leaf: Builder, x: float, y: float, z: float, rng: random.Random) -> None:
+def palm(trunk: Builder, leaf: Builder, dark_leaf: Builder, x: float, y: float, z: float, rng: random.Random) -> tuple[float, float, float]:
     height, lean, yaw = rng.uniform(6.0, 9.5), rng.uniform(0.0, 1.4), rng.uniform(0, math.tau)
     rings = []
     for k in range(4):
@@ -948,6 +951,7 @@ def palm(trunk: Builder, leaf: Builder, dark_leaf: Builder, x: float, y: float, 
             for start, end in ((.28, .57), (.57, .8)):
                 panel((start, 1), (start, -1), (end, -1), (end, 1))
             panel((.8, 1), (.8, -1), (1, 0))
+    return top
 
 
 SKY_SECTORS = 1
@@ -1126,6 +1130,28 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
                 for along in (-deep / 2 - 0.12, deep / 2 + 0.12):
                     diamond(B["bulb"], P(i, along, math.cos((a0 + a1) / 2) * radius, math.sin((a0 + a1) / 2) * radius - 0.2), 0.16)
 
+    tail, fin = road.index(length - 220), road.index(length)
+    az = math.atan2(s[fin]["y"] - s[tail]["y"], s[fin]["x"] - s[tail]["x"])
+    shade = B["shade"] = Builder("Shade", "shade")
+    shade.uvs = []
+
+    def cast(i, x, y, top):
+        # Work in the palm's plane, with U along the shadow and V across.
+        # The same minimum solar altitude as the rider keeps the patch local.
+        length = (top[2] - s[i]["z"]) / math.tan(math.radians(20))
+        dx, dy = top[0] - x - length * math.cos(az), top[1] - y - length * math.sin(az)
+        scale = math.hypot(dx, dy)
+        dx, dy = dx / scale, dy / scale
+        for j in range(max(0, i-10), min(n-1, i+10)):
+            for lo, hi, h in ((-front, -kerb, .12), (-kerb, kerb, .0), (kerb, kerb+SIDEWALK, .12)):
+                points = [road.at(k, l, h + .042) for k, l in ((j,lo),(j+1,lo),(j+1,hi),(j,hi))]
+                uv = [(((a-x)*dx + (b-y)*dy)/scale, (b-y)*dx - (a-x)*dy) for a,b,_ in points]
+                u,v = zip(*uv)
+                if max(u)<0 or min(u)>1.52 or max(v)<-5 or min(v)>5:
+                    continue
+                shade.quad(*points)
+                shade.uvs.extend(uv)
+
     # Stagger the opposite row without changing the seed for buildings and lights.
     avenue = random.Random(801)
     # Palms: along the seawall on the left, on the promenade's kerb on the right.
@@ -1135,12 +1161,14 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         off = (kerb + SIDEWALK + 1.9) if side > 0 else -(kerb + 1.3)
         x, y, z = road.at(i, off + rng.uniform(-0.3, 0.3))
         if road.clear_of_road(x, y, 7.5, i):
-            palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side > 0 else 0.0), rng)
+            crown = palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side > 0 else 0.0), rng)
+            cast(i, x, y, crown)
         if avenue.random() < .72:
             other = -(kerb + 1.3) if side > 0 else kerb + SIDEWALK + 1.9
             x, y, z = road.at(i+1, other + avenue.uniform(-.3, .3))
             if road.clear_of_road(x, y, 7.5, i+1):
-                palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side < 0 else 0), avenue)
+                crown = palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side < 0 else 0), avenue)
+                cast(i+1, x, y, crown)
         i += rng.choice((4, 5, 6))
 
     # Rocks under the seawall, all the way along.
@@ -1456,8 +1484,6 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         yachts += 1
 
     # The finale rides into the sunset: the sun sits where the last stretch points, Conillera beside it.
-    tail, fin = road.index(length - 220), road.index(length)
-    az = math.atan2(s[fin]["y"] - s[tail]["y"], s[fin]["x"] - s[tail]["x"])
     fx, fy = s[fin]["x"], s[fin]["y"]
     dist_, radius, alt = 5200.0, 520.0, 300.0
     sx, sy = fx + math.cos(az) * dist_, fy + math.sin(az) * dist_
