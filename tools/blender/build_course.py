@@ -529,6 +529,8 @@ def group_of(mat: str) -> tuple[str, bool]:
     if mat in WHOLE:
         return WHOLE[mat], False
     spec = MATERIALS[mat]
+    if mat in ("leaf", "leaf-dark", "trunk"):
+        return "Palms", True
     if mat == "confetti":
         return "Confetti", True
     if mat == "terrain":
@@ -562,7 +564,7 @@ def group_material(name: str):
                 setattr(mat, key, value)
             except (AttributeError, TypeError):
                 pass
-    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams")
+    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms")
     return mat
 
 
@@ -595,7 +597,8 @@ def assemble(road: "Road", col) -> dict:
                 cx = sum(part.verts[i][0] for i in face) / len(face)
                 cy = sum(part.verts[i][1] for i in face) / len(face)
                 _, j, _ = road.tree.find((cx, cy, 0.0))
-                name = f"{group}_{j // (per_chunk * WIDER.get(group, 1)):03d}"
+                span = per_chunk // 3 if group == "Palms" else per_chunk * WIDER.get(group, 1)
+                name = f"{group}_{j // span:03d}"
             mesh = meshes.setdefault(name, {"group": group, "verts": [], "cols": [], "uvs": [], "faces": [], "index": {}})
             ids = []
             walled = group == "Walls"
@@ -620,7 +623,7 @@ def assemble(road: "Road", col) -> dict:
                     shade = 0.74 + 0.3 * smoothstep(0.0, 4.5, lift) if lift > 0.2 else (0.62 if lift < -0.3 else 1.0)
                     c = (c[0] * shade, c[1] * shade, c[2] * shade, 1.0)
                 key = (round(v[0], 3), round(v[1], 3), round(v[2], 3), round(c[0], 3), round(c[1], 3), round(c[2], 3))
-                if group in ("Windows", "Fences", "Halos"):
+                if group in ("Windows", "Fences", "Halos", "Palms"):
                     key = (*key, *part.uvs[i])
                 if walled:
                     _, near, _ = road.tree.find((v[0], v[1], 0.0))
@@ -631,7 +634,7 @@ def assemble(road: "Road", col) -> dict:
                     at = mesh["index"][key] = len(mesh["verts"])
                     mesh["verts"].append(v)
                     mesh["cols"].append(c)
-                    if group in ("Windows", "Fences", "Halos"):
+                    if group in ("Windows", "Fences", "Halos", "Palms"):
                         mesh["uvs"].append(part.uvs[i])
                     if walled:
                         mesh["uvs"].append(wall_uv)
@@ -880,32 +883,48 @@ def palm(trunk: Builder, leaf: Builder, dark_leaf: Builder, x: float, y: float, 
         t = k / 3
         cx = x + math.cos(yaw) * lean * t * t
         cy = y + math.sin(yaw) * lean * t * t
-        r = 0.28 * (1 - 0.45 * t)
+        r = 0.24 * (1 - 0.46 * t)
         rings.append([(cx + math.cos(a) * r, cy + math.sin(a) * r, z - 0.4 + (height + 0.4) * t) for a in (0, 1.257, 2.513, 3.77, 5.027)])
     for k in range(3):
         for j in range(5):
             trunk.quad(rings[k][j], rings[k][(j + 1) % 5], rings[k + 1][(j + 1) % 5], rings[k + 1][j])
+            # Negative U identifies the bark. V measures metres above the base.
+            low, high = (height + .4) * k / 3, (height + .4) * (k + 1) / 3
+            u, v = -1 - j / 5, -1 - (j + 1) / 5
+            trunk.uvs.extend(((u, low), (v, low), (v, high), (u, high)))
     top = (x + math.cos(yaw) * lean, y + math.sin(yaw) * lean, z + height)
-    # Nine fronds, each arching out and drooping at its tip, in two greens.
+    # Keep the same three draws per branch so the rest of the island stays put.
+    # The older fronds droop below two tiers of newer, more upright growth.
     for j in range(9):
         a = yaw + j * math.tau / 9 + rng.uniform(-0.2, 0.2)
         reach, droop = rng.uniform(3.0, 4.2), rng.uniform(1.2, 2.4)
-        ca, sa = math.cos(a), math.sin(a)
-        w = 0.55
-        spine = [
-            top,
-            (top[0] + ca * reach * 0.35, top[1] + sa * reach * 0.35, top[2] + 0.55),
-            (top[0] + ca * reach * 0.72, top[1] + sa * reach * 0.72, top[2] + 0.15),
-            (top[0] + ca * reach, top[1] + sa * reach, top[2] - droop),
-        ]
-        b = leaf if j % 3 else dark_leaf
-        l1 = (spine[1][0] - sa * w, spine[1][1] + ca * w, spine[1][2] - 0.1)
-        r1 = (spine[1][0] + sa * w, spine[1][1] - ca * w, spine[1][2] - 0.1)
-        l2 = (spine[2][0] - sa * w * 0.8, spine[2][1] + ca * w * 0.8, spine[2][2] - 0.15)
-        r2 = (spine[2][0] + sa * w * 0.8, spine[2][1] - ca * w * 0.8, spine[2][2] - 0.15)
-        b.tri(top, r1, l1)
-        b.quad(l1, r1, r2, l2)
-        b.tri(l2, r2, spine[3])
+        for tier, (turn, lift, size, sag, width) in enumerate((
+            (0, 1.7, 1.32, 1.18, .73),
+            (.19, 2.75, 1.21, .85, .67),
+            (.43, 3.25, 1.02, .54, .54),
+        )):
+            angle = a + turn
+            ca, sa = math.cos(angle), math.sin(angle)
+            b = leaf if tier else dark_leaf
+            rise = lift + .65 * math.cos(3 * angle)
+            length = reach * size
+            fall = droop * sag
+            # Sample a falling arc. U runs along the rachis, V either side of it.
+            def point(t, side):
+                spread = side * math.sin(t * math.pi) ** .6 * width
+                outward = length * t
+                arch = (2 * t - t * t) * rise - t ** 3 * (fall + .85)
+                return (top[0] + ca * outward - sa * spread, top[1] + sa * outward + ca * spread,
+                        top[2] + arch + spread * math.sin(angle) * .65)
+
+            def panel(*corners):
+                b.faces.append(tuple(b.v(point(t, side)) for t, side in corners))
+                b.uvs.extend(corners)
+
+            panel((0, 0), (.28, -1), (.28, 1))
+            for start, end in ((.28, .57), (.57, .8)):
+                panel((start, 1), (start, -1), (end, -1), (end, 1))
+            panel((.8, 1), (.8, -1), (1, 0))
 
 
 SKY_SECTORS = 1
@@ -951,6 +970,8 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
     ).split() + NEONS + BEAMS + CROWD
     B = {name: Builder("".join(p.title() for p in name.split("-")), name) for name in names}
     B["whitewash"].name, B["dark"].name, B["paint"].name = "Clubs", "Dark", "GatePaint"
+    for part in ("trunk", "leaf", "leaf-dark"):
+        B[part].uvs = []
     # The kit (themes.py): framed windows, railings, the glow round a light and the
     # light it throws, which the app draws and the course file carries.
     kit = themes.Kit(road, st, length, height_at, rng, B, STEP, ROAD_HALF)
@@ -1082,6 +1103,8 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
                 for along in (-deep / 2 - 0.12, deep / 2 + 0.12):
                     diamond(B["bulb"], P(i, along, math.cos((a0 + a1) / 2) * radius, math.sin((a0 + a1) / 2) * radius - 0.2), 0.16)
 
+    # Stagger the opposite row without changing the seed for buildings and lights.
+    avenue = random.Random(801)
     # Palms: along the seawall on the left, on the promenade's kerb on the right.
     i = 3
     while i < n - 2:
@@ -1090,6 +1113,11 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         x, y, z = road.at(i, off + rng.uniform(-0.3, 0.3))
         if road.clear_of_road(x, y, 7.5, i):
             palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side > 0 else 0.0), rng)
+        if avenue.random() < .72:
+            other = -(kerb + 1.3) if side > 0 else kerb + SIDEWALK + 1.9
+            x, y, z = road.at(i+1, other + avenue.uniform(-.3, .3))
+            if road.clear_of_road(x, y, 7.5, i+1):
+                palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side < 0 else 0), avenue)
         i += rng.choice((4, 5, 6))
 
     # Rocks under the seawall, all the way along.
