@@ -309,3 +309,15 @@ the drive side visible, the road ahead open and the existing controls in place.
 At the top of the stroke the shoe travels towards the front wheel.
 
 **The rider at dusk.** Given the sunset on the course, when the rider is seen from behind, then the seat post carries a steady red light even at the lowest step. Pale bands on the signal jersey, silver socks and the helmet catch the last light against cool shadows.
+
+**Sunset over the headland.** Given the rider turns into the sun, when the headland comes into view, then a white-gold disc lights the edges of layered clouds. Haze separates the distant shore from the near palms. Away from the sun the upper sky is cool blue.
+
+**Light on the road after a shower.** Given damp asphalt in Ibiza, when the rider looks down the road, then the sky reflects in the wheel tracks, the sun draws a broken path of light towards the rider, and the painted lines stay distinct.
+
+**Palms on the promenade.** Given a palm stands against the sky, when the rider approaches, then daylight shows between narrow leaflets on the arched fronds. The higher crown is sunlit and the lower fronds droop towards a ringed trunk.
+
+**Anchorage.** Given the bay on the first effort, when the rider draws level with the anchorage, then white and coral sails rise above a band of turquoise water with sunlit wave crests. The low step keeps both the sails and the reflections.
+
+**Pine groves and limestone.** Given the open stretch beside the bay, when the rider approaches the climb, then pine groves break up the inland skyline and layers of pale rock and scrub run down the cliff to the sea.
+
+**Flowered arcades.** Given the beach clubs at dusk, when the rider passes the terraces, then flowering vines trail over whitewashed arches, lit windows and shaded balconies. The corner signs show a sunset.

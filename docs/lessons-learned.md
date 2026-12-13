@@ -290,6 +290,42 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** The first standing key went into the seated clip. The frame index was 30.999999.
 - **New lesson.** Split baked clips halfway between keys. Check a complete stroke on a steep ramp as well as on the grid.
 
+### Ibiza 2 · Sunset over the headland (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** The sky shipped in the file took precedence over the shader.
+- **New lesson.** Count triangles and check the sun in the actual loaded course. Use the bearing from the course file for sky, road and sea.
+
+### Ibiza 3 · Reflections on damp asphalt (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** Broad patches alone looked like clouds painted on the road.
+- **New lesson.** Read the existing detail along the direction of travel and break up the solar highlight at the scale of the aggregate.
+
+### Ibiza 4 · Feathered palms (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** Distant needles flickered and very fine gaps closed up at low resolution.
+- **New lesson.** Split each arched frond into leaflets close to the rider and close the gaps as it recedes. Check the silhouette on both GPU paths.
+
+### Ibiza 5 · The anchorage (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** Boats placed around the radius of the island were nearly invisible from the road. Lowering the wall exposed the pointed tops of the rocks.
+- **New lesson.** Check depth at three points under each keel and keep the moorings close to the first deep water off each cove.
+
+### Ibiza 6 · Pine groves and limestone (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** Sampling needles in world coordinates pulled them into streaks when a tree crossed a turn.
+- **New lesson.** Use the local crown coordinates with a colour offset for each variety. Use the broadest projection on steep limestone.
+
+### Ibiza 7 · Flowered arcades (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** The balcony clipped the first sign and flat doors broke the illusion when seen from the bend.
+- **New lesson.** Set the whole sign out on a bracket and reuse the lit rooms behind the arched openings. Two cutout storeys cost less than the old pergola slats.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on

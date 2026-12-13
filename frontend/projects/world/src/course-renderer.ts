@@ -50,6 +50,9 @@ import { haloMaterial } from './halo-material';
 import { colouredGlow, LampGlow } from './lamp-glow';
 import { colourLightMap, lampLightMap } from './lamp-light-map';
 import { skyMaterial } from './sky-material';
+import { arcadeMaterial } from './arcade-material';
+import { pineMaterial, landMaterial } from './headland-material';
+import { palmMaterial } from './palm-material';
 import { type Rain, rain } from './rain';
 import { RiderBatch } from './rider-batch';
 import { RiderBody } from './rider-body';
@@ -91,6 +94,9 @@ const DRAW_DISTANCE: Readonly<Record<string, number>> = {
   Glow: 400,
   Beams: 460,
   Leaves: 210,
+  Palms: 205,
+  Pines: 370,
+  Arcades: 245,
   Confetti: 300,
 };
 /** The start lights are drawn until the rider is this many metres up the road. */
@@ -98,7 +104,7 @@ const START_LIGHTS = 150;
 /** How often, in frames, the chunks to draw are chosen. */
 const CHUNK_SWEEP = 12;
 /** The haze the distance fades into, from these metres to these; its colour is the course's (`courseLook`). */
-const FOG: readonly [number, number] = [200, 1500];
+const FOG: readonly [number, number] = [65, 680];
 /** The material for everything of a rider that is coloured by vertex, each part with its own finish. */
 function riderMaterial(): MeshStandardNodeMaterial {
   const material = new MeshStandardNodeMaterial({ vertexColors: true });
@@ -431,32 +437,26 @@ export class ThreeCourseRenderer implements CourseRenderer {
   private build(map: Object3D, canvas: HTMLCanvasElement): void {
     // The course's world: its sky, its haze and its lights (a course that names none is Ibiza's sunset).
     const look = courseLook(this.course!.file);
-    this.scene.fog = new Fog(look.haze, FOG[0], FOG[1]);
+    this.scene.fog = new Fog(0xeabfae, FOG[0], FOG[1]);
     this.scene.background = new Color(look.haze);
     this.sun.color.setHex(look.light.colour);
     this.sun.intensity = look.light.intensity;
+    const detail = surfaceTexture();
     // The map comes as a few groups of meshes, coloured by vertex and cut into chunks along the road (ADR 0034).
-    // Each group is drawn with one cheap material: no texture, no PBR, shaded flat.
+    // Each group shares a material. Detail comes from a small generated tile.
     const lit = { vertexColors: true, flatShading: true } as const;
     const glow = { vertexColors: true, toneMapped: false } as const;
     const materials: Record<string, Material> = {
-      Land: new MeshLambertMaterial(lit),
+      Land: landMaterial(detail),
+      Pines: pineMaterial(detail),
+      Arcades: arcadeMaterial(detail),
       Solid: new MeshLambertMaterial(lit),
       Leaves: new MeshLambertMaterial({ ...lit, side: DoubleSide }),
+      Palms: palmMaterial(),
       Sea: new MeshLambertMaterial(lit),
-      Conillera: new MeshLambertMaterial({ ...lit, fog: false }),
+      Conillera: new MeshLambertMaterial({ ...lit, emissive: 0x835878, fog: false }),
       Glow: new MeshBasicMaterial(glow),
       Confetti: new MeshBasicMaterial({ ...glow, side: DoubleSide }),
-      Sun: new MeshBasicMaterial({ ...glow, fog: false }),
-      // A sky the map carries, painted in its vertices (build_sky in build_course.py).
-      Sky: new MeshBasicMaterial({
-        vertexColors: true,
-        fog: false,
-        depthWrite: false,
-        side: DoubleSide,
-        // Painted as it is to be seen: the tone curve would wash its reds out.
-        toneMapped: false,
-      }),
       StartRed: new MeshBasicMaterial(glow),
       StartGreen: new MeshBasicMaterial(glow),
       Beams: new MeshBasicMaterial({
@@ -508,11 +508,11 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.disposables.push(...Object.values(materials));
     // The ground the road builds has its place on the road in its UV: its surface and the lamps' light are drawn
     // from that (ground-material.ts). A map built before it has no such group.
-    const detail = surfaceTexture();
     const ground = groundMaterial(
       detail,
       this.course!.file.roadHalfWidth,
       lamps,
+      this.course!.file.sun,
       courseWet(this.course!.file),
       new Color(look.haze),
       coloured,
@@ -559,22 +559,23 @@ export class ThreeCourseRenderer implements CourseRenderer {
     materials['Halos'] = haloMaterial(DRAW_DISTANCE['Halos']! * 0.6, DRAW_DISTANCE['Halos']!);
     this.disposables.push(materials['Fences'], materials['Halos']);
     this.beams = materials['Beams'] as MeshBasicMaterial;
-    const painted: Mesh[] = [];
+
     map.traverse((part) => {
       const mesh = part as Mesh;
       if (!mesh.isMesh) return;
       // A chunk is named for its group and its place along the road: `Solid_012`.
       const [group = '', chunk] = mesh.name.split('_');
+      // The offline sky and sun stay in the Blender scene. The live dome
+      // uses the course sun direction, so a turn never moves it against the sky.
+      if (group === 'Sky' || group === 'Sun') {
+        mesh.visible = false;
+        for (const loaded of [mesh.material].flat()) loaded.dispose();
+        return;
+      }
       const material = materials[group];
       if (!material) return;
       for (const loaded of [mesh.material].flat()) loaded.dispose();
       mesh.material = material;
-      if (group === 'Sky') {
-        // The map's own sky: its sectors ride with the camera, behind everything.
-        mesh.renderOrder = -1;
-        painted.push(mesh);
-        return;
-      }
       // The ground is lit smoothly: its normals are worked out here, so the map's file carries none.
       if (group === 'Ground') mesh.geometry.computeVertexNormals();
       // The map is set once and never moves: its matrices are worked out here, not every frame.
@@ -621,31 +622,17 @@ export class ThreeCourseRenderer implements CourseRenderer {
     }
 
     // The sky, worked out a pixel on a dome that rides with the camera (sky-material.ts).
-    // A map that carries its own sky, painted in Blender, is drawn under that instead.
-    if (painted.length) {
-      const carried = new Group();
-      for (const sector of painted) {
-        // Its place in the map (pack_glb.py) becomes its place round the camera.
-        sector.updateMatrixWorld(true);
-        sector.matrix.copy(sector.matrixWorld);
-        sector.matrixAutoUpdate = false;
-        carried.add(sector);
-        this.disposables.push(sector.geometry);
-      }
-      this.sky = carried;
-      this.scene.add(carried);
-    } else {
-      const dome = new SphereGeometry(9000, 24, 12);
-      const sky = skyMaterial(look, this.course!.file.sun, detail);
-      this.skyClock = sky.at;
-      this.sky = new Mesh(dome, sky.material);
-      this.sky.renderOrder = -1;
-      this.scene.add(this.sky);
-      this.disposables.push(dome, sky.material);
-    }
+    const dome = new SphereGeometry(9000, 24, 12);
+    const sky = skyMaterial(look, this.course!.file.sun, detail);
+    this.skyClock = sky.at;
+    this.sky = new Mesh(dome, sky.material);
+    // Draw behind opaque geometry. Occluded sky fragments need no cloud samples.
+    this.sky.renderOrder = 1;
+    this.scene.add(this.sky);
+    this.disposables.push(dome, sky.material);
 
     // Cool indirect light in the shadows separates the cyclist from the amber sun.
-    const fill = new HemisphereLight(0xacccff, 0x5c5277, 1.65);
+    const fill = new HemisphereLight(look.fill[0], look.fill[1], 1.65);
     this.scene.add(fill, this.sun, this.sun.target);
     this.disposables.push(fill, this.sun);
 

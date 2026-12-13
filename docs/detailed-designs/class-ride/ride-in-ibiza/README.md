@@ -288,3 +288,27 @@ releases the map, the rider and the GPU renderer in that order.
 ### The rider at dusk (L2-174 AC13)
 
 Use the bike’s lamp geometry with additive falloff and keep it out of the shadow figure. Paint the shoulder bands and a two-digit Ibiza patch into the kit texture once. Balance the amber sun with cool skylight across the road, the buildings and the rider. Use the existing hemisphere light and rider materials.
+
+### Sunset over the headland (L2-174 AC14)
+
+Use one dome centred on the camera. Read three scales of the shared detail texture on a cloud plane. Shade cloud banks from indigo to coral to peach at their thin edges. Keep the solar disc pinned to the same world direction as the shadows and reflections, and let the terrain occlude it. Advance drift on ride time. Give distant land and the island the same atmospheric perspective. No bloom is needed on low.
+
+### Light on the road after a shower (L2-174 AC15)
+
+Reuse the ground material and the existing mipped grain, cracks and wear channels. Use a grazing-angle reflection of the sky and a rough solar highlight driven by the course sun and the actual camera. Interrupt the sheen with open pores and cracks. Keep every effect in the surface draw, without a reflection buffer or another pass.
+
+### Palms on the promenade (L2-174 AC16)
+
+Build layered fronds in Blender, each with a local UV along its length and across its blade. Use one opaque cutout material for their fine silhouette. Taper out the gaps in the distance to suppress shimmer. Keep sails and awnings separate. Ring the trunks in their own local coordinates. Preserve the seeded placement of the terraces and gates.
+
+### Anchorage (L2-174 AC17)
+
+Open the view over a low stone parapet. Set the moorings outside the submerged shelf using the generated ground height. Build paired curved sails with striped panels and waterline hulls. Use crossing ripples to break up the strip of warm light over cooler water, using the same sheet as the flyover.
+
+### Pine groves and limestone (L2-174 AC18)
+
+Place clusters of stone pines on gently sloping dry ground in the course build. Draw crossed silhouettes with a forked trunk and sunlit crowns using the shared detail tile. Shade the land by slope, elevation and layers of weathering. Fade the cliff into mist at the waterline. Reuse the existing map chunks for the rock and bound the reach of the groves.
+
+### Flowered arcades (L2-174 AC19)
+
+Build a deep colonnade with open arches at promenade level, a balcony with a striped canopy, and corner panels. Use one cutout material with local coordinates for the openings, plaster reveals, warm lighting around the piers, flowers and the sunset sign. Reuse the terrace lights and remove the floating boxes and decorative slats they replace.

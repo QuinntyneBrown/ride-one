@@ -30,7 +30,8 @@ THEMES: dict[str, dict] = {
         "sky": [0xFFC27A, 0xF7A070, 0xE0708A, 0x7A4F9A, 0x2F2A5E],
         "haze": 0xF2A77A,
         "light": [0xFF9A5A, 2.6],
-        "fill": [0xFFD9C0, 0x6A5A7A],
+        "fill": [0xACCCFF, 0x5C5277],
+        "wet": 0.61,
         "sun_altitude": 0.11,
         "terrain": {"sea": True},
         # A coast road: an effort winds up onto a headland through esses and a hairpin, a recovery sweeps back down

@@ -337,6 +337,8 @@ MATERIALS: dict[str, dict] = {
     "wall": {"color": 0xF6F1EA, "rough": 0.8},
     "stone": {"color": 0xB9A58C, "rough": 0.95},
     "sand": {"color": 0xE6CFA0, "rough": 1.0},
+    "arcade": {"color": 0xFFEDCF, "double": True},
+    "pine": {"color": 0x336346, "double": True},
     "terrain": {"color": 0xFFFFFF, "rough": 1.0, "vertex": True},
     "sea": {"color": 0x1F9AA6, "rough": 0.15, "metal": 0.1},
     "trunk": {"color": 0x8A6A48, "rough": 0.9},
@@ -529,8 +531,14 @@ def group_of(mat: str) -> tuple[str, bool]:
     if mat in WHOLE:
         return WHOLE[mat], False
     spec = MATERIALS[mat]
+    if mat in ("leaf", "leaf-dark", "trunk"):
+        return "Palms", True
     if mat == "confetti":
         return "Confetti", True
+    if mat == "arcade":
+        return "Arcades", True
+    if mat == "pine":
+        return "Pines", True
     if mat == "terrain":
         return "Land", True
     if "alpha" in spec:
@@ -562,7 +570,7 @@ def group_material(name: str):
                 setattr(mat, key, value)
             except (AttributeError, TypeError):
                 pass
-    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams")
+    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms", "Pines", "Arcades")
     return mat
 
 
@@ -595,7 +603,8 @@ def assemble(road: "Road", col) -> dict:
                 cx = sum(part.verts[i][0] for i in face) / len(face)
                 cy = sum(part.verts[i][1] for i in face) / len(face)
                 _, j, _ = road.tree.find((cx, cy, 0.0))
-                name = f"{group}_{j // (per_chunk * WIDER.get(group, 1)):03d}"
+                span = per_chunk // 3 if group == "Palms" else per_chunk * WIDER.get(group, 1)
+                name = f"{group}_{j // span:03d}"
             mesh = meshes.setdefault(name, {"group": group, "verts": [], "cols": [], "uvs": [], "faces": [], "index": {}})
             ids = []
             walled = group == "Walls"
@@ -620,7 +629,7 @@ def assemble(road: "Road", col) -> dict:
                     shade = 0.74 + 0.3 * smoothstep(0.0, 4.5, lift) if lift > 0.2 else (0.62 if lift < -0.3 else 1.0)
                     c = (c[0] * shade, c[1] * shade, c[2] * shade, 1.0)
                 key = (round(v[0], 3), round(v[1], 3), round(v[2], 3), round(c[0], 3), round(c[1], 3), round(c[2], 3))
-                if group in ("Windows", "Fences", "Halos"):
+                if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades"):
                     key = (*key, *part.uvs[i])
                 if walled:
                     _, near, _ = road.tree.find((v[0], v[1], 0.0))
@@ -631,7 +640,7 @@ def assemble(road: "Road", col) -> dict:
                     at = mesh["index"][key] = len(mesh["verts"])
                     mesh["verts"].append(v)
                     mesh["cols"].append(c)
-                    if group in ("Windows", "Fences", "Halos"):
+                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades"):
                         mesh["uvs"].append(part.uvs[i])
                     if walled:
                         mesh["uvs"].append(wall_uv)
@@ -742,9 +751,9 @@ def build_road(road: Road, st: list[dict], length: float, col) -> None:
         # Left: a sidewalk, then the seawall, then the rocks and sand falling to the sea.
         w0, w1 = kerb + SIDEWALK, kerb + SIDEWALK + 0.45
         strip(prom, i, w0, 0.12, kerb, 0.12)
-        strip(wall, i, w0, 1.0, w0, 0.12)
-        strip(wall, i, w1, 1.0, w0, 1.0)
-        strip(wall, i, w1, -1.2, w1, 1.0)
+        strip(wall, i, w0, 0.4, w0, 0.12)
+        strip(wall, i, w1, 0.4, w0, 0.4)
+        strip(wall, i, w1, -1.2, w1, 0.4)
         strip(sand, i, w1 + 9.0, -3.0, w1, -0.4)
         # Right: the promenade the clubs' terraces stand on, then the land.
         strip(prom, i, -kerb, 0.12, -(kerb + TERRACE), 0.12)
@@ -813,6 +822,9 @@ def build_terrain(road: Road, col, cell: float = 18.0):
     sand_c, scrub_c, rock_c = srgb(0xE6CFA0), srgb(0x8C8A52), srgb(0x8C7B6A)
     green_c = srgb(0x5E7A46)
     heights, dist = {}, {}
+    grove = Builder("Pines", "pine")
+    grove.uvs, grove.colours = [], []
+    trees = random.Random(1204)
     b = Builder("Terrain", "terrain")
     b.colours = []
     index = {}
@@ -845,6 +857,19 @@ def build_terrain(road: Road, col, cell: float = 18.0):
             hx = heights.get((ix + 1, iy), h) - heights.get((ix - 1, iy), h)
             hy = heights.get((ix, iy + 1), h) - heights.get((ix, iy - 1), h)
             slope = math.hypot(hx, hy) / (2 * cell)
+            # Anchor on actual terrain vertices. Cross two planes so that
+            # a crown keeps its width around a bend and in the flyover.
+            if h > 2.4 and 23 < d < 123 and slope < .47 and trees.random() < .79:
+                yaw = trees.uniform(0, math.pi)
+                size = trees.uniform(6, 14)
+                width = size * trees.uniform(.46, .79)
+                colour = srgb(trees.choice((0x407744, 0x648049, 0x2C623C, 0x3B724F)))
+                for a in (yaw, yaw + math.pi/2):
+                    dx, dy = width * math.cos(a), width * math.sin(a)
+                    grove.quad((x-dx, y-dy, h-1.1), (x+dx, y+dy, h-1.1),
+                               (x+dx, y+dy, h+size), (x-dx, y-dy, h+size))
+                    grove.uvs.extend(((0, 0), (1, 0), (1, 1), (0, 1)))
+                    grove.colours.extend([colour] * 4)
             land = mix(scrub_c, green_c, 0.5 + 0.5 * noise(x * 2.3, y * 2.3))
             c = mix(sand_c, land, smoothstep(0.8, 3.5, h))
             c = mix(c, rock_c, smoothstep(0.28, 0.6, slope))
@@ -857,6 +882,7 @@ def build_terrain(road: Road, col, cell: float = 18.0):
             if all(dist[c] > 235.0 for c in corners):
                 continue
             b.faces.append(tuple(index[c] for c in corners))
+    grove.build(col)
     obj = b.build(col)
     sea = Builder("Sea", "sea")
     cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, 7000.0
@@ -880,32 +906,48 @@ def palm(trunk: Builder, leaf: Builder, dark_leaf: Builder, x: float, y: float, 
         t = k / 3
         cx = x + math.cos(yaw) * lean * t * t
         cy = y + math.sin(yaw) * lean * t * t
-        r = 0.28 * (1 - 0.45 * t)
+        r = 0.24 * (1 - 0.46 * t)
         rings.append([(cx + math.cos(a) * r, cy + math.sin(a) * r, z - 0.4 + (height + 0.4) * t) for a in (0, 1.257, 2.513, 3.77, 5.027)])
     for k in range(3):
         for j in range(5):
             trunk.quad(rings[k][j], rings[k][(j + 1) % 5], rings[k + 1][(j + 1) % 5], rings[k + 1][j])
+            # Negative U identifies the bark. V measures metres above the base.
+            low, high = (height + .4) * k / 3, (height + .4) * (k + 1) / 3
+            u, v = -1 - j / 5, -1 - (j + 1) / 5
+            trunk.uvs.extend(((u, low), (v, low), (v, high), (u, high)))
     top = (x + math.cos(yaw) * lean, y + math.sin(yaw) * lean, z + height)
-    # Nine fronds, each arching out and drooping at its tip, in two greens.
+    # Keep the same three draws per branch so the rest of the island stays put.
+    # The older fronds droop below two tiers of newer, more upright growth.
     for j in range(9):
         a = yaw + j * math.tau / 9 + rng.uniform(-0.2, 0.2)
         reach, droop = rng.uniform(3.0, 4.2), rng.uniform(1.2, 2.4)
-        ca, sa = math.cos(a), math.sin(a)
-        w = 0.55
-        spine = [
-            top,
-            (top[0] + ca * reach * 0.35, top[1] + sa * reach * 0.35, top[2] + 0.55),
-            (top[0] + ca * reach * 0.72, top[1] + sa * reach * 0.72, top[2] + 0.15),
-            (top[0] + ca * reach, top[1] + sa * reach, top[2] - droop),
-        ]
-        b = leaf if j % 3 else dark_leaf
-        l1 = (spine[1][0] - sa * w, spine[1][1] + ca * w, spine[1][2] - 0.1)
-        r1 = (spine[1][0] + sa * w, spine[1][1] - ca * w, spine[1][2] - 0.1)
-        l2 = (spine[2][0] - sa * w * 0.8, spine[2][1] + ca * w * 0.8, spine[2][2] - 0.15)
-        r2 = (spine[2][0] + sa * w * 0.8, spine[2][1] - ca * w * 0.8, spine[2][2] - 0.15)
-        b.tri(top, r1, l1)
-        b.quad(l1, r1, r2, l2)
-        b.tri(l2, r2, spine[3])
+        for tier, (turn, lift, size, sag, width) in enumerate((
+            (0, 1.7, 1.32, 1.18, .73),
+            (.19, 2.75, 1.21, .85, .67),
+            (.43, 3.25, 1.02, .54, .54),
+        )):
+            angle = a + turn
+            ca, sa = math.cos(angle), math.sin(angle)
+            b = leaf if tier else dark_leaf
+            rise = lift + .65 * math.cos(3 * angle)
+            length = reach * size
+            fall = droop * sag
+            # Sample a falling arc. U runs along the rachis, V either side of it.
+            def point(t, side):
+                spread = side * math.sin(t * math.pi) ** .6 * width
+                outward = length * t
+                arch = (2 * t - t * t) * rise - t ** 3 * (fall + .85)
+                return (top[0] + ca * outward - sa * spread, top[1] + sa * outward + ca * spread,
+                        top[2] + arch + spread * math.sin(angle) * .65)
+
+            def panel(*corners):
+                b.faces.append(tuple(b.v(point(t, side)) for t, side in corners))
+                b.uvs.extend(corners)
+
+            panel((0, 0), (.28, -1), (.28, 1))
+            for start, end in ((.28, .57), (.57, .8)):
+                panel((start, 1), (start, -1), (end, -1), (end, 1))
+            panel((.8, 1), (.8, -1), (1, 0))
 
 
 SKY_SECTORS = 1
@@ -951,6 +993,8 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
     ).split() + NEONS + BEAMS + CROWD
     B = {name: Builder("".join(p.title() for p in name.split("-")), name) for name in names}
     B["whitewash"].name, B["dark"].name, B["paint"].name = "Clubs", "Dark", "GatePaint"
+    for part in ("trunk", "leaf", "leaf-dark"):
+        B[part].uvs = []
     # The kit (themes.py): framed windows, railings, the glow round a light and the
     # light it throws, which the app draws and the course file carries.
     kit = themes.Kit(road, st, length, height_at, rng, B, STEP, ROAD_HALF)
@@ -1082,6 +1126,8 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
                 for along in (-deep / 2 - 0.12, deep / 2 + 0.12):
                     diamond(B["bulb"], P(i, along, math.cos((a0 + a1) / 2) * radius, math.sin((a0 + a1) / 2) * radius - 0.2), 0.16)
 
+    # Stagger the opposite row without changing the seed for buildings and lights.
+    avenue = random.Random(801)
     # Palms: along the seawall on the left, on the promenade's kerb on the right.
     i = 3
     while i < n - 2:
@@ -1090,16 +1136,23 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         x, y, z = road.at(i, off + rng.uniform(-0.3, 0.3))
         if road.clear_of_road(x, y, 7.5, i):
             palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side > 0 else 0.0), rng)
+        if avenue.random() < .72:
+            other = -(kerb + 1.3) if side > 0 else kerb + SIDEWALK + 1.9
+            x, y, z = road.at(i+1, other + avenue.uniform(-.3, .3))
+            if road.clear_of_road(x, y, 7.5, i+1):
+                palm(B["trunk"], B["leaf"], B["leaf-dark"], x, y, z - (1.6 if side < 0 else 0), avenue)
         i += rng.choice((4, 5, 6))
 
     # Rocks under the seawall, all the way along.
     for i in range(2, n - 2, 2):
         x, y, z = road.at(i, kerb + SIDEWALK + rng.uniform(1.6, 6.5))
         if road.clear_of_road(x, y, 9.0, i):
-            blob(B["rock"], (x, y, z - rng.uniform(0.6, 1.8)), rng.uniform(0.9, 2.1))
+            blob(B["rock"], (x, y, z - rng.uniform(0.91, 1.98)), rng.uniform(0.82, 1.68))
 
     # Whitewashed beach clubs on the right: a terrace under a pergola, glowing doors, neon, a dancing crowd.
     clubs: list[int] = []
+    arcade = B["arcade"] = Builder("Arcades", "arcade")
+    arcade.uvs = []
 
     def club(i: int, width: float, dancers: int) -> None:
         yaw = s[i]["h"]
@@ -1111,38 +1164,54 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         white, wood = B["whitewash"], B["wood"]
         white.box(P(i, 0, mid, base - z), (width, 8.0, floor + 6.4 - base), yaw)
         white.box(P(i, rng.uniform(-2, 2), mid - 1.0, 6.52), (width * 0.55, 5.4, 2.9), yaw)
-        # The terrace: a low wall to the promenade, a pergola over it.
-        white.box(P(i, 0, -(front - 4.0), 0.12), (width, 0.35, 0.85), yaw)
-        for along in (-width / 2 + 0.4, 0.0, width / 2 - 0.4):
-            for off in (front - 3.8, front - 0.4):
-                wood.box(P(i, along, -off, 0.12), (0.24, 0.24, 3.5), yaw)
-        for off in (front - 3.8, front - 0.4):
-            wood.box(P(i, 0, -off, 3.6), (width + 0.6, 0.26, 0.22), yaw)
-        slats = int(width / 1.6)
-        for k in range(slats + 1):
-            wood.box(P(i, -width / 2 + k * width / slats, -(front - 2.1), 3.82), (0.14, 4.6, 0.12), yaw)
-        # The upper balcony's pergola.
-        for along in (-width / 2 + 0.5, width / 2 - 0.5):
-            wood.box(P(i, along, -(front + 0.5), 6.52), (0.2, 0.2, 2.6), yaw)
-        wood.box(P(i, 0, -(front + 0.5), 9.1), (width, 0.24, 0.2), yaw)
-        for k in range(slats + 1):
-            wood.box(P(i, -width / 2 + k * width / slats, -(front + 1.6), 9.3), (0.12, 2.6, 0.1), yaw)
+        # Wrap an open loggia around the terrace. Each unit of U cuts
+        # out one arch. Negative U marks the sunset on the end panel.
+        half = width / 2
+        bays = round(width / 4)
+        lip = 4.45 - front
+
+        def panel(a, b, bottom, top, start, end):
+            def corner(point, height):
+                return P(i, *point, height)
+            arcade.quad(corner(a, bottom), corner(b, bottom), corner(b, top), corner(a, top))
+            arcade.uvs.extend(((start, 0), (end, 0), (end, 1), (start, 1)))
+
+        panel((-half, lip), (half, lip), .12, 4.55, 0, bays)
+        for side in (-half, half):
+            panel((side, -front), (side, lip), .12, 4.55, 0, 1)
+            panel((side, lip-.05), (side, -front), 4.5, 7.12, 0, 1)
+        panel((-half, lip-.05), (half, lip-.05), 4.5, 7.12, 0, bays)
+        white.box(P(i, 0, lip, .12), (width, .22, .55), yaw)
+        for level in (4.38, 7.05):
+            white.box(P(i, 0, lip-2.18, level), (width+.35, 4.99, .18), yaw)
+            wood.box(P(i, 0, lip+.32, level), (width+.42, .14, .11), yaw)
+        white.box(P(i, 0, lip, 4.48), (width, .22, .65), yaw)
+        for k in range(bays+1):
+            along = -half + k*width/bays
+            white.box(P(i, along, lip-.18, .12), (.37, .39, 4.3), yaw)
+        # A candy-striped sail casts shade on the rooftop terrace.
+        for along in (-half + .5, half - .5):
+            wood.box(P(i, along, lip-.45, 7.22), (.15,.15,1.32), yaw)
+        for k in range(bays*6):
+            a, b = [(j/(bays*6)-.5)*width for j in (k,k+1)]
+            B["awning" if k%2 else "awning-white"].quad(
+                P(i,a,lip-.44,8.54), P(i,b,lip-.44,8.54), P(i,b,-front,9.21), P(i,a,-front,9.21))
         # Doors glowing warm, and neon shapes on the wall above them.
         doors = max(2, int(width / 5))
         for k in range(doors):
             along = -width / 2 + (k + 0.5) * width / doors
             # An arched doorway glowing warm, under a striped awning.
             off = -(front - 0.07)
-            B["glow-door"].box(P(i, along, off, 0.12), (1.5, 0.14, 2.1), yaw)
+            kit.window(i, along, off + .03, .2, 1.75, 2.06, True, yaw)
             # The doorway's glow in the dusk, and its warm light on the terrace before it.
             kit.halo(P(i, along, off + 0.3, 1.6), "glow-door")
             kit.light(P(i, along, off + 2.2, 0), "glow-door", 6.5, 0.55)
             for k2 in range(6):
                 a0, a1 = math.pi * k2 / 6, math.pi * (k2 + 1) / 6
                 B["glow-door"].tri(
-                    P(i, along, off - 0.07, 2.22),
-                    P(i, along + math.cos(a0) * 0.75, off - 0.07, 2.22 + math.sin(a0) * 0.75),
-                    P(i, along + math.cos(a1) * 0.75, off - 0.07, 2.22 + math.sin(a1) * 0.75),
+                    P(i, along, off + .03, 2.32),
+                    P(i, along + math.cos(a1) * .85, off + .03, 2.32 + math.sin(a1) * .85),
+                    P(i, along + math.cos(a0) * .85, off + .03, 2.32 + math.sin(a0) * .85),
                 )
             for k2 in range(6):
                 u0, u1 = along - 1.2 + k2 * 0.4, along - 1.2 + (k2 + 1) * 0.4
@@ -1155,30 +1224,30 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
             along = -width / 2 + (k + 0.5) * width / panes
             # A window in its frame, under a lintel and over a sill, lit or dark: the app draws the room behind it.
             kit.window(i, along, -(front - 0.06), 4.3, 1.1, 1.5, rng.random() < 0.45, yaw)
+        # Keep the same number of draws from the layout seed as the
+        # neon frames. Use the centres and dimensions for roof shutters.
         for k in range(rng.choice((2, 3))):
-            neon = B[NEONS[(len(clubs) + k) % len(NEONS)]]
-            along = -width / 2 + (k + 0.5) * width / 3 + rng.uniform(-0.6, 0.6)
-            w, h, t = rng.uniform(1.4, 2.6), rng.uniform(1.0, 1.9), 0.12
-            up = 6.7
-            off = -(front - 0.1)
-            neon.box(P(i, along, off, up), (w, t, t), yaw)
-            neon.box(P(i, along, off, up + h), (w, t, t), yaw)
-            neon.box(P(i, along - w / 2, off, up), (t, t, h + t), yaw)
-            neon.box(P(i, along + w / 2, off, up), (t, t, h + t), yaw)
-        # A tall neon sign standing off the corner.
-        sign = B[NEONS[(len(clubs) + 3) % len(NEONS)]]
-        sign.box(P(i, -width / 2 - 0.4, -(front - 0.5), 3.4), (0.16, 0.9, 3.4), yaw)
+            along = -half + (k + .5) * width / 3 + rng.uniform(-.6, .6)
+            w, h = rng.uniform(1.4, 2.6), rng.uniform(1, 1.9)
+            wood.box(P(i, along, lip-2, 7.21), (w, .12, h), yaw)
+        # A bracket and a round illuminated sign face approaching riders.
+        wood.box(P(i, -half-.14, lip+1.26, 5.88), (.2, 2.86, .12), yaw)
+        panel((-half-.14, lip+2.65), (-half-.14, lip+.31), 3.56, 5.9, -2, -1)
         # The sign's glow, and its colour on the terrace and the road before the club.
         sign_glow = NEONS[(len(clubs) + 3) % len(NEONS)]
         kit.halo(P(i, -width / 2 - 0.4, -(front - 0.9), 5.2), sign_glow)
         kit.light(P(i, -width / 2 - 0.4, -(front - 3.0), 0), sign_glow, 9.0, 0.6)
         kit.light(P(i, 0, -(front - 5.0), 0), NEONS[len(clubs) % len(NEONS)], 12.0, 0.45)
-        # Bougainvillea spilling over a corner, and bushes in pots.
-        for _ in range(5):
-            blob(B["bougainvillea"], P(i, width / 2 - rng.uniform(0, 2.2), -(front - rng.uniform(0.2, 0.9)), rng.uniform(3.6, 6.4)), rng.uniform(0.6, 1.1))
+        # Leave the layout seed where the former five flower clusters
+        # (four placement and fifteen shape samples each) and two bushes
+        # (fifteen samples each) left it. All planting lives on panels now.
+        for _ in range(5 * 19 + 2 * 15):
+            rng.random()
         for along in (-width / 2 + 1.2, width / 2 - 1.2):
-            B["stone"].box(P(i, along, -(front - 4.6), 0.12), (0.7, 0.7, 0.6), yaw)
-            blob(B["bush"], P(i, along, -(front - 4.6), 1.1), 0.6)
+            kit.prism(B["stone"], P(i, along, lip+.5, .12), .31, .62, 6, .48)
+            for a in (0, math.pi / 2):
+                x, y = math.cos(a)*.68, math.sin(a)*.68
+                panel((along-x,lip+.5-y), (along+x,lip+.5+y), .71, 1.78, -4, -3)
         for _ in range(dancers):
             c = P(i, rng.uniform(-width / 2 + 0.8, width / 2 - 0.8), -rng.uniform(front - 3.4, front - 0.9), 0.12)
             person(c, yaw + math.pi / 2 + rng.uniform(-0.5, 0.5))
@@ -1316,6 +1385,57 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
             person(P(i, rng.uniform(-8, 8), off + rng.uniform(-2.5, 6), 4.5), yaw - math.pi / 2 + rng.uniform(-0.5, 0.5))
         beams(P(i, 0, off - 4.5, 8.2), yaw + math.pi / 2, 6)
 
+    # Keep the moorings local to the coves. Each boat needs deep water under
+    # both ends of the keel, including where the road doubles back on itself.
+    fleet = random.Random(155)
+    berths = []
+    for d in range(55, int(length), 54):
+        i = road.index(d)
+        for distance in (fleet.uniform(48, 63), fleet.uniform(75, 114)):
+            x, y, _ = road.at(i, distance)
+            if height_at(x, y) > -3 or any(math.hypot(x - u, y - v) < 32 for u, v in berths):
+                continue
+            a = s[i]["h"] + fleet.uniform(-1.45, -.55)
+            c, sn = math.cos(a), math.sin(a)
+            size = fleet.uniform(.64, 1.1)
+
+            def yacht(u, v, h):
+                return x + size * (c * u - sn * v), y + size * (sn * u + c * v), h * size
+
+            if any(height_at(*yacht(u, 0, 0)[:2]) > -1.5 for u in (-10, 10)):
+                continue
+            berths.append((x, y))
+            B["dark"].box(yacht(0, 0, 1), (.17, .17, 22 * size), a)
+            B["sail"].box(yacht(-1, 0, .85), (8 * size, 3 * size, .52 * size), a)
+            B["dark"].box(yacht(-1, 0, 1.36), (7 * size, 2.85 * size, .46 * size), a)
+            B["sail"].box(yacht(-1, 0, 1.82), (7.6 * size, 3 * size, .2 * size), a)
+            B["sail-pink"].tri(yacht(0, 0, 21.93), yacht(0, 0, 20.98), yacht(3, .2, 21.42))
+            B["sail"].quad(yacht(-8, -2.3, 1), yacht(6, -2.3, 1), yacht(6, 2.3, 1), yacht(-8, 2.3, 1))
+            B["sail"].quad(yacht(-8, -2.3, 1), yacht(-8, 2.3, 1), yacht(-7, 2, -.2), yacht(-7, -2, -.2))
+            B["sail"].tri(yacht(6, 2.3, 1), yacht(6, -2.3, 1), yacht(10, 0, 1.4))
+            colour = "sail-pink" if fleet.random() < .6 else "sail"
+            for side in (1, -1):
+                B["sail"].quad(yacht(-7, 2 * side, -.2), yacht(5, 2 * side, -.2),
+                               yacht(6, 2.3 * side, 1), yacht(-8, 2.3 * side, 1))
+                B["sail"].quad(yacht(5, 2 * side, -.2), yacht(6, 2.3 * side, 1),
+                               yacht(10, 0, 1.4), yacht(8, 0, -.2))
+                B["dark"].quad(yacht(-7, 2.22 * side, .25), yacht(5, 2.22 * side, .25),
+                               yacht(5, 2.28 * side, .48), yacht(-7, 2.28 * side, .48))
+                for u in (-4, 0, 5):
+                    B["sail"].tri(yacht(u - 5, 2.8 * side, .03), yacht(u, 2.47 * side, .03),
+                                  yacht(u + 3, 2.95 * side, .03))
+                # Six horizontal panels bow out along the leech.
+                def panel(t):
+                    return yacht(.14 * side, 0, 2.35 + 19 * t), yacht(
+                        side * (8.9 * (1 - t) + math.sin(t * math.pi) * 1.1),
+                        math.sin(t * math.pi) * 1.7, 2.6 + 18.9 * t)
+                for k in range(6):
+                    l, r = panel(k/6)
+                    top_l, top_r = panel((k + 1)/6)
+                    sail = B[colour if k in (1, 3, 4) and side == 1 else "sail"]
+                    sail.quad(l, r, top_r, top_l)
+            break
+
     # Yachts at anchor off the beaches, a few under pink sail.
     xs, ys = [p["x"] for p in s], [p["y"] for p in s]
     cx, cy = sum(xs) / n, sum(ys) / n
@@ -1436,6 +1556,7 @@ def write_course_json(path: Path, course: dict, samples, st, length, mean, facts
         data["haze"] = hexs(theme["haze"])
         data["light"] = {"colour": hexs(theme["light"][0]), "intensity": theme["light"][1]}
         data["fill"] = [hexs(c) for c in theme["fill"]]
+        data["wet"] = theme["wet"]
         # A map by the sea: the app draws the sheet round the land as water.
         if theme["terrain"].get("sea"):
             data["sea"] = True
