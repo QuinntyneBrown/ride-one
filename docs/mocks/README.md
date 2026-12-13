@@ -315,3 +315,5 @@ At the top of the stroke the shoe travels towards the front wheel.
 **Light on the road after a shower.** Given damp asphalt in Ibiza, when the rider looks down the road, then the sky reflects in the wheel tracks, the sun draws a broken path of light towards the rider, and the painted lines stay distinct.
 
 **Palms on the promenade.** Given a palm stands against the sky, when the rider approaches, then daylight shows between narrow leaflets on the arched fronds. The higher crown is sunlit and the lower fronds droop towards a ringed trunk.
+
+**Anchorage.** Given the bay on the first effort, when the rider draws level with the anchorage, then white and coral sails rise above a band of turquoise water with sunlit wave crests. The low step keeps both the sails and the reflections.

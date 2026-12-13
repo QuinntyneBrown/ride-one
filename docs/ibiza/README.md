@@ -8,3 +8,4 @@ These are frames from Class Ride in Chromium with the simulated Bluetooth fixtur
 | Sunset over the headland | [500 s](01-500.jpg) | [500 s](02-500.jpg) · [875 s](02-875.jpg) |
 | Sky and sun reflected in damp asphalt | [1196 s](02-1196.jpg) | [1196 s](03-1196.jpg) · [12 s](03-12.jpg) |
 | Feathered palms along the promenade | [500 s](03-500.jpg) | [500 s](04-500.jpg) · [875 s](04-875.jpg) |
+| Open the bay to the anchored fleet | [145 s](04-145.jpg) | [145 s](05-145.jpg) · [158 s](05-158.jpg) |

@@ -85,7 +85,19 @@ export function waterMaterial(
   // How much of that the water shows: little looked down on, nearly all at a glancing angle.
   const glance = float(1).sub(up.dot(toEye).max(0)).pow(5).mul(0.97).add(0.03);
   const material = new MeshBasicNodeMaterial();
-  const water = mix(vertexColor().rgb.mul(0.3), seen, glance);
+  // Long, cross-lit swells reflect the sun in broken streaks. Haze
+  // takes over in the distance as the ripples fall below a pixel.
+  const crest = smoothstep(0.41, 0.8, a.r.mul(0.63).add(b.g.mul(0.37)));
+  const teal = mix(vec3(0.003, 0.08, 0.18), vec3(0.03, 0.52, 0.54), crest);
+  const glitter = smoothstep(0.64, 0.83, a.g.mul(0.5).add(b.r.mul(0.5)));
+  const path = mirrored
+    .dot(vec3(...sun))
+    .max(0)
+    .pow(26);
+  const reef = teal.add(vec3(1.8, 1.12, 0.65).mul(glitter).mul(path.add(0.14)));
+  const water = lights
+    ? mix(vertexColor().rgb.mul(0.3), seen, glance)
+    : mix(reef, seen, glance.mul(0.14).add(path.mul(0.2)));
   // Under a bridge's lit stays, and beside a neon sign, the water takes their colour, broken by its ripples.
   material.colorNode = coloured ? water.add(coloured.mul(a.r.add(b.g).mul(GLOW))) : water;
   return {
