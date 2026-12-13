@@ -316,3 +316,7 @@ Build a deep colonnade with open arches at promenade level, a balcony with a str
 ### Dappled promenade (L2-174 AC20)
 
 Project each planted palm along the same sunset bearing as the bicycle. Use the minimum altitude from AC12 and clip each patch to the strips of the road and promenade. Each patch stores coordinates in the plane of the shadow. Soften the trunk and break the crown into fronds in the material without rendering a shadow map. Draw a wave border in local road coordinates with fine grout that fades at distance.
+
+### The first beat (L2-174 AC21)
+
+Centre the illuminated arch on the actual start metre of each effort. Use a dark structural section, a luminous inset, a stepped radial crest like a music level meter and smaller accent rings following the grade. Echo that rhythm in the cyan recovery markers and painted chevrons. Place them in the existing groups without another render pass.

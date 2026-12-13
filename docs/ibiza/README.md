@@ -12,3 +12,4 @@ These are frames from Class Ride in Chromium with the simulated Bluetooth fixtur
 | Clothe the headlands in limestone and stone pines | [145 s](05-145.jpg) | [145 s](06-145.jpg) · [500 s](06-500.jpg) |
 | Open flowering arcades along the sunset strip | [20 s](06-20.jpg) | [20 s](07-20.jpg) · [1158 s](07-1158.jpg) |
 | Cast palm shade across a tiled promenade | [72 s](07-72.jpg) | [72 s](08-72.jpg) · [875 s](08-875.jpg) |
+| Mark all 17 efforts with illuminated music gates | [147 s](08-147.jpg) | [147 s](09-147.jpg) · [148 s](09-148.jpg) |

@@ -323,3 +323,5 @@ At the top of the stroke the shoe travels towards the front wheel.
 **Flowered arcades.** Given the beach clubs at dusk, when the rider passes the terraces, then flowering vines trail over whitewashed arches, lit windows and shaded balconies. The corner signs show a sunset.
 
 **Dappled promenade.** Given the sun crosses the road, when the rider passes the avenue, then soft palm shadows fall away from the sun across the kerbs, lanes and patterned promenade. A blue mosaic follows the warm stone paving on each side.
+
+**The first beat.** Given the rider approaches one of the 17 efforts, when they see the start of the climb, then a fan of luminous bars rises over the road, with warm and cool light on a dark arch. Successive ribs lead into the effort. The centre of the road stays clear.
