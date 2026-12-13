@@ -68,3 +68,4 @@ Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation a
 - 7. Flowered arcades — 100% implemented.
 - 8. Dappled promenade — 100% implemented.
 - 9. The first beat — 100% implemented.
+- 10. The last light — 100% implemented.

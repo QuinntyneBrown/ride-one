@@ -375,6 +375,7 @@ MATERIALS: dict[str, dict] = {
     "neon-amber": {"color": 0xF2C230, "glow": 2.0},
     "neon-violet": {"color": 0xB88AFF, "glow": 2.0},
     "neon-lime": {"color": 0xD7FF3A, "glow": 2.0},
+    "coral": {"color": 0xFF5040, "glow": 1.8},
     "gold": {"color": 0xFFB82A, "glow": 1.1},
     "confetti": {"color": 0xFFC83A, "glow": 1.0, "double": True},
     "bulb": {"color": 0xFFE0A0, "glow": 2.4},
@@ -585,6 +586,8 @@ def assemble(road: "Road", col) -> dict:
         group, chunked = group_of(part.mat)
         if part.name in GROUND_PARTS:
             group = "Ground"
+        elif part.name == "Spectators":
+            group = "Spectators"
         elif part.name == WINDOWS_PART:
             group = "Windows"
         elif part.name == FENCES_PART:
@@ -606,7 +609,7 @@ def assemble(road: "Road", col) -> dict:
                 cx = sum(part.verts[i][0] for i in face) / len(face)
                 cy = sum(part.verts[i][1] for i in face) / len(face)
                 _, j, _ = road.tree.find((cx, cy, 0.0))
-                span = per_chunk // 3 if group in ("Palms", "Shade") else per_chunk * WIDER.get(group, 1)
+                span = per_chunk // 3 if group in ("Palms", "Shade", "Spectators") else per_chunk * WIDER.get(group, 1)
                 name = f"{group}_{j // span:03d}"
             mesh = meshes.setdefault(name, {"group": group, "verts": [], "cols": [], "uvs": [], "faces": [], "index": {}})
             ids = []
@@ -632,7 +635,7 @@ def assemble(road: "Road", col) -> dict:
                     shade = 0.74 + 0.3 * smoothstep(0.0, 4.5, lift) if lift > 0.2 else (0.62 if lift < -0.3 else 1.0)
                     c = (c[0] * shade, c[1] * shade, c[2] * shade, 1.0)
                 key = (round(v[0], 3), round(v[1], 3), round(v[2], 3), round(c[0], 3), round(c[1], 3), round(c[2], 3))
-                if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades", "Shade"):
+                if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades", "Shade", "Confetti"):
                     key = (*key, *part.uvs[i])
                 if walled:
                     _, near, _ = road.tree.find((v[0], v[1], 0.0))
@@ -643,7 +646,7 @@ def assemble(road: "Road", col) -> dict:
                     at = mesh["index"][key] = len(mesh["verts"])
                     mesh["verts"].append(v)
                     mesh["cols"].append(c)
-                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades", "Shade"):
+                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines", "Arcades", "Shade", "Confetti"):
                         mesh["uvs"].append(part.uvs[i])
                     if walled:
                         mesh["uvs"].append(wall_uv)
@@ -992,7 +995,7 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
     s, n = road.s, len(road.s)
     names = (
         "trunk leaf leaf-dark glint bush bougainvillea whitewash wall wood dark stone rock skin club-window awning awning-white arrow sail sail-pink "
-        "glow-door lamp-red lamp-green gold confetti bulb paint sun island tower "
+        "glow-door lamp-red lamp-green gold coral confetti bulb paint sun island tower "
         "skin-1 skin-2 hair-0 hair-1 hair-2 party-white drink-0 drink-1 drink-2"
     ).split() + NEONS + BEAMS + CROWD
     B = {name: Builder("".join(p.title() for p in name.split("-")), name) for name in names}
@@ -1023,7 +1026,10 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
             b.tri(top, ring[q], ring[(q + 1) % 5])
             b.tri((c[0], c[1], c[2] - r * 0.8), ring[(q + 1) % 5], ring[q])
 
+    # Small sections for the crowd. Only the near figures need full
+    # silhouettes, while the lights on the street are visible farther off.
     people = random.Random(4117)
+    spectators = {mat: Builder("Spectators", mat) for mat in names}
 
     def person(c, yaw: float, rng=rng, there: bool = True) -> None:
         """Someone at the party, a drink in their hand: legs or a dress, a body that narrows to the waist, a head
@@ -1044,45 +1050,65 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
             return (c[0] + fx * forward + sx * side, c[1] + fy * forward + sy * side, c[2] + up * h)
 
         white = rng.random() < 0.6
-        top = B["party-white"] if white else B[rng.choice(CROWD)]
-        skin = B[rng.choice(("skin", "skin", "skin-1", "skin-2"))]
-        dress = rng.random() < 0.45
+        top = spectators["party-white"] if white else spectators[rng.choice(CROWD)]
+        skin = spectators[rng.choice(("skin", "skin", "skin-1", "skin-2"))]
+        # Four-sided tapered sleeves and limbs. Rings at each joint keep
+        # the elbows and knees connected even in the widest cheering poses.
+        def taper(mat, a, b, r0, r1):
+            dx, dy, dz = (b[j]-a[j] for j in range(3))
+            length = math.sqrt(dx*dx+dy*dy+dz*dz)
+            dx, dy, dz = dx/length, dy/length, dz/length
+            # Cross with a horizontal reference, switching near parallel.
+            if abs(dz) > .8:
+                u = (-dz, 0, dx)
+            else:
+                u = (-dy, dx, 0)
+            norm = math.hypot(*u)
+            ux, uy, uz = u = tuple(q/norm for q in u)
+            v = dy*uz-dz*uy, dz*ux-dx*uz, dx*uy-dy*ux
+            def ring(p, r):
+                return [tuple(p[j]+r*(u[j]*x+v[j]*y) for j in range(3))
+                        for x,y in ((1,0),(0,1),(-1,0),(0,-1))]
+            lo, hi = ring(a,r0), ring(b,r1)
+            for k in range(4):
+                mat.quad(lo[k-1],lo[k],hi[k],hi[k-1])
+
+        dress = rng.random() < .4
+        legs = skin if dress else spectators[rng.choice(("party-white","dark","crowd-5"))]
+        stance = rng.uniform(.13,.24)
+        for side in (-1,1):
+            knee = at(.065,side*stance*.77,.47)
+            foot = at(.079*side,side*stance,.069)
+            taper(legs, foot, knee, .05,.072)
+            taper(legs, knee, at(0,side*.088,.88),.072,.114)
+            spectators["dark"].box(at(.079*side+.042,side*stance,0),(.22,.1,.082*h),yaw)
         if dress:
-            # A summer dress: bare legs under a skirt that flares from the waist.
-            for side in (1, -1):
-                skin.box(at(0, 0.07 * side, 0), (0.1, 0.1, 0.5 * h), yaw)
-            kit.prism(top, at(0, 0, 0.46), 0.25, 0.42 * h, 5, 0.15, yaw)
-        else:
-            legs = B["party-white"] if white and rng.random() < 0.5 else (B["dark"] if rng.random() < 0.6 else B[rng.choice(CROWD)])
-            for side in (1, -1):
-                legs.box(at(0, 0.08 * side, 0), (0.13, 0.13, 0.86 * h), yaw)
-        # The body: hips to shoulders, wider at the shoulders; the neck; the head and its hair.
-        kit.prism(top, at(0, 0, 0.84), 0.17, 0.58 * h, 4, 0.24, yaw + math.pi / 4)
-        kit.prism(skin, at(0, 0, 1.42), 0.085, 0.24 * h, 5, 0.105, yaw)
-        hair = B[rng.choice(("hair-0", "hair-0", "hair-1", "hair-2"))]
-        kit.prism(hair, at(-0.015, 0, 1.6), 0.115, 0.09 * h, 4, 0.07, yaw + math.pi / 4)
-        if dress or rng.random() < 0.3:
-            # Long hair down the back.
-            hair.box(at(-0.1, 0, 1.3), (0.06, 0.2, 0.34 * h), yaw)
-        # The arms. One holds the drink: up in a toast, or at the chest between sips.
-        hand = rng.choice((1, -1))
-        sleeve = skin if dress or rng.random() < 0.6 else top
-        toast = rng.random() < 0.45
-        drink = B[rng.choice(("drink-0", "drink-1", "drink-2"))]
-        if toast:
-            lift = rng.uniform(0.5, 0.68)
-            sleeve.box(at(0.03, 0.27 * hand, 1.3), (0.09, 0.09, lift * h), yaw)
-            glass = at(0.03, 0.27 * hand, 1.3 + lift)
-        else:
-            sleeve.box(at(0, 0.25 * hand, 1.05), (0.09, 0.09, 0.33 * h), yaw)
-            skin.box(at(0.16, 0.22 * hand, 1.05), (0.26, 0.08, 0.08 * h), yaw)
-            glass = at(0.29, 0.22 * hand, 1.1)
-        kit.prism(drink, glass, 0.04, 0.12, 3, 0.055, yaw)
-        # The other arm: in the air with the music, or down at their side.
-        if rng.random() < 0.5:
-            sleeve.box(at(0, -0.27 * hand, 1.3), (0.09, 0.09, rng.uniform(0.4, 0.62) * h), yaw)
-        else:
-            sleeve.box(at(0, -0.26 * hand, 0.82), (0.09, 0.09, 0.56 * h), yaw)
+            kit.prism(top, at(0,0,.51),.26,.41*h,6,.142,yaw)
+        # Separate chest, neck and hair silhouette. Shoulders join both arms.
+        lean = rng.uniform(-.06,.055)
+        taper(top, at(0,0,.815),at(lean,0,1.31),.165,.218)
+        taper(top, at(lean,0,1.31),at(lean,0,1.43),.218,.079)
+        taper(skin,at(lean,0,1.41),at(lean+.014,0,1.51),.068,.065)
+        kit.prism(skin,at(lean+.021,0,1.485),.083,.172*h,6,.116,yaw)
+        hair = spectators[rng.choice(("hair-0","hair-0","hair-1","hair-2"))]
+        kit.prism(hair, at(lean,0,1.625),.125,.095*h,6,.065,yaw)
+        if dress:
+            taper(hair,at(lean-.104,0,1.32),at(lean-.065,0,1.657),.082,.098)
+        if rng.random()<.58:
+            spectators["dark"].box(at(lean+.112,0,1.56),(.041,.19,.045*h),yaw)
+        hand = rng.choice((-1,1))
+        for side in (-1,1):
+            up = side == hand or rng.random()<.46
+            shoulder = at(lean,.17*side,1.33)
+            bend = rng.uniform(.32,.52)
+            elbow = at(lean+.075,bend*side,1.53 if up else 1.08)
+            wrist = at(.13,(bend+rng.uniform(-.16,.18))*side,rng.uniform(1.74,1.91) if up else .82)
+            taper(skin if dress else top, shoulder,elbow,.09,.063)
+            taper(skin, elbow,wrist,.064,.04)
+            kit.prism(skin,wrist,.053,.094*h,4,.04,yaw)
+            if side==hand:
+                drink = spectators[rng.choice(("drink-0","drink-1","drink-2"))]
+                kit.prism(drink, wrist,.038,.14*h,4,.057,yaw)
 
     def festoon(a, b_, bulbs: int = 9, sag: float = 1.1) -> None:
         last = None
@@ -1355,25 +1381,82 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         festoon(P(ia, 0, span, 6.2), P(ia, 0, -(front - 3.8), 4.0), 16, 1.0)
 
     # The finish: a golden arch strung with bulbs, confetti in the air, barriers and a crowd both sides.
-    arch(length, kerb + 1.6, 0.9, 1.4, B["gold"], bulbs=True)
-    arch(length + 2.4, kerb + 2.6, 0.5, 0.6, B["gold"], bulbs=True)
+    arch(length+.74, 7.15, 1.22, 1.45, B["dark"])
+    arch(length, 6.51, .21, 1.75, B["gold"], bulbs=True)
+    arch(length+2.8, 6.92, .26, .59, B["coral"])
+    arch(length+4.5, 7.32, .22, .49, B["gold"])
+    # A corona of gilded rays with coral centres. Keep the sun in the opening.
+    for k in range(43):
+        a = math.pi*(k+.5)/43
+        span = 1.1 + 2.6*math.sin(a)**.7 + (.87 if k%2 else 0)
+        def ray(mat, inner, outer, along, width):
+            def point(r,t):
+                return road.pos(length+along, math.cos(t)*r, math.sin(t)*r)
+            mat.quad(point(inner,a-width),point(inner,a+width),
+                     point(outer,a+.003),point(outer,a-.003))
+        ray(B["gold"],7.43,7.43+span,.22,.037)
+        ray(B["coral"],7.43,7.16+span,.14,.029)
+        ray(B["bulb"],6.57,7.52,-.06,.027)
+        if k%4 == 1:
+            kit.halo(road.pos(length-.8,math.cos(a)*6.68,math.sin(a)*6.68),"gold")
+    # Aloft the streamers dip into the finish with the slope of the road.
+    for side in (-1,1):
+        for j in range(6):
+            for k in range(24):
+                def corner(t,w):
+                    arc = math.sin(t*math.pi)
+                    off = side*(6.81 - j*.59 - arc*.91)
+                    high = 3.38 + j*.58 + t*.43 + math.sin(t*math.tau*2+j*.32)*.51
+                    return road.pos(length-53+52*t,off+w,high+w*.8)
+                mat = B[("coral","bulb","gold")[j%3]]
+                lo, hi = k/24,(k+1)/24
+                quad = [corner(lo,-.16),corner(hi,-.16),corner(hi,.16),corner(lo,.16)]
+                mat.quad(*quad)
+                mat.quad(*reversed(quad))
+    # The camera sees a ribbon of light along the two barriers.
+    for i in range(24):
+        for side in (-1,1):
+            start = length-72+i*4
+            def strip(mat, low, high):
+                def at(t,h):
+                    return road.pos(start+t,side*5.94,h)
+                corners = [at(0,low),at(4,low),at(4,high),at(0,high)]
+                mat.quad(*corners[::side])
+            strip(B["club-window"],.12,.9)
+            strip(B["gold"],.9,.97)
+            strip(B["coral"],.97,1.04)
+            strip(B["gold"],.12,.17)
+            for k in range(3):
+                d = start+k*.6
+                mat = B[("coral","gold","bulb")[k]]
+                for up in (.22,.82):
+                    rim = [road.pos(d+t,side*5.91,h) for t,h in (
+                        (0,up),(.27,up),(.62,.52),(.35,.52))]
+                    mat.quad(*rim[::side if up<.5 else -side])
     fi = road.index(length)
-    for _ in range(420):
-        c = P(fi, rng.uniform(-26, 8), rng.uniform(-kerb - 3, kerb + 3), rng.uniform(1.0, 11.0))
-        a, r = rng.uniform(0, math.tau), rng.uniform(0.08, 0.2)
-        t1 = (c[0] + math.cos(a) * r, c[1] + math.sin(a) * r, c[2] + rng.uniform(-r, r))
-        t2 = (c[0] - math.sin(a) * r, c[1] + math.cos(a) * r, c[2] + rng.uniform(0, 2 * r))
-        B["confetti"].tri(c, t1, t2)
+    paper = B["confetti"]
+    paper.uvs, paper.colours = [], []
+    for piece in range(420):
+        d = length + rng.uniform(-28, 8)
+        c = road.pos(d, rng.uniform(-kerb-1,kerb+1), .34)
+        phase = rng.random()
+        angle, size = rng.uniform(0, math.tau), rng.uniform(.046,.129)
+        # Two more samples for the tilt preserve the layout seed.
+        tx, ty = math.cos(angle)*size, math.sin(angle)*size
+        rise, fall = rng.uniform(.1,.48)*size, rng.uniform(.12,.69)*size
+        for x,y in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            paper.v((c[0]+tx*x-ty*y*.38,c[1]+ty*x+tx*y*.38,c[2]+x*rise+y*fall))
+            paper.uvs.append((phase,x))
+            paper.colours.append(srgb((0xFFA316,0xFF3262,0xFFF0C1,0x41ECFF)[piece%4]))
+        paper.faces.append(tuple(range(len(paper.verts)-4,len(paper.verts))))
     d = length - 70.0
     while d < length + 26.0:
         i = road.index(d)
         yaw = s[i]["h"]
         for side in (1, -1):
-            if side < 0:
-                B["wall"].box(P(i, 0, -(kerb + 0.5), 0.12), (3.6, 0.5, 1.05), yaw)
             for k in range(3):
                 off = (kerb + rng.uniform(1.0, 2.1)) if side > 0 else -(kerb + rng.uniform(1.2, 3.2))
-                # Two of every three places are taken: each figure is a hundred triangles, and the finish is long.
+                # Leave room for the raised arms between neighbours.
                 person(P(i, rng.uniform(-1.8, 1.8), off, 0.12), yaw - math.pi / 2 * side + rng.uniform(-0.4, 0.4), there=k < 2)
         d += 4.0
     beams(P(fi, 30, -(front + 2), 8.0), s[fi]["h"] + math.pi / 2, 4)
@@ -1563,6 +1646,8 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
             quad = ((a[0] + off[0], a[1] + off[1], -2), (b_[0] + off[0], b_[1] + off[1], -2), (b_[0], b_[1], h1), (a[0], a[1], h0))
             B["island"].quad(*(quad if depth < 0 else quad[::-1]))
     B["island"].name = "Conillera"
+    for b in spectators.values():
+        b.build(col)
     for b in B.values():
         b.build(col)
     return {"sunAzimuth": az, "clubs": len(clubs), "efforts": efforts, "lights": kit.lights}
