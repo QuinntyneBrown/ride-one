@@ -288,3 +288,7 @@ releases the map, the rider and the GPU renderer in that order.
 ### The rider at dusk (L2-174 AC13)
 
 Use the bike’s lamp geometry with additive falloff and keep it out of the shadow figure. Paint the shoulder bands and a two-digit Ibiza patch into the kit texture once. Balance the amber sun with cool skylight across the road, the buildings and the rider. Use the existing hemisphere light and rider materials.
+
+### Sunset over the headland (L2-174 AC14)
+
+Use one dome centred on the camera. Read three scales of the shared detail texture on a cloud plane. Shade cloud banks from indigo to coral to peach at their thin edges. Keep the solar disc pinned to the same world direction as the shadows and reflections, and let the terrain occlude it. Advance drift on ride time. Give distant land and the island the same atmospheric perspective. No bloom is needed on low.

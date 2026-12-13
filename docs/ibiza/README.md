@@ -5,3 +5,4 @@ These are frames from Class Ride in Chromium with the simulated Bluetooth fixtur
 | Pass | Before | After |
 |---|---|---|
 | Drive-side view and forward stroke | [0:12](00-12.jpg) | [0:12](01-12.jpg) · [climb](01-366.jpg) |
+| Sunset over the headland | [500 s](01-500.jpg) | [500 s](02-500.jpg) · [875 s](02-875.jpg) |
