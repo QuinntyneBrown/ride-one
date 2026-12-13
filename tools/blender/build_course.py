@@ -745,9 +745,9 @@ def build_road(road: Road, st: list[dict], length: float, col) -> None:
         # Left: a sidewalk, then the seawall, then the rocks and sand falling to the sea.
         w0, w1 = kerb + SIDEWALK, kerb + SIDEWALK + 0.45
         strip(prom, i, w0, 0.12, kerb, 0.12)
-        strip(wall, i, w0, 1.0, w0, 0.12)
-        strip(wall, i, w1, 1.0, w0, 1.0)
-        strip(wall, i, w1, -1.2, w1, 1.0)
+        strip(wall, i, w0, 0.4, w0, 0.12)
+        strip(wall, i, w1, 0.4, w0, 0.4)
+        strip(wall, i, w1, -1.2, w1, 0.4)
         strip(sand, i, w1 + 9.0, -3.0, w1, -0.4)
         # Right: the promenade the clubs' terraces stand on, then the land.
         strip(prom, i, -kerb, 0.12, -(kerb + TERRACE), 0.12)
@@ -1124,7 +1124,7 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
     for i in range(2, n - 2, 2):
         x, y, z = road.at(i, kerb + SIDEWALK + rng.uniform(1.6, 6.5))
         if road.clear_of_road(x, y, 9.0, i):
-            blob(B["rock"], (x, y, z - rng.uniform(0.6, 1.8)), rng.uniform(0.9, 2.1))
+            blob(B["rock"], (x, y, z - rng.uniform(0.91, 1.98)), rng.uniform(0.82, 1.68))
 
     # Whitewashed beach clubs on the right: a terrace under a pergola, glowing doors, neon, a dancing crowd.
     clubs: list[int] = []
@@ -1343,6 +1343,57 @@ def build_scenery(road: Road, st: list[dict], length: float, height_at, course: 
         for _ in range(26):
             person(P(i, rng.uniform(-8, 8), off + rng.uniform(-2.5, 6), 4.5), yaw - math.pi / 2 + rng.uniform(-0.5, 0.5))
         beams(P(i, 0, off - 4.5, 8.2), yaw + math.pi / 2, 6)
+
+    # Keep the moorings local to the coves. Each boat needs deep water under
+    # both ends of the keel, including where the road doubles back on itself.
+    fleet = random.Random(155)
+    berths = []
+    for d in range(55, int(length), 54):
+        i = road.index(d)
+        for distance in (fleet.uniform(48, 63), fleet.uniform(75, 114)):
+            x, y, _ = road.at(i, distance)
+            if height_at(x, y) > -3 or any(math.hypot(x - u, y - v) < 32 for u, v in berths):
+                continue
+            a = s[i]["h"] + fleet.uniform(-1.45, -.55)
+            c, sn = math.cos(a), math.sin(a)
+            size = fleet.uniform(.64, 1.1)
+
+            def yacht(u, v, h):
+                return x + size * (c * u - sn * v), y + size * (sn * u + c * v), h * size
+
+            if any(height_at(*yacht(u, 0, 0)[:2]) > -1.5 for u in (-10, 10)):
+                continue
+            berths.append((x, y))
+            B["dark"].box(yacht(0, 0, 1), (.17, .17, 22 * size), a)
+            B["sail"].box(yacht(-1, 0, .85), (8 * size, 3 * size, .52 * size), a)
+            B["dark"].box(yacht(-1, 0, 1.36), (7 * size, 2.85 * size, .46 * size), a)
+            B["sail"].box(yacht(-1, 0, 1.82), (7.6 * size, 3 * size, .2 * size), a)
+            B["sail-pink"].tri(yacht(0, 0, 21.93), yacht(0, 0, 20.98), yacht(3, .2, 21.42))
+            B["sail"].quad(yacht(-8, -2.3, 1), yacht(6, -2.3, 1), yacht(6, 2.3, 1), yacht(-8, 2.3, 1))
+            B["sail"].quad(yacht(-8, -2.3, 1), yacht(-8, 2.3, 1), yacht(-7, 2, -.2), yacht(-7, -2, -.2))
+            B["sail"].tri(yacht(6, 2.3, 1), yacht(6, -2.3, 1), yacht(10, 0, 1.4))
+            colour = "sail-pink" if fleet.random() < .6 else "sail"
+            for side in (1, -1):
+                B["sail"].quad(yacht(-7, 2 * side, -.2), yacht(5, 2 * side, -.2),
+                               yacht(6, 2.3 * side, 1), yacht(-8, 2.3 * side, 1))
+                B["sail"].quad(yacht(5, 2 * side, -.2), yacht(6, 2.3 * side, 1),
+                               yacht(10, 0, 1.4), yacht(8, 0, -.2))
+                B["dark"].quad(yacht(-7, 2.22 * side, .25), yacht(5, 2.22 * side, .25),
+                               yacht(5, 2.28 * side, .48), yacht(-7, 2.28 * side, .48))
+                for u in (-4, 0, 5):
+                    B["sail"].tri(yacht(u - 5, 2.8 * side, .03), yacht(u, 2.47 * side, .03),
+                                  yacht(u + 3, 2.95 * side, .03))
+                # Six horizontal panels bow out along the leech.
+                def panel(t):
+                    return yacht(.14 * side, 0, 2.35 + 19 * t), yacht(
+                        side * (8.9 * (1 - t) + math.sin(t * math.pi) * 1.1),
+                        math.sin(t * math.pi) * 1.7, 2.6 + 18.9 * t)
+                for k in range(6):
+                    l, r = panel(k/6)
+                    top_l, top_r = panel((k + 1)/6)
+                    sail = B[colour if k in (1, 3, 4) and side == 1 else "sail"]
+                    sail.quad(l, r, top_r, top_l)
+            break
 
     # Yachts at anchor off the beaches, a few under pink sail.
     xs, ys = [p["x"] for p in s], [p["y"] for p in s]

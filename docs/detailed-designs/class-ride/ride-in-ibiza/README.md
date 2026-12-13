@@ -300,3 +300,7 @@ Reuse the ground material and the existing mipped grain, cracks and wear channel
 ### Palms on the promenade (L2-174 AC16)
 
 Build layered fronds in Blender, each with a local UV along its length and across its blade. Use one opaque cutout material for their fine silhouette. Taper out the gaps in the distance to suppress shimmer. Keep sails and awnings separate. Ring the trunks in their own local coordinates. Preserve the seeded placement of the terraces and gates.
+
+### Anchorage (L2-174 AC17)
+
+Open the view over a low stone parapet. Set the moorings outside the submerged shelf using the generated ground height. Build paired curved sails with striped panels and waterline hulls. Use crossing ripples to break up the strip of warm light over cooler water, using the same sheet as the flyover.

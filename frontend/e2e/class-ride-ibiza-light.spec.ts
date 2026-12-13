@@ -29,6 +29,7 @@ async function colours(
     const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
     const stride = bitmap.width * 4;
     bitmap.close();
+    let turquoise = 0;
     let gaps = 0;
     let red = 0,
       gold = 0,
@@ -42,11 +43,12 @@ async function colours(
         if (i % stride >= 4 && pixels[i - 4]! > 164) gaps++;
         if (i >= stride && pixels[i - stride]! > 164) gaps++;
       }
+      if (g > r + 35 && b > r + 37 && g > 95 && g > b - 35) turquoise++;
       if (r > 235 && g < 95 && b < 85) red++;
       if (r > 248 && g > 223 && b > 164) gold++;
       if (b > r + 30 && b > g + 10 && g > 75) blue++;
     }
-    return { red, gold, blue, gaps };
+    return { red, turquoise, gold, blue, gaps };
   }, shot.toString('base64'));
 }
 
@@ -92,4 +94,16 @@ test('the sun and sky reflect separately in the asphalt', async ({ page, bluetoo
   await page.clock.runFor(208);
   expect((await colours(page, ride, 0.49, 0.43, 0.11, 0.4)).gold).toBeGreaterThan(35);
   expect((await colours(page, ride, 0.61, 0.54, 0.19, 0.32)).blue).toBeGreaterThan(1000);
+});
+
+// Given the first effort, when the anchorage is beside the rider, then the sea is distinct from the cliffs and the road.
+test('the bay opens onto turquoise water', async ({ page, bluetooth, course }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await course.pin('low');
+  const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+  await courseDrawnOnPausedClock(page, ride, 30);
+  await page.clock.fastForward(150000);
+  await page.clock.runFor(208);
+  expect((await colours(page, ride, 0.01, 0.21, 0.31, 0.2)).turquoise).toBeGreaterThan(850);
 });
