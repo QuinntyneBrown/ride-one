@@ -27,7 +27,9 @@ async function colours(
     const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
     ctx.drawImage(bitmap, 0, 0);
     const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    const stride = bitmap.width * 4;
     bitmap.close();
+    let gaps = 0;
     let red = 0,
       gold = 0,
       blue = 0;
@@ -35,11 +37,16 @@ async function colours(
       const r = pixels[i]!,
         g = pixels[i + 1]!,
         b = pixels[i + 2]!;
+      // Count both directions because fronds radiate away from the crown.
+      if (r < 90 && g < 110 && b < 110) {
+        if (i % stride >= 4 && pixels[i - 4]! > 164) gaps++;
+        if (i >= stride && pixels[i - stride]! > 164) gaps++;
+      }
       if (r > 235 && g < 95 && b < 85) red++;
       if (r > 248 && g > 223 && b > 164) gold++;
       if (b > r + 30 && b > g + 10 && g > 75) blue++;
     }
-    return { red, gold, blue };
+    return { red, gold, blue, gaps };
   }, shot.toString('base64'));
 }
 
@@ -67,6 +74,8 @@ test('sky light changes with the direction of the road', async ({ page, bluetoot
   await page.clock.fastForward(500000);
   await page.clock.runFor(208);
   expect((await colours(page, ride, 0.13, 0, 0.76, 0.23)).gold).toBeGreaterThan(200);
+  // On the approach to the headland, sky shows between the palm leaflets.
+  expect((await colours(page, ride, 0.24, 0.04, 0.18, 0.21)).gaps).toBeGreaterThan(800);
   await page.clock.fastForward(375000);
   await page.clock.runFor(208);
   expect((await colours(page, ride, 0.2, 0, 0.72, 0.14)).blue).toBeGreaterThan(1000);

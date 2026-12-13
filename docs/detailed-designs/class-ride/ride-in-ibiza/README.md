@@ -296,3 +296,7 @@ Use one dome centred on the camera. Read three scales of the shared detail textu
 ### Light on the road after a shower (L2-174 AC15)
 
 Reuse the ground material and the existing mipped grain, cracks and wear channels. Use a grazing-angle reflection of the sky and a rough solar highlight driven by the course sun and the actual camera. Interrupt the sheen with open pores and cracks. Keep every effect in the surface draw, without a reflection buffer or another pass.
+
+### Palms on the promenade (L2-174 AC16)
+
+Build layered fronds in Blender, each with a local UV along its length and across its blade. Use one opaque cutout material for their fine silhouette. Taper out the gaps in the distance to suppress shimmer. Keep sails and awnings separate. Ring the trunks in their own local coordinates. Preserve the seeded placement of the terraces and gates.
