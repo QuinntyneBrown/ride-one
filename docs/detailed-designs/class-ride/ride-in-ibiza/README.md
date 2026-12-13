@@ -83,7 +83,7 @@ by `tools/blender/` and shipped with the app as static files.
 - **`CourseSceneHost`** (built by slice 37.1, `ride/src/app/class-ride/course-scene-host.ts`,
   `[wzCourseScene]`). The directive on the node projected into the slot. It hands the scene the
   course's name, the plan's segments, `ClassRideStore.elapsed` (the ride clock's whole second),
-  `speedKmh`, `running` and the device's reduced-motion preference, and re-emits `drawn` and
+  `cadenceRpm`, `running` and the device's reduced-motion preference, and re-emits `drawn` and
   `unavailable`. Today it imports `@telo/world` and creates the scene itself; with `CourseSession`
   (designed; not built, owned by fly over the course) it attaches the one scene to its own
   container instead and neither creates nor destroys it.
@@ -105,8 +105,7 @@ by `tools/blender/` and shipped with the app as static files.
   time advances by each frame's own duration, 0.25 s at most, and is then held between the clock's
   second and one second past it. The rider therefore moves on between two seconds at the segment's
   pace, is never behind the clock's second and never more than one second ahead of it (`L2-174`
-  AC2; open question 30, closed). The bike's speed turns the crank, 5 m of road to a turn, and
-  never places the rider.
+  AC2; open question 30, closed). The bike’s cadence advances the crank by rpm × seconds × 2π / 60. Zero or absent cadence holds the stroke. A positive turn plays the baked clip, shoes, pedals and bike rock in reverse sample order so the upper shoe moves forward. The rider’s place stays independent of cadence.
 - **`Course`** (exists, `world/src/course.ts`, with unit tests). `metresAt(seconds)` finds the
   stage the second falls in and rides its stretch evenly over its seconds. `place(metres, lane,
   into)` answers the position, heading and pitch of a place on the centre line, eased between
@@ -137,8 +136,8 @@ by `tools/blender/` and shipped with the app as static files.
   unit tests). A pure function of the metres ridden: 2.75 m behind the rider and 1.8 m above the
   road; 2.4 m and 1.65 m on the grid and on the finish line; eased with no step over the 45 m
   either side of the grid and the 70 m either side of the finish line (`L2-174` AC10).
-- **`ThreeCourseRenderer.aim(metres)`** (exists). It puts a 58° `PerspectiveCamera` at the place
-  `behind` metres back along the road and looks at the point 14 m up the road and 1.35 m above it.
+- **`ThreeCourseRenderer.aim(metres)`** (exists). It puts a 66° `PerspectiveCamera` at the place
+  `behind` metres back along the road and up to 1.35 m to the right, scaled by aspect ratio, and looks at the point 14 m up the road and 1.35 m above it.
   The lens is shifted so the picture sits 0.19 of its height higher in the frame, which keeps the
   rider's wheels clear of the foot of the box without leaning the camera. The sky and the sun's
   light move with the camera.
@@ -242,7 +241,7 @@ its own origin, where the Blender build put them, and drives the smart bike over
 ### Containers
 
 The Ride app is the only running container. It reads three static files and draws through the
-device's GPU; the bike supplies the speed that turns the pedals.
+device's GPU; the bike supplies the cadence that turns the pedals.
 
 ![C4 container view for riding in Ibiza](diagrams/c4-container.png)
 

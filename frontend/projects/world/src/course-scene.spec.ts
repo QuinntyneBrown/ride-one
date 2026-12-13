@@ -106,7 +106,7 @@ async function ridingScene(ms: number) {
   fixture.componentRef.setInput('label', 'Ibiza Sunset Strip');
   fixture.componentRef.setInput('segments', []);
   fixture.componentRef.setInput('elapsed', 0);
-  fixture.componentRef.setInput('speedKmh', null);
+  fixture.componentRef.setInput('cadenceRpm', null);
   fixture.componentRef.setInput('running', false);
   fixture.detectChanges();
   await settle(fixture);
@@ -230,7 +230,7 @@ describe('CourseScene while the course loads (L2-175 AC1, AC3)', () => {
     fixture.componentRef.setInput('label', 'Ibiza Sunset Strip');
     fixture.componentRef.setInput('segments', []);
     fixture.componentRef.setInput('elapsed', 0);
-    fixture.componentRef.setInput('speedKmh', null);
+    fixture.componentRef.setInput('cadenceRpm', null);
     fixture.componentRef.setInput('running', true);
     const drawn: string[] = [];
     fixture.componentInstance.drawn.subscribe((backend) => drawn.push(backend));
@@ -286,7 +286,7 @@ describe('CourseScene start and leave (L2-174 AC8)', () => {
     fixture.componentRef.setInput('label', 'Ibiza Sunset Strip');
     fixture.componentRef.setInput('segments', []);
     fixture.componentRef.setInput('elapsed', 0);
-    fixture.componentRef.setInput('speedKmh', null);
+    fixture.componentRef.setInput('cadenceRpm', null);
     fixture.componentRef.setInput('running', false);
     const started: string[] = [];
     let unavailable = 0;

@@ -35,6 +35,7 @@ import {
   TorusGeometry,
   Vector3,
 } from 'three/webgpu';
+import type { CourseDrawn } from './course-probe';
 import { type RiderBody, TURN_SECONDS, triangleMiddles } from './rider-body';
 import { type KitDesign, type RiderLook, riderLook } from './rider-look';
 import { occlusion } from './rider-shade';
@@ -43,6 +44,7 @@ import { type BodyRegion, regionOf, turnTime } from './rider-turn';
 /** What the course's renderer asks of a rider: where it stands, and how it pedals. */
 export interface RiderModel {
   readonly group: Group;
+  measureStroke(into: CourseDrawn['stroke']): void;
   /**
    * Turns the cranks to `angle` radians and moves the legs with them; `standing` is how far out of the saddle the
    * rider is, 0 seated to 1 standing on the pedals.
@@ -458,7 +460,7 @@ export class CourseCyclistKit {
 
   /** Turns every rider's wheels to where they are after `metres` of road. */
   roll(metres: number): void {
-    this.spokeTexture.rotation = (metres / WHEEL) % (Math.PI * 2);
+    this.spokeTexture.rotation = (-metres / WHEEL) % (Math.PI * 2);
   }
 
   /** The shared shapes a rider is put together from. */
@@ -505,6 +507,7 @@ class CourseCyclist implements RiderModel {
   private readonly standing: AnimationAction;
   /** The bone the head turns with, and how it lies at rest in the rider's own axes. */
   private readonly head: Bone;
+  private readonly headPose = new Quaternion();
   private readonly headRest = new Quaternion();
   private readonly headTurn = new Quaternion();
   private readonly headAngles = new Euler(0, 0, 0, 'YXZ');
@@ -561,6 +564,7 @@ class CourseCyclist implements RiderModel {
     // The head's bone as the body was made, in the rider's own axes: the helmet is hung on it where it was made.
     body.root.updateMatrixWorld(true);
     this.head = body.head;
+    this.headPose.copy(this.head.quaternion);
     this.head.getWorldQuaternion(this.headRest);
     const hat = new Mesh(worn, plain);
     hat.matrixAutoUpdate = false;
@@ -613,7 +617,10 @@ class CourseCyclist implements RiderModel {
     fineness = 1;
   }
 
-  pose(angle: number, standing = 0): void {
+  pose(forward: number, standing = 0): void {
+    // The bake starts with the left pedal at the bottom and moves it towards -Z.
+    // Play the whole rig in reverse so it is the TOP pedal that moves towards -Z.
+    const angle = -forward;
     // The bike rocks a little under each pedal stroke, about where the tyres meet the road. The rider's own
     // movement over it (the legs' turn, the shoulders' sway, the back's rise and fall, and out of the saddle the
     // hips lifting and the shoulders coming forward over the bars) is the body's baked turn of the cranks, in the
@@ -625,7 +632,10 @@ class CourseCyclist implements RiderModel {
     this.standing.time = at;
     this.seated.setEffectiveWeight(1 - out);
     this.standing.setEffectiveWeight(out);
+    // The mixer skips unchanged keys. Remove the last look before sampling a held pose.
+    this.head.quaternion.copy(this.headPose);
     this.mixer.update(0);
+    this.headPose.copy(this.head.quaternion);
     // The head stays level while the bike leans and rocks under it, as a rider's does, and looks into the bend.
     const lean = this.group.rotation.z;
     this.headAngles.set(
@@ -644,6 +654,22 @@ class CourseCyclist implements RiderModel {
     // Out of the saddle the bike is thrown from side to side under the rider, who stays over it.
     this.rig.rotation.z = stroke * (ROCK + ROCK_STANDING * out);
     this.legs.forEach((leg, i) => this.pedal(leg, angle + i * Math.PI));
+  }
+
+  /** On pinned frames only, compare the actual ankle bones to the moving shoe matrices. */
+  measureStroke(into: CourseDrawn['stroke']): void {
+    const pedal = this.legs[1]!.pedal.matrix.elements;
+    into.rightY = pedal[13];
+    into.rightZ = pedal[14];
+    into.ankleGap = 0;
+    for (const leg of this.legs) {
+      const ankle = this.rig.getObjectByName(leg.side < 0 ? 'footL' : 'footR')!;
+      this.from.setFromMatrixPosition(ankle.matrixWorld);
+      this.to.set(-leg.side * 0.01, 0.085, 0.115).applyMatrix4(leg.foot.matrixWorld);
+      // Shoe origin sits 12 mm above the pedal. Blender's ankle target starts at the axle.
+      this.to.addScaledVector(SCRATCH_Y.setFromMatrixColumn(this.rig.matrixWorld, 1), -0.012);
+      into.ankleGap = Math.max(into.ankleGap, this.from.distanceTo(this.to));
+    }
   }
 
   /** One crank, its pedal and the shoe on it, with the crank at `a`. */

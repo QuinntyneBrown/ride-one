@@ -83,3 +83,11 @@ its ADR 0036. The owner asked for that rider here. Telo Ride 1 has one course an
   ask for one; it stays until riding in Ibiza is built as specified.
 - The rider is rebuilt by its script: a change modelled by hand in `rider.blend` is lost on the
   next build.
+
+## Playback in Telo Ride 1
+
+The left crank starts at the bottom. Increasing time in the original bake takes it
+towards the front wheel there. Play both clips and the moving parts at the same
+negative angle so the top pedal advances. Reported cadence sets the rate. The
+ride clock still places the rider and rolls the wheels. The camera sees the
+drivetrain from behind and to the right. No new rider asset is needed.

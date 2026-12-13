@@ -216,8 +216,8 @@ export class ClassRideStore {
   readonly running = computed(
     () => (this.stage() === 'riding' && this.state().running) || this.ended(),
   );
-  /** The bike's speed, which turns the pedals of the course's rider; the clock places them (L2-174 AC2). */
-  readonly speedKmh = this.telemetry.speedKmh;
+  /** The bike's cadence, which turns the pedals of the course's rider; the clock places them (L2-174 AC2). */
+  readonly cadenceRpm = this.telemetry.cadence;
   /**
    * Whether the video cannot play: its code or YouTube's did not load, the player failed, or it has not played for
    * 10 s of the ride, as with no network (L2-088 AC4). A video that plays again can.

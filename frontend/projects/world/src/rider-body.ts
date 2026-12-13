@@ -50,16 +50,11 @@ export class RiderBody {
     private readonly scene: Object3D,
     clip: AnimationClip,
   ) {
-    // The file's one clip is the seated turn and then the standing one, each from the crank at the top round to
-    // the top again.
-    this.seated = AnimationUtils.subclip(clip, 'seated', 0, TURN_FRAMES + 1, FPS);
-    this.standing = AnimationUtils.subclip(
-      clip,
-      'standing',
-      TURN_FRAMES + 1,
-      2 * TURN_FRAMES + 2,
-      FPS,
-    );
+    // Split between samples. glTF stores times as floats, so frame 31 reads as
+    // 30.999999 and an integer boundary moves the first standing key into the seated clip.
+    const split = TURN_FRAMES + 0.5;
+    this.seated = AnimationUtils.subclip(clip, 'seated', 0, split, FPS);
+    this.standing = AnimationUtils.subclip(clip, 'standing', split, 2 * TURN_FRAMES + 2, FPS);
   }
 
   /** Loads the rider's file from `url`; it rejects where the file is missing or is not the rider's. */

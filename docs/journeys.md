@@ -54,3 +54,9 @@ Journey 39 was added when the mocks drew the shape of a ride (L2-179 to L2-182);
 rider's, and sits above journey 38 because it adds more to the product.
 Journey 40 was added for intensity and the sound of a ride in Ibiza (L2-183 to L2-186, ADR 0050),
 asked for by the owner after riding Ibiza; it is the rider's, and sits above journey 38 too.
+
+## Ibiza rendering
+
+Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation and local checks. Device measurements are recorded separately.
+
+- 1. Drive-side chase and cadence — 100% implemented.

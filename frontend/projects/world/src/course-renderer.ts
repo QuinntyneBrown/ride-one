@@ -163,7 +163,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
   private course: Course | null = null;
   private disposed = false;
   private readonly scene = new Scene();
-  private readonly camera = raised(new PerspectiveCamera(58, 16 / 9, 0.3, 14000));
+  private readonly camera = raised(new PerspectiveCamera(66, 16 / 9, 0.3, 14000));
   private readonly sun = new DirectionalLight(0xff9a5a, 2.6);
   private sky: Object3D | null = null;
   /** Moves the sky's cloud on to a second of the ride's clock. */
@@ -207,8 +207,10 @@ export class ThreeCourseRenderer implements CourseRenderer {
     metres: 0,
     frames: 0,
     camera: { behind: 0, above: 0 },
+    stroke: { rightY: 0, rightZ: 0, ankleGap: 0, riderX: 0 },
     shadow: { off: 0, reach: 0, figures: 0, ms: 0 },
   };
+  private readonly projected = new Vector3();
   private readonly chosenAt = new Vector3();
   /** The start lights: red until the ride's clock starts, green from then. */
   private startRed: Mesh | null = null;
@@ -749,9 +751,11 @@ export class ThreeCourseRenderer implements CourseRenderer {
       this.flyover === null ? null : flyoverCamera(this.flyover, course.length, this.flying);
     const { behind, above: up } = flyover ?? chaseCamera(metres, course.length, this.drawn.camera);
     const at = flyover ? flyover.metres : metres;
-    const back = course.place(at - behind, 0, this.here);
+    const shoulder = flyover ? 0 : Math.min(1.35, this.camera.aspect * 0.68);
+    const back = course.place(at - behind, shoulder, this.here);
     this.camera.position.set(back.x, back.y + up, back.z);
-    this.groundEye?.at(at - behind, 0, up);
+    // Course.place measures right. The ground's UV measures left.
+    this.groundEye?.at(at - behind, -shoulder, up);
     const ahead = course.place(at + (flyover ? flyover.ahead : LOOK_AHEAD), 0, this.there);
     this.camera.lookAt(ahead.x, ahead.y + (flyover ? 0 : LOOK_UP), ahead.z);
     if (this.above > 0) {
@@ -890,6 +894,11 @@ export class ThreeCourseRenderer implements CourseRenderer {
     for (const group in drawn.groups) drawn.groups[group] = 0;
     for (const { mesh, group } of this.chunks) {
       if (mesh.visible) drawn.groups[group] = (drawn.groups[group] ?? 0) + 1;
+    }
+    if (this.you) {
+      this.you.measureStroke(drawn.stroke);
+      drawn.stroke.riderX =
+        (this.projected.copy(this.you.group.position).project(this.camera).x + 1) / 2;
     }
     drawn.tier = this.tier;
     drawn.frames = this.frames;
