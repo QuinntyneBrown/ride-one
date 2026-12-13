@@ -71,3 +71,16 @@ test('sky light changes with the direction of the road', async ({ page, bluetoot
   await page.clock.runFor(208);
   expect((await colours(page, ride, 0.2, 0, 0.72, 0.14)).blue).toBeGreaterThan(1000);
 });
+// Given a gloss on the road, when the sun is ahead, the foreground shows a
+// warm streak and a cool sky reflection away from it even without bloom.
+test('the sun and sky reflect separately in the asphalt', async ({ page, bluetooth, course }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await course.pin('low');
+  const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+  await courseDrawnOnPausedClock(page, ride, 30);
+  await page.clock.fastForward(1196000);
+  await page.clock.runFor(208);
+  expect((await colours(page, ride, 0.49, 0.43, 0.11, 0.4)).gold).toBeGreaterThan(35);
+  expect((await colours(page, ride, 0.61, 0.54, 0.19, 0.32)).blue).toBeGreaterThan(1000);
+});

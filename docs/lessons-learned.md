@@ -296,6 +296,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** The sky shipped in the file took precedence over the shader.
 - **New lesson.** Count triangles and check the sun in the actual loaded course. Use the bearing from the course file for sky, road and sea.
 
+### Ibiza 3 · Reflections on damp asphalt (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** Broad patches alone looked like clouds painted on the road.
+- **New lesson.** Read the existing detail along the direction of travel and break up the solar highlight at the scale of the aggregate.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on
