@@ -337,6 +337,7 @@ MATERIALS: dict[str, dict] = {
     "wall": {"color": 0xF6F1EA, "rough": 0.8},
     "stone": {"color": 0xB9A58C, "rough": 0.95},
     "sand": {"color": 0xE6CFA0, "rough": 1.0},
+    "pine": {"color": 0x336346, "double": True},
     "terrain": {"color": 0xFFFFFF, "rough": 1.0, "vertex": True},
     "sea": {"color": 0x1F9AA6, "rough": 0.15, "metal": 0.1},
     "trunk": {"color": 0x8A6A48, "rough": 0.9},
@@ -533,6 +534,8 @@ def group_of(mat: str) -> tuple[str, bool]:
         return "Palms", True
     if mat == "confetti":
         return "Confetti", True
+    if mat == "pine":
+        return "Pines", True
     if mat == "terrain":
         return "Land", True
     if "alpha" in spec:
@@ -564,7 +567,7 @@ def group_material(name: str):
                 setattr(mat, key, value)
             except (AttributeError, TypeError):
                 pass
-    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms")
+    mat.use_backface_culling = name not in ("Leaves", "Confetti", "Beams", "Palms", "Pines")
     return mat
 
 
@@ -623,7 +626,7 @@ def assemble(road: "Road", col) -> dict:
                     shade = 0.74 + 0.3 * smoothstep(0.0, 4.5, lift) if lift > 0.2 else (0.62 if lift < -0.3 else 1.0)
                     c = (c[0] * shade, c[1] * shade, c[2] * shade, 1.0)
                 key = (round(v[0], 3), round(v[1], 3), round(v[2], 3), round(c[0], 3), round(c[1], 3), round(c[2], 3))
-                if group in ("Windows", "Fences", "Halos", "Palms"):
+                if group in ("Windows", "Fences", "Halos", "Palms", "Pines"):
                     key = (*key, *part.uvs[i])
                 if walled:
                     _, near, _ = road.tree.find((v[0], v[1], 0.0))
@@ -634,7 +637,7 @@ def assemble(road: "Road", col) -> dict:
                     at = mesh["index"][key] = len(mesh["verts"])
                     mesh["verts"].append(v)
                     mesh["cols"].append(c)
-                    if group in ("Windows", "Fences", "Halos", "Palms"):
+                    if group in ("Windows", "Fences", "Halos", "Palms", "Pines"):
                         mesh["uvs"].append(part.uvs[i])
                     if walled:
                         mesh["uvs"].append(wall_uv)
@@ -816,6 +819,9 @@ def build_terrain(road: Road, col, cell: float = 18.0):
     sand_c, scrub_c, rock_c = srgb(0xE6CFA0), srgb(0x8C8A52), srgb(0x8C7B6A)
     green_c = srgb(0x5E7A46)
     heights, dist = {}, {}
+    grove = Builder("Pines", "pine")
+    grove.uvs, grove.colours = [], []
+    trees = random.Random(1204)
     b = Builder("Terrain", "terrain")
     b.colours = []
     index = {}
@@ -848,6 +854,19 @@ def build_terrain(road: Road, col, cell: float = 18.0):
             hx = heights.get((ix + 1, iy), h) - heights.get((ix - 1, iy), h)
             hy = heights.get((ix, iy + 1), h) - heights.get((ix, iy - 1), h)
             slope = math.hypot(hx, hy) / (2 * cell)
+            # Anchor on actual terrain vertices. Cross two planes so that
+            # a crown keeps its width around a bend and in the flyover.
+            if h > 2.4 and 23 < d < 123 and slope < .47 and trees.random() < .79:
+                yaw = trees.uniform(0, math.pi)
+                size = trees.uniform(6, 14)
+                width = size * trees.uniform(.46, .79)
+                colour = srgb(trees.choice((0x407744, 0x648049, 0x2C623C, 0x3B724F)))
+                for a in (yaw, yaw + math.pi/2):
+                    dx, dy = width * math.cos(a), width * math.sin(a)
+                    grove.quad((x-dx, y-dy, h-1.1), (x+dx, y+dy, h-1.1),
+                               (x+dx, y+dy, h+size), (x-dx, y-dy, h+size))
+                    grove.uvs.extend(((0, 0), (1, 0), (1, 1), (0, 1)))
+                    grove.colours.extend([colour] * 4)
             land = mix(scrub_c, green_c, 0.5 + 0.5 * noise(x * 2.3, y * 2.3))
             c = mix(sand_c, land, smoothstep(0.8, 3.5, h))
             c = mix(c, rock_c, smoothstep(0.28, 0.6, slope))
@@ -860,6 +879,7 @@ def build_terrain(road: Road, col, cell: float = 18.0):
             if all(dist[c] > 235.0 for c in corners):
                 continue
             b.faces.append(tuple(index[c] for c in corners))
+    grove.build(col)
     obj = b.build(col)
     sea = Builder("Sea", "sea")
     cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, 7000.0

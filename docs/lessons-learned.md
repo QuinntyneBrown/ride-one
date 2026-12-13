@@ -314,6 +314,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** Boats placed around the radius of the island were nearly invisible from the road. Lowering the wall exposed the pointed tops of the rocks.
 - **New lesson.** Check depth at three points under each keel and keep the moorings close to the first deep water off each cove.
 
+### Ibiza 6 · Pine groves and limestone (2026-12-13)
+
+- **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.
+- **What slowed it down.** Sampling needles in world coordinates pulled them into streaks when a tree crossed a turn.
+- **New lesson.** Use the local crown coordinates with a colour offset for each variety. Use the broadest projection on steep limestone.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on
