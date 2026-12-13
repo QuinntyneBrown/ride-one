@@ -50,6 +50,7 @@ import { haloMaterial } from './halo-material';
 import { colouredGlow, LampGlow } from './lamp-glow';
 import { colourLightMap, lampLightMap } from './lamp-light-map';
 import { skyMaterial } from './sky-material';
+import { pineMaterial, landMaterial } from './headland-material';
 import { palmMaterial } from './palm-material';
 import { type Rain, rain } from './rain';
 import { RiderBatch } from './rider-batch';
@@ -93,6 +94,7 @@ const DRAW_DISTANCE: Readonly<Record<string, number>> = {
   Beams: 460,
   Leaves: 210,
   Palms: 205,
+  Pines: 370,
   Confetti: 300,
 };
 /** The start lights are drawn until the rider is this many metres up the road. */
@@ -437,12 +439,14 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.scene.background = new Color(look.haze);
     this.sun.color.setHex(look.light.colour);
     this.sun.intensity = look.light.intensity;
+    const detail = surfaceTexture();
     // The map comes as a few groups of meshes, coloured by vertex and cut into chunks along the road (ADR 0034).
-    // Each group is drawn with one cheap material: no texture, no PBR, shaded flat.
+    // Each group shares a material. Detail comes from a small generated tile.
     const lit = { vertexColors: true, flatShading: true } as const;
     const glow = { vertexColors: true, toneMapped: false } as const;
     const materials: Record<string, Material> = {
-      Land: new MeshLambertMaterial(lit),
+      Land: landMaterial(detail),
+      Pines: pineMaterial(detail),
       Solid: new MeshLambertMaterial(lit),
       Leaves: new MeshLambertMaterial({ ...lit, side: DoubleSide }),
       Palms: palmMaterial(),
@@ -501,7 +505,6 @@ export class ThreeCourseRenderer implements CourseRenderer {
     this.disposables.push(...Object.values(materials));
     // The ground the road builds has its place on the road in its UV: its surface and the lamps' light are drawn
     // from that (ground-material.ts). A map built before it has no such group.
-    const detail = surfaceTexture();
     const ground = groundMaterial(
       detail,
       this.course!.file.roadHalfWidth,

@@ -64,3 +64,4 @@ Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation a
 - 3. Reflections on damp asphalt — 100% implemented.
 - 4. Feathered palms — 100% implemented.
 - 5. The anchorage — 100% implemented.
+- 6. Pine groves and limestone — 100% implemented.

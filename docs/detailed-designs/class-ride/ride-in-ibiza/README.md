@@ -304,3 +304,7 @@ Build layered fronds in Blender, each with a local UV along its length and acros
 ### Anchorage (L2-174 AC17)
 
 Open the view over a low stone parapet. Set the moorings outside the submerged shelf using the generated ground height. Build paired curved sails with striped panels and waterline hulls. Use crossing ripples to break up the strip of warm light over cooler water, using the same sheet as the flyover.
+
+### Pine groves and limestone (L2-174 AC18)
+
+Place clusters of stone pines on gently sloping dry ground in the course build. Draw crossed silhouettes with a forked trunk and sunlit crowns using the shared detail tile. Shade the land by slope, elevation and layers of weathering. Fade the cliff into mist at the waterline. Reuse the existing map chunks for the rock and bound the reach of the groves.
