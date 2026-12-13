@@ -1,0 +1,7 @@
+# Ibiza Sunset Strip · Telo Ride 1
+
+These are frames from Class Ride in Chromium with the simulated Bluetooth fixture. Each pair uses the same clock, tablet viewport (1194 × 834), camera mode and graphics step. The rider reports 80 rpm. No offline lighting or compositing is applied.
+
+| Pass | Before | After |
+|---|---|---|
+| Drive-side view and forward stroke | [0:12](00-12.jpg) | [0:12](01-12.jpg) · [climb](01-366.jpg) |

@@ -307,3 +307,5 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 Keep the solo cyclist left of centre on wide screens with both wheels in frame,
 the drive side visible, the road ahead open and the existing controls in place.
 At the top of the stroke the shoe travels towards the front wheel.
+
+**The rider at dusk.** Given the sunset on the course, when the rider is seen from behind, then the seat post carries a steady red light even at the lowest step. Pale bands on the signal jersey, silver socks and the helmet catch the last light against cool shadows.

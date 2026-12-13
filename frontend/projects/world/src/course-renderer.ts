@@ -9,7 +9,7 @@ import { pass } from 'three/tsl';
 import type { MeshStandardMaterial } from 'three/webgpu';
 import {
   AdditiveBlending,
-  AgXToneMapping,
+  NeutralToneMapping,
   Color,
   DirectionalLight,
   DoubleSide,
@@ -296,7 +296,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
         ? 'webgpu'
         : 'webgl2';
       renderer.outputColorSpace = SRGBColorSpace;
-      renderer.toneMapping = AgXToneMapping;
+      renderer.toneMapping = NeutralToneMapping;
       renderer.toneMappingExposure = 1.15;
 
       const [file, gltf, body] = await Promise.all([
@@ -644,17 +644,13 @@ export class ThreeCourseRenderer implements CourseRenderer {
       this.disposables.push(dome, sky.material);
     }
 
-    const fill = new HemisphereLight(look.fill[0], look.fill[1], 1.5);
+    // Cool indirect light in the shadows separates the cyclist from the amber sun.
+    const fill = new HemisphereLight(0xacccff, 0x5c5277, 1.65);
     this.scene.add(fill, this.sun, this.sun.target);
     this.disposables.push(fill, this.sun);
 
-    // At night the bikes' lights are on. On the two lowest tiers the bikes' lamps throw no pools on the road.
-    const kit = new CourseCyclistKit(
-      this.plain,
-      this.body!,
-      this.course!.file.night === true,
-      this.tier <= SIMPLE_RIDERS,
-    );
+    // The lights are on at sunset. On the two lowest tiers the bikes' lamps throw no pools on the road.
+    const kit = new CourseCyclistKit(this.plain, this.body!, true, this.tier <= SIMPLE_RIDERS);
     this.kit = kit;
     // The rider, in the design system's own jersey colour, made as finely as the device's tier allows
     // (RIDER_DETAIL). They are the only rider the kit makes (L2-174 AC6).
@@ -665,11 +661,7 @@ export class ThreeCourseRenderer implements CourseRenderer {
     // The rider is lit by the course's lamps where it has them, and by its daylight where it does not.
     if (!this.lampGlow) {
       const [x, y, z] = this.course!.file.sun;
-      this.sunGlow = new SunGlow(
-        new Vector3(x, y, z).normalize(),
-        this.sun.color,
-        new Color(courseLook(this.course!.file).fill[0]),
-      );
+      this.sunGlow = new SunGlow(new Vector3(x, y, z).normalize(), this.sun.color, fill.color);
     }
     const riderLight = this.lampGlow ?? this.sunGlow;
     let batched: Material = this.plain;

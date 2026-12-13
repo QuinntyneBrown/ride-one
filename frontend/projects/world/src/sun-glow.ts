@@ -14,9 +14,9 @@ import {
 import { sheen, vertexFinish } from './rider-finish';
 
 /** How much of the sky's colour a rider's own colour gives back from every side, in the shade as in the sun. */
-const SKY_LIFT = 0.3;
+const SKY_LIFT = 0.22;
 /** How bright the sun's line along a glossy edge is, and the gloss the dullest cloth is counted as having for it. */
-const SUN_RIM = 1.1;
+const SUN_RIM = 2.1;
 const LEAST_GLOSS = 0.25;
 
 /** The daylight's share of a rider's materials. */

@@ -36,6 +36,7 @@ import {
   Vector3,
 } from 'three/webgpu';
 import type { CourseDrawn } from './course-probe';
+import { NO_SHADOW } from './sun-shadow-frame';
 import { type RiderBody, TURN_SECONDS, triangleMiddles } from './rider-body';
 import { type KitDesign, type RiderLook, riderLook } from './rider-look';
 import { occlusion } from './rider-shade';
@@ -176,7 +177,7 @@ function palette(look: RiderLook): Palette {
     hair: as(look.hair, HAIR),
     frame: as(look.frame, FRAME),
     shoe: as(look.shoe, SHOE),
-    sock: as(look.sock, SOCK),
+    sock: SOCK,
     skinShade: as(new Color(look.skin).multiplyScalar(0.74).getHex(), SKIN),
     skinLight: as(new Color(look.skin).lerp(new Color(0xffffff), 0.14).getHex(), SKIN),
   };
@@ -366,7 +367,7 @@ export class CourseCyclistKit {
     side: DoubleSide,
     roughness: 0.35,
   });
-  // The bikes' lights, where the course is ridden at night: the glow of the rear lamp, and the pools the rear and
+  // The bike’s lights at dusk: the glow of the rear lamp, and the pools the rear and
   // front lamps throw on the road.
   private readonly glowTexture: CanvasTexture | null = null;
   private readonly glow: MeshBasicMaterial | null = null;
@@ -375,7 +376,7 @@ export class CourseCyclistKit {
 
   /**
    * `plain` draws everything coloured by vertex: the renderer's own material for the riders. With `lights` the bikes
-   * carry lights that are on: a course ridden at night.
+   * carry lights that are on at dusk.
    */
   constructor(
     private readonly plain: Material,
@@ -390,6 +391,7 @@ export class CourseCyclistKit {
     this.glowTexture = glowTexture();
     this.glow = new MeshBasicMaterial({
       map: this.glowTexture,
+      toneMapped: false,
       vertexColors: true,
       blending: AdditiveBlending,
       transparent: true,
@@ -588,9 +590,12 @@ class CourseCyclist implements RiderModel {
     // The bike's lights: the rear lamp's glow rides with the bike; the pools of light lie on the road, so they
     // are kept level when the rider leans.
     if (lit && shapes.glow && shapes.lampGlow && shapes.roadGlow) {
-      this.rig.add(new Mesh(shapes.lampGlow, shapes.glow));
+      const light = new Mesh(shapes.lampGlow, shapes.glow);
+      light.userData[NO_SHADOW] = true;
+      this.rig.add(light);
       if (!kit.simple) {
         this.road = new Mesh(shapes.roadGlow, shapes.glow);
+        this.road.userData[NO_SHADOW] = true;
         this.group.add(this.road);
       }
     }
@@ -944,7 +949,7 @@ function helmet(jersey: Color): BufferGeometry[] {
   // The helmet: a road helmet's long low shell from the brow to a tail raised behind, in the rider's colour with a
   // pale tail, lacquered; five vents run along its crown, dark, and a dark rim under its edge. A loft from front to
   // back: laid that way its +z points down, so the crown is three quarters of the way round it.
-  const lacquer = jersey.clone();
+  const lacquer = jersey.clone().lerp(new Color(0xe1f2ff), 0.76);
   const tail = jersey.clone().lerp(new Color(0xffffff), 0.8);
   FINISHES.set(lacquer, LACQUER);
   FINISHES.set(tail, LACQUER);
@@ -1040,12 +1045,15 @@ function kitTexture(
     ctx.fillStyle = dark;
     ctx.fillRect(0, 0, trunk, y(0.9));
     ctx.fillStyle = '#f6f6f2';
-    ctx.font = 'bold 30px sans-serif';
+    ctx.font = 'italic 900 36px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('TELO', back, y(0.76));
-    ctx.fillRect(back - 40, y(0.7), 80, 5);
-    ctx.fillRect(back - 40, y(0.675), 80, 2);
+    ctx.fillText('TELO', back, y(0.75));
+    ctx.fillRect(0, y(0.66), trunk, 7);
+    ctx.fillRect(0, y(0.63), trunk, 3);
+    ctx.fillStyle = '#191a34';
+    ctx.fillRect(0, y(0.61), trunk, 12);
+    ctx.fillStyle = '#fff';
     // The same on the chest.
     ctx.fillText('TELO', trunk * 0.25, y(0.7));
     // Three pockets across the small of the back: their top edge, and the seams between them.
@@ -1095,13 +1103,18 @@ function kitTexture(
       }
     }
     ctx.save();
-    ctx.translate(back, plate.at + 4);
+    ctx.fillStyle = '#172339';
+    ctx.fillRect(back - 33, plate.at - 43, 66, 21);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('IBIZA', back, plate.at - 32);
+    ctx.translate(back, plate.at + 12);
     ctx.scale(1, 1.9);
     ctx.fillStyle = '#16171a';
-    ctx.font = 'bold 34px sans-serif';
+    ctx.font = 'italic 900 35px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(String(number), 0, 0);
+    ctx.fillText(String(number).padStart(2, '0'), 0, 0);
     ctx.restore();
   }
   const texture = new CanvasTexture(canvas);
@@ -1311,7 +1324,8 @@ function glowTexture(): CanvasTexture {
   if (ctx) {
     const fade = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
     fade.addColorStop(0, '#ffffff');
-    fade.addColorStop(0.18, '#9a9a9a');
+    fade.addColorStop(0.17, '#fff');
+    fade.addColorStop(0.22, '#818181');
     fade.addColorStop(0.5, '#2a2a2a');
     fade.addColorStop(1, '#000000');
     ctx.fillStyle = fade;
@@ -1338,14 +1352,14 @@ function glowPlane(width: number, height: number, colour: Color, matrix: Matrix4
 
 /** Where the rear lamp is: on the seat post below the saddle, clear of the rider's seat. */
 const REAR_LAMP = new Vector3(0, SEAT.y + 0.03, SEAT.z + 0.045);
-const REAR_LIGHT = new Color(1, 0.06, 0.04);
+const REAR_LIGHT = new Color(1.12, 0.012, 0.004);
 const FRONT_LIGHT = new Color(1, 0.95, 0.82);
 
 /** The rear lamp's glow, on the seat post, facing back. */
 function lampGlowShape(): BufferGeometry {
   return glowPlane(
-    0.3,
-    0.3,
+    0.34,
+    0.42,
     REAR_LIGHT,
     new Matrix4().setPosition(REAR_LAMP.x, REAR_LAMP.y, REAR_LAMP.z + 0.03),
   );

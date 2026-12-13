@@ -284,3 +284,7 @@ Destroying the scene stops the loop, removes its listeners and disposes the rend
 releases the map, the rider and the GPU renderer in that order.
 
 ![Sequence diagram for leaving and disposing the course](diagrams/sequence-leave-and-dispose.png)
+
+### The rider at dusk (L2-174 AC13)
+
+Use the bike’s lamp geometry with additive falloff and keep it out of the shadow figure. Paint the shoulder bands and a two-digit Ibiza patch into the kit texture once. Balance the amber sun with cool skylight across the road, the buildings and the rider. Use the existing hemisphere light and rider materials.

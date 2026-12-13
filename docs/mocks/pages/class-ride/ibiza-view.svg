@@ -16,4 +16,5 @@
     <path stroke="#fff" d="M-31 170L32 179M-32 181L31 190"/>
     <circle cx="18" cy="128" r="20" fill="#15172a"/>
   </g>
+<circle cx="249" cy="252" r="8" fill="#fc142d" opacity=".45"/><circle cx="249" cy="252" r="4" fill="#fff1c6"/>
 </svg>
