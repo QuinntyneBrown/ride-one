@@ -70,4 +70,4 @@ Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation a
 - 9. The first beat — 100% implemented.
 - 10. The last light — 100% implemented.
 
-Frame timing for journey 37.7 is 100% implemented and checked locally. A full class on a low-power tablet still needs a device measurement.
+Frame timing and preparation of the first bloom for journey 37.7 are 100% implemented and checked locally. A full class on a low-power tablet still needs a device measurement.

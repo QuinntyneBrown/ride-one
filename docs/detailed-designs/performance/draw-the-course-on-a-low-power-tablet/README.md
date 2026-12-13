@@ -81,6 +81,11 @@ renderer applies them.
 - **No stutter from uploads.** `warm()` sends each chunk's geometry to the GPU once while the
   course loads, and `compileAsync` compiles the programs before the first frame. A chunk first
   drawn mid-ride would otherwise cost a frame of 40 to 80 ms.
+- **First bloom on WebGL 2 (L2-177 AC7).** Given an unpinned ride after the first increase, when
+  the next 90 running intervals bring in bloom, then WebGL 2 links no additional programs.
+  Compile the post-processing pass by drawing it once on the small startup canvas during loading.
+  Draw the first visible picture without bloom. The course owns and releases both the scene pass
+  and the bloom targets along with the pipeline. Tests pinned below bloom need no such preparation.
 - **The check** (`e2e/class-ride-ibiza-budgets.spec.ts`). The spec pins the highest step and reads
   the renderer's test-only report at 25 seconds of the ride from 0 to 1,190: at most 120,000
   triangles, at most 140 draw calls and `shadowMap` false at each. The spec
@@ -189,7 +194,7 @@ requirement cited beside it.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-177` | `L1-022` | At any place on the course, a frame shall send the GPU no more than 120,000 triangles in no more than 140 draw calls, with no shadow map and no texture on the map. The course's model shall be no more than 3 MB gzipped as served, and the music no more than 4 MB. When a ride in Ibiza opens, the course shall first be drawn at 1 device pixel a CSS pixel with no bloom; over 90 distinct running intervals it may step up within 90.5 display periods and shall step down at 91.5 target periods or more, to 0.75 at the least, with no later step up. The target is 60 frames a second or the display rate if lower. Paused and hidden time is excluded. In a ride in Ibiza on the reference tablet, the readouts shall stay within `L2-134` and no frame of the interface shall take longer than 100 ms (`L2-136` AC3). Over a full 20:00 ride in Ibiza, the page's memory shall grow by at most 50 MB from the first minute to the last (`L2-138` AC1). When the rider is made, their body shall have the finer of its file's two finenesses (5,684 triangles) on the three highest of the five steps and the coarser (1,530) on the two lowest, and their helmet, shoes and bike shall be made more coarsely at each step below the highest: the same shape, kit and colours in fewer triangles. |
+| `L2-177` | `L1-022` | At any place on the course, a frame shall send the GPU no more than 120,000 triangles in no more than 140 draw calls, with no shadow map and no texture on the map. The course's model shall be no more than 3 MB gzipped as served, and the music no more than 4 MB. When a ride in Ibiza opens, the course shall first be drawn at 1 device pixel a CSS pixel with no bloom; over 90 distinct running intervals it may step up within 90.5 display periods and shall step down at 91.5 target periods or more, to 0.75 at the least, with no later step up. The target is 60 frames a second or the display rate if lower. Paused and hidden time is excluded. In a ride in Ibiza on the reference tablet, the readouts shall stay within `L2-134` and no frame of the interface shall take longer than 100 ms (`L2-136` AC3). Over a full 20:00 ride in Ibiza, the page's memory shall grow by at most 50 MB from the first minute to the last (`L2-138` AC1). When the rider is made, their body shall have the finer of its file's two finenesses (5,684 triangles) on the three highest of the five steps and the coarser (1,530) on the two lowest, and their helmet, shoes and bike shall be made more coarsely at each step below the highest: the same shape, kit and colours in fewer triangles. The first transition to bloom on WebGL 2 shall link no new programs. |
 
 ## Diagrams
 

@@ -350,6 +350,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 - **What slowed it down.** The animation loop kept a timestamp across stops. After a pause, 60 rpm advanced the crank a quarter turn on the first tick. Time measured after drawing also counted repeat draws for bike readings.
 - **New lesson.** Use the interval between distinct running ticks for both motion and the detail decision. Give the budget the full interval even when the stroke is capped after a hitch. A 1.5 pixel ratio makes the upward and downward steps visible in the same acceptance check.
 
+### Ibiza · First bloom (2026-12-13)
+
+- **Applied from earlier.** The running-window test made the first automatic increase to bloom repeatable. In WebGL 2 the number of linked programs went from 34 to 42 at that change.
+- **What slowed it down.** A short run showed a 150 ms gap even though a separate minute at display pace looked smooth. A fixed step never exercised the transition.
+- **New lesson.** Compile the separate glow pass while the canvas is small and hidden. The first transition then links zero new programs. Keep the scene pass and bloom targets with the resources released on leaving.
+
 ### 40.1 to 40.6 Ride it your way (2026-11-25)
 
 Journey 40, all six slices: intensity from 0 to 10 on every ride (40.1), kept as the default when the rider says so on

@@ -332,8 +332,16 @@ export class ThreeCourseRenderer implements CourseRenderer {
       // The map's programs compile while it loads, and its first picture is drawn before the ride's first frame.
       this.rehearse();
       await renderer.compileAsync(this.scene, this.camera);
+      if (this.disposed) return false;
       this.warm(renderer);
-      this.pipeline = this.glow(renderer);
+      if (!this.pinned || TIERS[this.tier]!.bloom) this.pipeline = this.glow(renderer);
+      if (!this.pinned && this.pipeline) {
+        // Link the bloom programs on the small, hidden startup canvas. The rider still opens
+        // at step 1, and the first move to step 3 has no shader compilation left to do.
+        await nextFrame();
+        if (this.disposed) return false;
+        this.pipeline.render();
+      }
       this.render();
       await nextFrame();
       return !this.disposed;
@@ -837,9 +845,13 @@ export class ThreeCourseRenderer implements CourseRenderer {
   private glow(renderer: WebGPURenderer): RenderPipeline | null {
     try {
       const scene = pass(this.scene, this.camera);
+      this.disposables.push(scene);
       const colour = scene.getTextureNode('output');
+      const glow = bloom(colour, 0.16, 0.45, 0.9);
+      // The pipeline disposes its output material. The two passes own their render targets.
+      this.disposables.push(glow);
       const pipeline = new RenderPipeline(renderer);
-      pipeline.outputNode = colour.add(bloom(colour, 0.16, 0.45, 0.9));
+      pipeline.outputNode = colour.add(glow);
       return pipeline;
     } catch {
       return null;

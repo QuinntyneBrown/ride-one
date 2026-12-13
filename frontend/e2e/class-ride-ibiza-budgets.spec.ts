@@ -1,5 +1,5 @@
 // Acceptance test
-// Traces to: L2-177 AC1, AC2, AC3
+// Traces to: L2-177 AC1, AC2, AC3, AC7
 // Description: the course on a low-power tablet stays within its budgets. At the heaviest of its five steps, wherever
 // the clock has put the rider, a frame sends the GPU no more than 120,000 triangles in no more than 140 draw calls,
 // and makes no shadow map; the map carries no texture; the model is no more than 3 MB gzipped and the music no more
@@ -23,6 +23,27 @@ const MEGABYTE = 1024 * 1024;
 
 test.describe('Automatic course detail', () => {
   test.use({ deviceScaleFactor: 1.5 });
+  // Given the first increase in resolution, when another smooth window introduces bloom,
+  // the course has already prepared its programs during loading.
+  test('the first glow in Ibiza needs no new graphics programs on WebGL 2 (L2-177 AC7)', async ({
+    page,
+    bluetooth,
+    webgl,
+  }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await webgl.withoutWebGpu();
+    await webgl.countPrograms();
+    const ride = await startRideInIbizaOnPausedClock(page, bluetooth);
+    await courseDrawnOnPausedClock(page, ride, 30);
+    await page.clock.runFor(16 * 100);
+    expect(await ride.courseResolution()).toBeCloseTo(1.5, 2);
+    const prepared = await webgl.programs();
+    expect(prepared).toBeGreaterThan(0);
+    await page.clock.runFor(16 * 96);
+    expect(await webgl.programs()).toBe(prepared);
+  });
+
   // Given a 60 Hz display, when the ride gets only one frame per 22 ms, then resolution drops
   // one step every 90 running intervals. A pause before them must cost no frames.
   test('Ibiza lowers resolution when running below 60 fps (L2-177 AC3)', async ({
