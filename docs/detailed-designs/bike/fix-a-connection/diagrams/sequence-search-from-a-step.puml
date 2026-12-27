@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — Search from a step
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Rider" as rider
+box "Frontend — Ride app" #E0F2FE
+  participant "FixConnectionPage" as page
+  participant "FixConnectionStore" as store
+  participant "WebBluetoothBikeConnection" as conn
+end box
+participant "Smart bike" as bike
+rider -> page : Presses Look for my bike
+page -> store : look()
+store -> conn : requestBike(), inside the press
+alt the chooser closes with nothing picked
+  conn --> store : null
+  store --> page : outcome none; Next step is the main button
+else a bike is picked
+  conn --> store : BikeInfo
+  store --> page : pairing
+  store -> conn : connect()
+  conn -> bike : GATT, subscribe, initialise
+  alt first notification within 15 seconds
+    bike --> conn : notification
+    conn --> store : connected
+    store --> page : found; the bike is remembered
+  else silent, or the attempt fails
+    conn -> bike : disconnect()
+    conn --> store : no-answer, failed or not-a-bike
+    store --> page : outcome; Next step is the main button
+  end
+end
+@enduml

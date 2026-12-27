@@ -1,0 +1,42 @@
+@if (lights(); as lights) {
+  <div class="fix-cards">
+    @for (card of lights; track card.light) {
+      <button class="fix-card fix-card--light" type="button" (click)="answered.emit(card.light)">
+        <wz-fix-light [look]="card.light" />
+        <span>
+          <span class="fix-card__name">{{ card.name }}</span>
+          <span class="fix-card__how">{{ card.how }}</span>
+        </span>
+      </button>
+    }
+  </div>
+} @else if (ordered()) {
+  <ol class="fix-cards" [class.fix-cards--three]="cards().length === 3">
+    @for (card of cards(); track card.name) {
+      <li class="fix-card">
+        <span class="fix-card__number" aria-hidden="true">{{ $index + 1 }}</span>
+        <span>
+          <span class="fix-card__name">{{ card.name }}</span>
+          <span class="fix-card__how">{{ card.how }}</span>
+        </span>
+      </li>
+    }
+  </ol>
+} @else {
+  <ul class="fix-cards" [class.fix-cards--three]="cards().length === 3">
+    @for (card of cards(); track card.name) {
+      <li class="fix-cards__item">
+        <label class="fix-card">
+          <input class="fix-card__tick visually-hidden" type="checkbox" />
+          <span class="fix-card__box" aria-hidden="true">
+            <svg class="icon icon--lg" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+          </span>
+          <span>
+            <span class="fix-card__name">{{ card.name }}</span>
+            <span class="fix-card__how">{{ card.how }}</span>
+          </span>
+        </label>
+      </li>
+    }
+  </ul>
+}

@@ -41,7 +41,7 @@
 | [0037](0037-no-backend-the-class-ships-with-the-app.md) | Telo Ride 1 has no backend: the class ships with the app | Accepted |
 | [0038](0038-always-solo-no-ride-hub.md) | Telo Ride 1 is always solo: no ride hub | Accepted |
 | [0039](0039-no-account-nothing-signed-in-recorded-or-earned.md) | Telo Ride 1 has no account: nothing is signed in, recorded or earned | Accepted |
-| [0040](0040-four-screens-and-no-menus.md) | Telo Ride 1 has four screens and no menus | Accepted, amended by 0048 and 0049 |
+| [0040](0040-four-screens-and-no-menus.md) | Telo Ride 1 has four screens and no menus | Accepted, amended by 0048, 0049 and 0051 |
 | [0041](0041-one-application-the-marketing-site-is-removed.md) | One application: the marketing site is removed | Accepted |
 | [0042](0042-one-class-and-one-course-shipped-with-the-app.md) | One class and one course, shipped with the app | Accepted |
 | [0043](0043-static-files-on-azure-static-web-apps.md) | Static files on Azure Static Web Apps: the backend is removed | Accepted |
@@ -52,3 +52,4 @@
 | [0048](0048-diagnostic-recording-behind-configuration.md) | Diagnostic recording behind configuration | Accepted |
 | [0049](0049-a-ride-is-shaped-like-a-race-for-one.md) | A ride is shaped like a race for one: five screens, with Ibiza Flyover before a ride in Ibiza | Accepted, amended by 0050 |
 | [0050](0050-intensity-and-the-sound-of-a-ride-in-ibiza.md) | Intensity for every ride, and four sounds for a ride in Ibiza, one of them YouTube with its picture hidden | Accepted |
+| [0051](0051-fix-connection-is-part-of-connect-bike.md) | When the bike will not connect, Connect Bike walks the rider through fixing it | Accepted |

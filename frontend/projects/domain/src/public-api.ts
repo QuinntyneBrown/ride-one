@@ -1,4 +1,5 @@
 export { SIMULATED_BIKE, SimulatedBikeConnection } from './bluetooth/simulated-bike-connection';
+export { BroadcastBikeTabs } from './bluetooth/broadcast-bike-tabs';
 export { bikeStatus } from './bluetooth/bike-status';
 export { type BikeIdentity, bikeIdentity } from './bluetooth/bike-identity';
 export { EchelonFrameDecoder } from './protocol/echelon-frame-decoder';

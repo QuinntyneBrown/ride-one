@@ -44,7 +44,7 @@ test.describe('Pair a bike', () => {
       ]);
   });
 
-  test('a cancelled chooser returns to the start with no error (L2-012 AC3)', async ({
+  test('a cancelled chooser offers help and no error (L2-012 AC3; L2-187 AC2)', async ({
     page,
     bluetooth,
   }) => {
@@ -55,8 +55,7 @@ test.describe('Pair a bike', () => {
     await connect.pair();
 
     await expect.poll(() => bluetooth.requests().length).toBe(1);
-    await expect(connect.pairButton).toHaveText('Pair Echelon EX-5s');
-    await expect(connect.pairButton).toBeEnabled();
+    await expect(connect.stuckTitle).toHaveText("Didn't see your bike?");
     await expect(connect.blocker).toHaveCount(0);
   });
 

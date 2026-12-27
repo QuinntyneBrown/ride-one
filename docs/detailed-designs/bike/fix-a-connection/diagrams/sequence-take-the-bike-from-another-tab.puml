@@ -1,0 +1,34 @@
+@startuml
+title UML sequence behaviour — Take the bike from another tab
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Rider" as rider
+box "This tab" #E0F2FE
+  participant "FixConnectionStore" as store
+  participant "BroadcastBikeTabs" as mine
+  participant "BikeConnection" as conn
+end box
+box "Another tab" #ECFDF3
+  participant "BroadcastBikeTabs" as theirs
+  participant "BikeConnection" as held
+end box
+store -> mine : holder(), as the screen opens
+mine -> theirs : who
+alt it has the bike
+  theirs --> mine : mine, with the bike's name
+  mine --> store : the name; view tab
+  rider -> store : Presses Use it here
+  store -> mine : takeOver()
+  mine -> theirs : release
+  theirs -> held : release(): retries stop, GATT disconnects
+  note right of held : ble is disconnected, so a ride pauses
+  theirs --> mine : released
+  store -> conn : reconnectRemembered(), or requestBike()
+  conn --> store : connected; view found
+else no answer in one second
+  mine --> store : null; view light
+end
+@enduml

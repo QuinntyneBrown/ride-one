@@ -35,13 +35,16 @@
         "L2-013",
         "L2-014",
         "L2-018",
-        "L2-178"
+        "L2-178",
+        "L2-187"
       ],
       "states": [
         "default",
         "searching",
         "pairing",
         "paired",
+        "not-picked",
+        "no-answer",
         "bluetooth-off",
         "unsupported-browser",
         "needs-https",
@@ -51,8 +54,51 @@
       ],
       "not_applicable": {
         "loading": "‘searching’ is the loading state: the card spins while the browser’s list of bikes is open.",
-        "empty": "The supported bikes list is fixed, and a search that finds nothing is the browser’s own chooser.",
+        "empty": "A search that finds nothing is the browser’s own chooser; ‘not-picked’ is what follows it.",
         "error": "The failures are their own states: bluetooth-off, unsupported-browser, needs-https, chooser-blocked and chooser-failed."
+      }
+    },
+    {
+      "id": "fix-connection",
+      "kind": "page",
+      "title": "Fix Connection",
+      "route": "/connect/fix",
+      "requirements": [
+        "L2-178",
+        "L2-188",
+        "L2-189",
+        "L2-190",
+        "L2-191",
+        "L2-192"
+      ],
+      "states": [
+        "default",
+        "no-power",
+        "held",
+        "held-unsure",
+        "held-looked",
+        "held-pairing",
+        "held-no-answer",
+        "bluetooth-off",
+        "recording",
+        "held-by-tab",
+        "restart",
+        "restart-waiting",
+        "restart-ready",
+        "this-device",
+        "show-all",
+        "show-all-looked",
+        "not-a-bike",
+        "found",
+        "still-missing",
+        "still-missing-open",
+        "still-off",
+        "report-copied"
+      ],
+      "not_applicable": {
+        "loading": "The search is the browser’s own chooser, over the step; the restart’s minute is ‘restart-waiting’.",
+        "empty": "Every step has something to do; a search that finds nothing is ‘held-looked’ and ‘show-all-looked’.",
+        "error": "The whole screen is about a failure; its ends are ‘still-missing’, ‘still-missing-open’ and ‘still-off’."
       }
     },
     {

@@ -163,6 +163,13 @@ export class FakeBluetooth {
     );
   }
 
+  /** Whether the page still holds a GATT connection to a bike, which keeps the bike out of every other list. */
+  held(): Promise<boolean> {
+    return this.page.evaluate(() =>
+      (window as unknown as { __fakeBluetooth: { held(): boolean } }).__fakeBluetooth.held(),
+    );
+  }
+
   /** From now on every write to the bike fails, as a link that is going does: `NetworkError`. */
   async failWrites(): Promise<void> {
     await this.page.evaluate(() => Object.assign(window, { __fakeWritesFail: true }));
@@ -476,6 +483,7 @@ function installInPage(): void {
   Object.assign(window, {
     __fakeBluetooth: {
       advertise,
+      held: () => devices.some(({ server }) => server.connected),
       drop: () => {
         subscriptions.clear();
         for (const { device, server } of devices.filter(({ server }) => server.connected)) {

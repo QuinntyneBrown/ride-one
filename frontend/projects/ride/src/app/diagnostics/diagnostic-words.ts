@@ -27,11 +27,12 @@ export function filesSaved(files: number): DiagnosticStatus {
 }
 
 /**
- * The screen at an address, for the two that keep their foot for something else: The Class, with its pinned start
- * button, and Class Ride, with its bike panel. Every other address leaves the recording mark at the foot.
+ * The screen at an address, for the three that keep their foot for something else: The Class, with its pinned start
+ * button, Fix Connection, with its pinned buttons, and Class Ride, with its bike panel. Every other address leaves the recording mark at the foot.
  */
 export function screenAt(url: string): DiagnosticMarkScreen | null {
   const path = url.split(/[?#]/)[0];
   if (path === '/') return 'the-class';
+  if (path === '/connect/fix') return 'fix-connection';
   return path === '/ride' ? 'class-ride' : null;
 }

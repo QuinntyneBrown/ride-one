@@ -1,0 +1,64 @@
+// Block fix-panel: one thing to read, as large as the screen allows.
+:host {
+  display: contents; // the block itself is the step's flex child
+}
+.fix-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--color-panel);
+  padding: var(--space-5);
+  color: var(--color-muted);
+}
+.fix-panel__title {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg);
+}
+.fix-panel__light + .fix-panel__title {
+  margin-top: var(--space-6);
+}
+.fix-panel__body {
+  margin-top: var(--space-2);
+}
+.fix-panel__code {
+  margin-top: var(--space-2);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-5xl);
+  line-height: 1.1;
+  color: var(--color-fg);
+}
+@media (min-width: 48rem) {
+  .fix-panel {
+    flex: 1;
+    max-height: 32rem;
+    margin-top: var(--space-8);
+    padding: var(--space-10);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+  .fix-panel__title {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-3xl);
+  }
+  .fix-panel__code {
+    font-size: var(--font-size-9xl);
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-panel {
+    margin-top: var(--space-4);
+  }
+  .fix-panel {
+    padding: var(--space-6) var(--space-8);
+  }
+  .fix-panel__code {
+    font-size: var(--font-size-7xl);
+  }
+  .fix-panel__light + .fix-panel__title {
+    margin-top: var(--space-4);
+  }
+}

@@ -1,0 +1,85 @@
+// Block fix-actions: pinned to the foot of the screen, so the way forward is never scrolled away.
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+.fix-actions {
+  flex-shrink: 0;
+  border-top: var(--border-width-hairline) solid var(--color-line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.fix-actions__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  max-width: var(--layout-container-max);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+}
+.fix-actions__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  font-weight: var(--font-weight-medium);
+}
+.fix-actions__info {
+  flex-shrink: 0;
+  color: var(--color-warn-fg);
+}
+.btn.fix-actions__quiet {
+  --btn-height: var(--control-height-lg);
+  order: 1;
+  --btn-weight: var(--font-weight-semibold);
+}
+@media (min-width: 40rem) {
+  .fix-actions__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: var(--space-6);
+  }
+  .fix-actions__status {
+    margin-right: auto;
+    padding-bottom: 0;
+  }
+  .btn.fix-actions__quiet {
+    order: 0;
+  }
+  .btn.fix-actions__main {
+    min-width: 16rem;
+  }
+}
+@media (min-width: 48rem) {
+  .fix-actions__status {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+  .btn.fix-actions__main,
+  .btn.fix-actions__quiet {
+    --btn-height: var(--space-16);
+    --btn-font-size: var(--font-size-xl);
+    --btn-line-height: var(--line-height-xl);
+  }
+  .btn.fix-actions__quiet {
+    --btn-pad: var(--space-6);
+  }
+  .btn.fix-actions__main {
+    min-width: 20rem;
+  }
+}
+@media (min-width: 64rem) {
+  .fix-actions__row {
+    padding-inline: var(--space-8);
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-actions__row {
+    padding-block: var(--space-2);
+  }
+  .btn.fix-actions__main,
+  .btn.fix-actions__quiet {
+    --btn-height: var(--control-height-xl);
+  }
+}

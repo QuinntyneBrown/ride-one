@@ -54,6 +54,13 @@ The slice runs from Connect Bike through a page-scoped store to the one service 
   - `connect-bike-page.scss` gives the body the height the header leaves, at most 64 rem wide (`--layout-container-narrow`) and centred both ways. At lg it is two equal columns 4 rem apart with the photo on the left; below lg the photo follows the content, square, up to 28 rem.
 - **`ConnectDevice`** (`wz-connect-device`, block `connect-device`) exists in `components` and is unchanged. It takes `name`, `identifier` and `state` (`idle`, `searching`, `paired`), and draws the identifier line only when there is an identifier. It has no signal input: `requestDevice` reports no signal strength for the bike the rider picks, so none is shown (`L2-011` AC3; L2's open question 17, closed by slice 29.1).
 
+**A bike that does not answer (`L2-187` AC3 to AC5)**
+
+- `WebBluetoothBikeConnection.open()` races one attempt (`reach()`: GATT, the link, its initialisation and the first notification) against `ANSWER_MS` (15 000 ms), then rejects with code `no-answer`. However an attempt fails, it closes the link and calls `gatt.disconnect()`, on a first pairing and on a retry of a dropped bike alike. The browser cannot cancel a pending call, so `reach()` checks its `AbortSignal` after each answer: an attempt given up stops there, writes nothing and leaves no listener.
+- `connect()` also stops the `DeviceReconnector`, so a bike that dropped earlier is not opened a second time beside the one just picked. `disconnect()` aborts an attempt under way.
+- `ConnectBikeStore` tells the chooser's failure from the bike's: once a bike is picked, a failure is the view `no-answer` with `silent` when the 15 seconds passed, never `failed`. `retry()` connects to the same bike without the chooser.
+- **`ConnectStuck`** (`wz-connect-stuck`, block `connect-stuck`, `components`) is the status in place of the device card; `connectStuck()` gives its words and the page projects its buttons. Proved by `frontend/e2e/bike-does-not-answer.spec.ts`; the late and hanging cases by the connection's unit tests.
+
 Before the chooser returns, the page knows no device. The `default` view therefore shows the offered model, "Echelon EX-5s", with "Pair Echelon EX-5s" and no identifier, and the identifier appears from `pairing` onward. The pick starts pairing: the rider presses once. The mock's `default` state was brought in line with this in slice 29.1.
 
 **The read-only FTMS bike**

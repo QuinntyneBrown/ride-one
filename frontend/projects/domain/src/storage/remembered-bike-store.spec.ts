@@ -1,7 +1,7 @@
 // Unit test
 // Traces to: L2-015 AC1, AC3, AC4
 // Description: the remembered bike survives a reload as one localStorage record that holds only the browser's
-// identifier for the bike and its name; saving another bike replaces it, a record it cannot read counts as no bike,
+// identifier for the bike, its name and the time it last connected; saving another bike replaces it, a record it cannot read counts as no bike,
 // a record an earlier version wrote is read for its identifier and name, and forgetting removes it.
 import { TestBed } from '@angular/core/testing';
 import type { BikeInfo } from '@telo/api';
@@ -14,14 +14,20 @@ const BIKE: BikeInfo = {
   kind: 'echelon',
 };
 
+/** When the bike was saved: 13 December 2026, 18:20. */
+const NOW = Date.UTC(2026, 11, 13, 18, 20);
+
 describe('RememberedBikeStore', () => {
   let store: RememberedBikeStore;
 
   beforeEach(() => {
+    vi.useFakeTimers({ now: NOW });
     localStorage.clear();
     TestBed.configureTestingModule({ providers: [RememberedBikeStore] });
     store = TestBed.inject(RememberedBikeStore);
   });
+
+  afterEach(() => vi.useRealTimers());
 
   it('has no bike until one is saved', () => {
     expect(store.get()).toBeNull();
@@ -33,15 +39,17 @@ describe('RememberedBikeStore', () => {
     expect(TestBed.runInInjectionContext(() => new RememberedBikeStore()).get()).toEqual({
       id: 'kK3fA9==',
       name: 'Echelon EX-5s',
+      lastConnected: NOW,
     });
   });
 
-  it('keeps only the identifier and the name, whatever else the bike carries (AC4)', () => {
+  it('keeps only the identifier, the name and the time, whatever else the bike carries (AC4)', () => {
     store.save(BIKE);
 
     expect(JSON.parse(localStorage.getItem(REMEMBERED_BIKE_KEY) ?? 'null')).toEqual({
       id: 'kK3fA9==',
       name: 'Echelon EX-5s',
+      lastConnected: NOW,
     });
   });
 
@@ -49,7 +57,11 @@ describe('RememberedBikeStore', () => {
     store.save(BIKE);
     store.save({ id: 'q7Zm1w==', name: 'Echelon EX-3' });
 
-    expect(store.get()).toEqual({ id: 'q7Zm1w==', name: 'Echelon EX-3' });
+    expect(store.get()).toEqual({
+      id: 'q7Zm1w==',
+      name: 'Echelon EX-3',
+      lastConnected: NOW,
+    });
   });
 
   it.each([
@@ -73,6 +85,18 @@ describe('RememberedBikeStore', () => {
 
     expect(store.get()).toEqual({ id: 'kK3fA9==', name: 'Echelon EX-5s' });
   });
+
+  it.each([['text'], [-1], [NOW + 1]])(
+    'leaves out a time that cannot be one: %s',
+    (lastConnected) => {
+      localStorage.setItem(
+        REMEMBERED_BIKE_KEY,
+        JSON.stringify({ id: 'kK3fA9==', name: 'Echelon EX-5s', lastConnected }),
+      );
+
+      expect(store.get()).toEqual({ id: 'kK3fA9==', name: 'Echelon EX-5s' });
+    },
+  );
 
   it('forgets the bike', () => {
     store.save(BIKE);

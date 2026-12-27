@@ -78,7 +78,7 @@ test.describe('Diagnostic recording of the link’s events', () => {
     await connect.pair();
     await expect.poll(() => bluetooth.requests().length).toBe(1);
     await bluetooth.failChooser();
-    await connect.pair();
+    await connect.lookAgain.click();
     await expect(connect.blocker).toBeVisible();
 
     const events = of(await diagnostics.entries(), 'EVT').filter(

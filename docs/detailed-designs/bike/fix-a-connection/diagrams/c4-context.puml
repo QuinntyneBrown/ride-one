@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Fix a connection
+
+Person(rider, "Rider", "Stands beside the bike with a tablet or a laptop")
+System(telo, "Telo Ride 1", "Fix Connection, the second part of Connect Bike")
+System_Ext(bike, "Smart bike", "Echelon or FTMS; one Bluetooth LE connection at a time")
+System_Ext(other, "Another device or app", "May hold the bike; Telo Ride 1 cannot see it")
+
+Rel(rider, telo, "Answers one step at a time in")
+Rel(rider, bike, "Reads the light of, restarts")
+Rel(rider, other, "Closes")
+Rel(telo, bike, "Searches for and connects to", "Bluetooth LE")
+Rel(other, bike, "May be connected to", "Bluetooth LE")
+@enduml

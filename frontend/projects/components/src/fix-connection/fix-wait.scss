@@ -1,0 +1,65 @@
+// Block fix-wait: the minute without power.
+:host {
+  display: contents; // the block itself is the step's flex child
+}
+.fix-wait {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+.fix-wait__left {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  font-size: var(--font-size-2xl);
+  color: var(--color-muted);
+}
+.fix-wait__number {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-feature-settings: 'tnum' 1;
+  font-size: var(--font-size-score-lg);
+  line-height: 0.8;
+  color: var(--color-fg);
+}
+.fix-wait__bar {
+  height: var(--space-2);
+  margin-top: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-raised);
+}
+.fix-wait__fill {
+  display: block;
+  width: var(--value);
+  height: 100%;
+  background: var(--color-accent);
+}
+@media (min-width: 48rem) {
+  .fix-wait {
+    flex: 1;
+  }
+  .fix-wait__left {
+    gap: var(--space-8);
+    font-size: var(--font-size-4xl);
+  }
+  .fix-wait__number {
+    font-size: 20rem;
+  }
+  .fix-wait__bar {
+    height: var(--space-4);
+    margin-top: var(--space-14);
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-wait {
+    margin-top: var(--space-4);
+  }
+  .fix-wait__number {
+    font-size: 14rem;
+  }
+  .fix-wait__bar {
+    margin-top: var(--space-8);
+  }
+}

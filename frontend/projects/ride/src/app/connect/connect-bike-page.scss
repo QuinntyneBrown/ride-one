@@ -101,3 +101,9 @@
     color: var(--color-muted);
   }
 }
+
+.btn.connect__fix {
+  --btn-height: var(--target-comfortable);
+
+  margin-top: var(--space-2);
+}

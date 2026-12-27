@@ -1,0 +1,160 @@
+// Blocks fix-cards and fix-card: one column on a phone; from md two by two, sharing the height the screen has left.
+:host {
+  display: contents; // the block itself is the step's flex child
+}
+.fix-cards {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+@media (min-width: 48rem) {
+  .fix-cards {
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--space-4);
+    max-height: 36rem;
+    margin-top: var(--space-8);
+  }
+}
+@media (min-width: 48rem) {
+  .fix-cards--three {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 24rem;
+  }
+}
+@media (min-width: 64rem) {
+  .fix-cards--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.fix-cards__item {
+  display: flex;
+}
+.fix-card {
+  position: relative; // holds its hidden checkbox, so focusing it never scrolls the step
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--space-16);
+  border-radius: var(--radius-2xl);
+  background: var(--color-panel);
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  color: var(--color-fg);
+}
+@media (min-width: 48rem) {
+  .fix-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--space-6);
+  }
+}
+button.fix-card,
+label.fix-card {
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+button.fix-card:hover,
+label.fix-card:hover {
+  background: var(--color-raised);
+}
+.fix-card:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.fix-card--light {
+  min-height: var(--space-20);
+}
+.fix-card__name {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  text-wrap: balance;
+}
+.fix-card__how {
+  display: block;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-muted);
+}
+.fix-card--light .fix-card__name {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+}
+@media (min-width: 48rem) {
+  .fix-card__name {
+    font-size: var(--font-size-2xl);
+    line-height: 1.25;
+  }
+  .fix-card--light .fix-card__name {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-3xl);
+  }
+  .fix-card__how {
+    margin-top: var(--space-1-5);
+    font-size: var(--font-size-lg);
+    line-height: 1.375;
+  }
+}
+.fix-card__number {
+  flex-shrink: 0;
+  min-width: var(--space-7);
+  text-align: center;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-3xl);
+  line-height: 1;
+  color: var(--color-volt-fg);
+}
+@media (min-width: 48rem) {
+  .fix-card__number {
+    min-width: 0;
+    font-size: var(--font-size-6xl);
+  }
+}
+.fix-card__box {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border: 2px solid var(--color-faint);
+  border-radius: var(--radius-lg);
+  color: transparent;
+}
+@media (min-width: 48rem) {
+  .fix-card__box {
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius-xl);
+  }
+}
+.fix-card__tick:checked + .fix-card__box {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-fg-on-accent);
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-cards {
+    margin-top: var(--space-4);
+  }
+  .fix-cards {
+    gap: var(--space-3);
+  }
+  .fix-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-3) var(--space-5);
+  }
+  .fix-card__name {
+    font-size: var(--font-size-xl);
+  }
+  .fix-card__how {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-md);
+  }
+}

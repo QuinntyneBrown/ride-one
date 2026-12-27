@@ -1,0 +1,32 @@
+// Block connect-stuck: the two ways on when the bike was not picked or did not answer (L2-187).
+:host {
+  display: block;
+}
+
+.connect-stuck {
+  margin-top: var(--space-8);
+  border-radius: var(--radius-xl);
+  background: var(--color-panel);
+  padding: var(--space-5);
+}
+
+.connect-stuck__title {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.connect-stuck__body {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+.connect-stuck__ways {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

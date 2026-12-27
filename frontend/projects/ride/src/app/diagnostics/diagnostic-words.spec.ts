@@ -29,6 +29,8 @@ describe('screenAt', () => {
     ['/ride', 'class-ride'],
     ['/ride?diagnose', 'class-ride'],
     ['/connect', null],
+    ['/connect/fix', 'fix-connection'],
+    ['/connect/fix?diagnose', 'fix-connection'],
     ['/connect?diagnose', null],
     ['/done', null],
     ['/no-such-address', null],

@@ -284,6 +284,24 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 41.6 · Another tab has the bike (2026-12-27)
+
+- **Applied from earlier.** Two pages of one browser context stand for two tabs, so the whole exchange is tested end to end, a ride's pause included.
+- **What slowed it down.** A page made in a context whose clock is paused is paused too: a spec with two pages resumes the clock before the second one opens.
+- **New lessons.** A tab that waits for its bike to advertise takes it the moment another lets go. When something is handed over, every waiter has to stand down, not only the holder.
+
+### 41.4 and 41.5 · Check this device, and how fixing ends (2026-12-27)
+
+- **Applied from earlier.** The stylesheet script of 41.2 saved time: four more blocks in one pass.
+- **What slowed it down.** Prettier had folded an import that an edit script looked for. Three open steps did not fit 1280 × 600; the mock had drawn two.
+- **New lessons.** Draw the fullest case of a state, not the usual one. A list of steps tried says more simply what a list of steps skipped says: a step behind the rider that is not in it was not tried. A browser names its own error for a device with none of the services asked for (`NotFoundError` from `getPrimaryServices()`), so test for both that and an empty list.
+
+### 41.1 to 41.3 · Give up on a silent bike, free it, restart it (2026-12-27)
+
+- **Applied from earlier.** L49 saved time: every commit was a command of its own.
+- **What slowed it down.** The container's Chromium is older than the one the repository's Playwright asks for, so no spec could start. The component styles were ported by hand at first; a script that split the design system's stylesheet by block gave the same rules in one pass.
+- **New lessons.** Where the pinned browser is missing, pass a Playwright config kept outside the repository with `executablePath`, and never edit the repository's. A card grid in a component of its own still fills the step's height when its host is `display: contents`. Under Playwright's clock time still runs between calls, so match a countdown to a second either way.
+
 ### Ibiza 1 · Drive-side chase and cadence (2026-12-13)
 
 - **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.

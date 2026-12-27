@@ -1,0 +1,45 @@
+<div class="fix-steps">
+  <div class="fix-steps__bars" aria-hidden="true">
+    @for (step of steps(); track step.name) {
+      <span class="fix-steps__bar" [class.fix-steps__bar--reached]="step.mark !== 'to-come'"></span>
+    }
+  </div>
+  @if (current()) {
+    <p class="fix-steps__count">Step {{ current() }} of {{ steps().length }}</p>
+  }
+  <ol class="fix-steps__list" aria-label="Steps">
+    @for (step of steps(); track step.name) {
+      <li
+        class="fix-steps__step"
+        [class.fix-steps__step--past]="step.mark === 'done' || step.mark === 'not-tried'"
+        [attr.aria-current]="step.mark === 'current' ? 'step' : null"
+      >
+        <span class="fix-steps__mark">
+          @switch (step.mark) {
+            @case ('done') {
+              <svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            }
+            @case ('not-tried') {
+              <svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+              </svg>
+            }
+            @default {
+              {{ $index + 1 }}
+            }
+          }
+        </span>
+        <span>
+          {{ step.name }}
+          @if (step.mark === 'done') {
+            <span class="visually-hidden">, done</span>
+          } @else if (step.mark === 'not-tried') {
+            <span class="fix-steps__note">Not tried</span>
+          }
+        </span>
+      </li>
+    }
+  </ol>
+</div>

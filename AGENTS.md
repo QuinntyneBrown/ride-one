@@ -9,7 +9,10 @@
 **Direction.** Telo Ride 1 is Telo Ride with everything but one class taken away. It has five
 screens and no menus:
 
-1. **Connect Bike**: pair the bike once; it is remembered. A new rider starts here.
+1. **Connect Bike**: pair the bike once; it is remembered. A new rider starts here. When the bike
+   is not in the list or does not answer, its second part, **Fix Connection**, walks the rider
+   through it one step at a time: the bike's light, freeing it from another device, restarting it,
+   checking this device (ADR 0051).
 2. **The Class**: the home screen and the only class, **Intervals to the Beat** (GCN Training,
    `intervals-to-the-beat`, 20:00): its video, title, length, a chart of what the bike will do,
    the choice to ride with the class video or in Ibiza (**Ibiza Sunset Strip**, the only course,
@@ -90,7 +93,7 @@ This repository began as a copy of Telo Ride. Telo Ride's other features are rem
 code and tests: races, the class library and the other seven courses, sign-in, progression, group
 classes and live races, feedback, the custom workout, the `marketing` application and the backend
 (ADRs 0036 to 0043), and World loading, the `world` library's other worlds and their music
-(ADR 0047). The code holds all five screens, with the flyover, the countdown, the finish
+(ADR 0047). The code holds all five screens, with Fix Connection (ADR 0051, journey 41), the flyover, the countdown, the finish
 banner and the roll-out built (ADR 0049, journey 39). The ADRs
 before 0036 still describe Telo Ride; `docs/specs/`,
 `docs/journeys.md`, `docs/detailed-journeys.md`, `docs/mocks/` and `docs/detailed-designs/` are

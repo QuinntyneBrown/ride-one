@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /** The screens that keep something at their foot, which the mark stands clear of. */
-export type DiagnosticMarkScreen = 'the-class' | 'class-ride';
+export type DiagnosticMarkScreen = 'the-class' | 'class-ride' | 'fix-connection';
 
 /**
  * The recording mark (design-system block diagnostic-mark; L2-178 AC2): the button every screen shows while the
@@ -19,6 +19,7 @@ export type DiagnosticMarkScreen = 'the-class' | 'class-ride';
     '[class.diagnostic-mark--busy]': 'busy()',
     '[class.diagnostic-mark--on-the-class]': 'screen() === "the-class"',
     '[class.diagnostic-mark--on-class-ride]': 'screen() === "class-ride"',
+    '[class.diagnostic-mark--on-fix-connection]': 'screen() === "fix-connection"',
     '[attr.aria-busy]': 'busy() ? "true" : null',
     '[attr.aria-disabled]': 'busy() ? "true" : null',
   },

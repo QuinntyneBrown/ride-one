@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Fix a connection
+
+interface FixWalk {
+  +view: FixView
+  +step: number
+  +light: FixLight | null
+  +tried: readonly number[]
+  +returning: boolean
+  +outcome: FixOutcome | null
+}
+class FixConnectionStore <<store>> {
+  +walk: Signal<FixWalk>
+  +pairing: Signal<boolean>
+  +copied: Signal<boolean>
+  +answer(light: FixLight): void
+  +look(): Promise<void>
+  +next(): void
+
+  +back(): void
+  +useItHere(): Promise<void>
+  +startOver(): void
+  +copyReport(): Promise<void>
+}
+class BikeRest <<service>> {
+  +left: Signal<number | null>
+  +start(over: () => void): void
+  +stop(): void
+}
+interface BikeTabs {
+  +holder(): Promise<BikeHolder | null>
+  +takeOver(): Promise<void>
+}
+class BroadcastBikeTabs <<service>>
+interface BikeConnection {
+  +requestBike(options?: BikeRequest): Promise<BikeInfo | null>
+  +connect(): Promise<void>
+  +holds(): boolean
+  +release(): void
+}
+interface RememberedBikeRecord {
+  +id: string
+  +name: string
+  +lastConnected?: number
+}
+class FixConnectionPage <<component>>
+
+FixConnectionPage --> FixConnectionStore
+FixConnectionStore *-- FixWalk
+FixConnectionStore --> BikeRest
+FixConnectionStore --> BikeConnection
+FixConnectionStore --> BikeTabs
+FixConnectionStore ..> RememberedBikeRecord
+BroadcastBikeTabs ..|> BikeTabs
+BroadcastBikeTabs --> BikeConnection
+@enduml

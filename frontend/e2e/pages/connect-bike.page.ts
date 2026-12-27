@@ -33,6 +33,16 @@ export class ConnectBikePage {
   readonly blockerTitle: Locator;
   readonly blockerBody: Locator;
   readonly blockerAction: Locator;
+  /** The status that offers a way on when the bike was not picked or did not answer (L2-187). */
+  readonly stuck: Locator;
+  readonly stuckTitle: Locator;
+  readonly stuckBody: Locator;
+  readonly tryAgain: Locator;
+  readonly lookAgain: Locator;
+  /** The ways into Fix Connection: at rest, after a chooser closed without a pick, and after a silent bike. */
+  readonly notInTheList: Locator;
+  readonly helpMeFindIt: Locator;
+  readonly fixTheConnection: Locator;
 
   constructor(private readonly page: Page) {
     this.header = page.locator('.connect__header');
@@ -58,6 +68,14 @@ export class ConnectBikePage {
     this.blockerTitle = page.locator('.connect-blocker__title');
     this.blockerBody = page.locator('.connect-blocker__body');
     this.blockerAction = page.locator('.connect-blocker__retry');
+    this.stuck = page.locator('.connect-stuck');
+    this.stuckTitle = page.locator('.connect-stuck__title');
+    this.stuckBody = page.locator('.connect-stuck__body');
+    this.tryAgain = this.stuck.getByRole('button', { name: 'Try again' });
+    this.lookAgain = this.stuck.getByRole('button', { name: 'Look again' });
+    this.notInTheList = page.getByRole('link', { name: 'Bike not in the list?' });
+    this.helpMeFindIt = this.stuck.getByRole('link', { name: 'Help me find it' });
+    this.fixTheConnection = this.stuck.getByRole('link', { name: 'Fix the connection' });
   }
 
   /**
