@@ -110,7 +110,7 @@ Not counted, though their code stays until a slice below replaces or removes it:
 | 38.7 | Leave nothing behind                                   | Streams, timers, listeners and object URLs released; the long ride and the heap checked with the recording on; one critical path in CI.                                                                                                                                                                                                                                                                                                                                         | 1    | 38. Diagnose a bike that misbehaves           | L2-178 AC19, AC20                                         | 100%       |
 
 **Total:** 78 slices, 160 days. **Complete:** 78 slices, 160 days (100%), 11 of them carried over.
-**To build:** none. Journey 40 added six slices and 14 days for intensity and the sound of a ride in Ibiza (L2-183 to L2-186, ADR 0050). Journey 39 added six slices and 16 days for the shape of a ride (L2-179 to L2-182, ADR 0049). Journey 38 added seven slices and 11 days for L2-178 (ADR 0048). Slice 30.2 added journey 37, nine slices and 20 days: no slice of
+**To build:** none that is sliced. Fixing a connection (L2-187 to L2-192, ADR 0051) is specified and drawn but not sliced or estimated yet. Journey 40 added six slices and 14 days for intensity and the sound of a ride in Ibiza (L2-183 to L2-186, ADR 0050). Journey 39 added six slices and 16 days for the shape of a ride (L2-179 to L2-182, ADR 0049). Journey 38 added seven slices and 11 days for L2-178 (ADR 0048). Slice 30.2 added journey 37, nine slices and 20 days: no slice of
 the plan built riding in Ibiza (L2-174 to L2-177).
 
 ## What a slice waits for

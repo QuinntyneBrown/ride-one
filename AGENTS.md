@@ -9,7 +9,10 @@
 **Direction.** Telo Ride 1 is Telo Ride with everything but one class taken away. It has five
 screens and no menus:
 
-1. **Connect Bike**: pair the bike once; it is remembered. A new rider starts here.
+1. **Connect Bike**: pair the bike once; it is remembered. A new rider starts here. When the bike
+   is not in the list or does not answer, its second part, **Fix Connection**, walks the rider
+   through it one step at a time: the bike's light, freeing it from another device, restarting it,
+   checking this device (ADR 0051; designed, not built).
 2. **The Class**: the home screen and the only class, **Intervals to the Beat** (GCN Training,
    `intervals-to-the-beat`, 20:00): its video, title, length, a chart of what the bike will do,
    the choice to ride with the class video or in Ibiza (**Ibiza Sunset Strip**, the only course,

@@ -46,7 +46,9 @@ Telo Ride 1's journeys, ordered by value added to the product, scaffolding first
 | 40  | Ride it your way                          | Intensity from 0 to 10 on every ride, kept as the default when the rider says so on Class Done; in Ibiza a choice of sound: the music, no music, a YouTube video over the course (the default video or the class video, in time) or its audio alone (ADR 0050).| 14   | 100%       |
 | 38  | Diagnose a bike that misbehaves           | A diagnostic recording, off unless the app is opened with `?diagnose`: every byte both ways with what the app decoded, the link's events, the readouts shown, notes and screen captures, saved as files.                              | 11   | 100%       |
 
-**Total:** 160 days. **Complete:** 160 days (100%), 27 of them carried over. **To build:** none.
+**Total:** 160 days. **Complete:** 160 days (100%), 27 of them carried over. **To build:** none that is
+planned. Fixing a connection (L2-187 to L2-192, ADR 0051) is specified and drawn, and has no journey,
+estimate or detailed design yet, so it is not counted here.
 Journey 37 was added by slice 30.2 and is built after journey 31, so its number is out of order.
 Journey 38 was added for L2-178 (ADR 0048). It is not a journey of the rider's: the person
 diagnosing takes it, with the app opened at `/?diagnose`.
