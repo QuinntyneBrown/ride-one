@@ -11,10 +11,16 @@ import { openingScreen } from '@telo/domain';
  * router never draws the wrong screen first.
  */
 export const rememberedBikeGuard: CanActivateFn = () => {
-  const remembered = inject(REMEMBERED_BIKE).get();
+  const store = inject(REMEMBERED_BIKE);
+  const connection = inject(BIKE_CONNECTION);
+  const remembered = store.get();
   const finishedRide = inject(FINISHED_RIDES).any();
   if (openingScreen({ rememberedBike: remembered !== null, finishedRide }) === 'connect-bike')
     return inject(Router).createUrlTree(['/connect']);
-  if (remembered) void inject(BIKE_CONNECTION).reconnectRemembered(remembered);
+  if (remembered)
+    void connection.reconnectRemembered(remembered).then((connected) => {
+      // It connected again, so the time it last did is now (L2-015 AC4), unless the rider paired another meanwhile.
+      if (connected && connection.bike()?.id === remembered.id) store.save(remembered);
+    });
   return true;
 };

@@ -1,0 +1,31 @@
+<div class="fix-end">
+  <div class="fix-end__next">
+    @if (open().length) {
+      <div>
+        <h2 class="fix-end__title">Not tried yet</h2>
+        <div class="fix-end__open">
+          @for (step of open(); track step.step) {
+            <button
+              wz-button
+              variant="raised"
+              size="xl"
+              [block]="true"
+              type="button"
+              class="fix-end__step"
+              (click)="reopened.emit(step.step)"
+            >
+              {{ step.name }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+    @for (item of advice(); track item.title) {
+      <div>
+        <h2 class="fix-end__title">{{ item.title }}</h2>
+        <p class="fix-end__body">{{ item.body }}</p>
+      </div>
+    }
+  </div>
+  <ng-content />
+</div>

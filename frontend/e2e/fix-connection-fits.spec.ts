@@ -32,6 +32,7 @@ test.describe('Fix Connection fits the screen it is read on', () => {
           expect(main.height).toBeGreaterThanOrEqual(56);
           expect(main.y + main.height).toBeLessThanOrEqual(viewport.height);
         }
+        await expect(fix.title).toBeInViewport({ ratio: 1 });
         for (const name of await fix.cardNames.all())
           expect(await fix.fontSize(name)).toBeGreaterThanOrEqual(20);
       }
@@ -45,6 +46,7 @@ test.describe('Fix Connection fits the screen it is read on', () => {
     const fix = new FixConnectionPage(page);
     await fix.open();
     await fix.light('Steady');
+    await expect(fix.ticks).toHaveCount(4);
 
     const [first, second, third] = [0, 1, 2].map((n) => fix.box(fix.cards.nth(n)));
     expect((await second).y).toBe((await first).y);
@@ -65,6 +67,7 @@ test.describe('Fix Connection fits the screen it is read on', () => {
     await fix.light('Steady');
 
     await expect(fix.count).toHaveText('Step 2 of 4');
+    await expect(fix.ticks).toHaveCount(4);
     await expect(fix.steps.first()).toBeHidden();
     const [first, second] = [await fix.box(fix.cards.first()), await fix.box(fix.cards.nth(1))];
     expect(second.x).toBe(first.x);

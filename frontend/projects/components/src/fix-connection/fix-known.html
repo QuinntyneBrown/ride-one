@@ -1,0 +1,15 @@
+@if (facts().length) {
+  <div class="fix-known">
+    <h2 class="fix-known__title">What we know</h2>
+    <ul class="fix-known__list">
+      @for (fact of facts(); track fact) {
+        <li class="fix-known__fact">
+          <svg class="icon fix-known__check" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          {{ fact }}
+        </li>
+      }
+    </ul>
+  </div>
+}

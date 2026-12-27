@@ -68,4 +68,36 @@ describe('rememberedBikeGuard', () => {
   ])('asks nothing of the bike for $name', ({ finishedRide }) => {
     expect(open({ bike: null, finishedRide }).reconnected).toEqual([]);
   });
+
+  it.each([
+    { name: 'the remembered bike', now: BIKE.id, reached: true, saved: [BIKE] },
+    { name: 'another the rider paired meanwhile', now: 'other', reached: true, saved: [] },
+    { name: 'nothing', now: BIKE.id, reached: false, saved: [] },
+  ])('connected to $name, it notes the time for that bike alone (L2-015 AC4)', async (row) => {
+    const saved: RememberedBikeRecord[] = [];
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        {
+          provide: REMEMBERED_BIKE,
+          useValue: {
+            get: () => BIKE,
+            save: (bike: RememberedBikeRecord) => void saved.push(bike),
+          },
+        },
+        { provide: FINISHED_RIDES, useValue: { any: () => false } },
+        {
+          provide: BIKE_CONNECTION,
+          useValue: { bike: () => ({ id: row.now }), reconnectRemembered: async () => row.reached },
+        },
+      ],
+    });
+    TestBed.runInInjectionContext(() =>
+      rememberedBikeGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
+    );
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(saved).toEqual(row.saved);
+  });
 });

@@ -2,6 +2,12 @@
   @if (light(); as look) {
     <wz-fix-light class="fix-panel__light" [look]="look" [large]="true" />
   }
-  <p class="fix-panel__title">{{ title() }}</p>
+  @if (title(); as title) {
+    <p class="fix-panel__title">{{ title }}</p>
+  }
+  @if (code(); as code) {
+    <p>{{ intro() }}</p>
+    <p class="fix-panel__code">{{ code }}</p>
+  }
   <p class="fix-panel__body">{{ body() }}</p>
 </div>

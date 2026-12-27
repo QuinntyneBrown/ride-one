@@ -1,7 +1,18 @@
-import { type FixView, type FixWalk, START, answer, next, searched, show } from './fix-walk';
+import {
+  type FixView,
+  type FixWalk,
+  START,
+  answer,
+  next,
+  notTried,
+  past,
+  reopen,
+  searched,
+  show,
+} from './fix-walk';
 import { foot, stepNames } from './fix-words';
 
-// Traces to: L2-188 AC2, AC4 to AC7
+// Traces to: L2-188 AC2, AC4 to AC7; L2-192 AC3
 // The walk through Fix Connection's views, the marks on its steps and what the foot offers, one case a rule.
 const at = (view: FixView, light: 'steady' | 'cant-tell' = 'steady'): FixWalk =>
   show(answer(START, light), view);
@@ -12,6 +23,7 @@ describe('fix-walk', () => {
     ['steady', 'free'],
     ['cant-tell', 'free'],
     ['off', 'no-power'],
+    ['blinking', 'device'],
   ] as const)('a light that is %s opens %s', (light, view) => {
     expect(answer(START, light)).toMatchObject({ view, light, outcome: null });
   });
@@ -44,10 +56,39 @@ describe('fix-walk', () => {
     expect(show(searched(at('free'), 'not-picked'), 'restart').outcome).toBeNull();
   });
 
-  it('goes from freeing the bike to the restart, its minute and plugging it back in', () => {
+  it('goes from freeing the bike to the restart, its minute, this device and the end', () => {
     expect(next(at('free'))).toBe('restart');
     expect(next(at('restart'))).toBe('waiting');
     expect(next(at('waiting'))).toBe('ready');
+    expect(next(at('ready'))).toBe('device');
+    expect(next(at('device'))).toBe('show-all');
+    expect(next(at('show-all'))).toBe('still-missing');
+  });
+
+  it('skipping the restart skips its minute too', () => {
+    expect(past(at('restart'))).toBe('device');
+    expect(past(at('free'))).toBe('restart');
+  });
+
+  it('a step opened from the end goes through its own views and returns there', () => {
+    const end = show(answer(START, 'blinking'), 'still-missing');
+    expect(notTried(end)).toEqual([2, 3, 4]);
+    expect(next(reopen(end, 2))).toBe('still-missing');
+    const restart = reopen(end, 3);
+    expect(past(restart)).toBe('still-missing');
+    expect(next(restart)).toBe('waiting');
+    expect(next(show(restart, 'ready'))).toBe('still-missing');
+    expect(next(reopen(end, 4))).toBe('show-all');
+    expect(show(restart, 'still-missing').returning).toBe(false);
+  });
+
+  it('an end has every step behind it', () => {
+    expect(marks(show(answer(START, 'off'), 'still-off'))).toEqual([
+      'done',
+      'not-tried',
+      'not-tried',
+      'not-tried',
+    ]);
   });
 
   it('the main button searches, goes on after a search without a bike, and searches again when there was none', () => {

@@ -1,7 +1,15 @@
-import { Injectable, effect, inject, signal, untracked } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router } from '@angular/router';
-import { BIKE_CONNECTION, BLUETOOTH_SUPPORT, type BikeInfo, REMEMBERED_BIKE } from '@telo/api';
+import {
+  BIKE_CONNECTION,
+  BLUETOOTH_SUPPORT,
+  BikeConnectionError,
+  type BikeInfo,
+  REMEMBERED_BIKE,
+} from '@telo/api';
 import { BikeRest } from './bike-rest';
+import type { FixFacts } from './fix-report';
+import type { FixWay } from './fix-words';
 import {
   type FixLightAnswer,
   type FixOutcome,
@@ -9,6 +17,8 @@ import {
   START,
   answer,
   next,
+  past,
+  reopen,
   searched,
   show,
   tried,
@@ -39,6 +49,16 @@ export class FixConnectionStore {
   /** Whether a picked bike is connecting. */
   readonly pairing = this.connecting.asReadonly();
 
+  /** What the app has checked of this device and its bike (L2-191 AC2). */
+  readonly facts = computed<FixFacts>(() => {
+    const kept = this.remembered.get();
+    return {
+      bluetoothOn: this.support.state() === 'ready',
+      bike: kept?.name ?? this.connection.bike()?.name ?? null,
+      lastConnected: kept?.lastConnected ?? null,
+    };
+  });
+
   constructor() {
     effect(() => {
       if (this.connection.ble() === 'connected') untracked(() => this.connected());
@@ -49,8 +69,33 @@ export class FixConnectionStore {
     this.go(answer(this.state(), light));
   }
 
+  /** What a button in the foot does. */
+  take(way: FixWay): void {
+    switch (way.does) {
+      case 'look':
+        return void this.look();
+      case 'next':
+        return this.next();
+      case 'skip': {
+        const view = past(this.state());
+        return view === null ? undefined : this.go(show(this.state(), view));
+      }
+      case 'still-off':
+        return this.go(show(this.state(), 'still-off'));
+      case 'start-over':
+        return this.startOver();
+      case 'class':
+        return void this.router.navigateByUrl('/');
+    }
+  }
+
+  /** Opens a step again from the end of the walk (L2-192 AC3). */
+  reopen(step: number): void {
+    this.go(reopen(this.state(), step));
+  }
+
   /** On to the next view. Unplugging the bike starts its minute, which goes on to the next by itself (L2-190). */
-  next(): void {
+  private next(): void {
     const walk = this.state();
     const view = next(walk);
     if (view === null) return;
@@ -75,25 +120,27 @@ export class FixConnectionStore {
    * AC6). The browser is asked whether Bluetooth is on first: that takes an instant, well inside the seconds for which
    * a press counts as the rider's.
    */
-  async look(): Promise<void> {
+  private async look(): Promise<void> {
     if (this.searching) return;
     this.searching = true;
     const from = this.state();
-    const outcome = await this.search();
+    const outcome = await this.search(from.view === 'show-all');
     this.searching = false;
     // The rider went elsewhere meanwhile, or the bike is connected: the search's outcome is no longer the view's.
     if (outcome !== null && this.state() === from) this.state.set(searched(from, outcome));
   }
 
-  toTheClass(): void {
-    void this.router.navigateByUrl('/');
+  /** Step 1 again, with every answer forgotten (L2-192 AC6). */
+  private startOver(): void {
+    this.before = [];
+    this.state.set(START);
   }
 
-  private async search(): Promise<FixOutcome | null> {
+  private async search(everyDevice: boolean): Promise<FixOutcome | null> {
     if ((await this.support.recheck()) === 'adapter-off') return 'bluetooth-off';
     let picked: BikeInfo | null;
     try {
-      picked = await this.connection.requestBike();
+      picked = await this.connection.requestBike({ everyDevice });
     } catch {
       return 'list-failed';
     }
@@ -102,8 +149,10 @@ export class FixConnectionStore {
     try {
       await this.connection.connect();
       return null;
-    } catch {
-      return 'no-answer';
+    } catch (error) {
+      // Only the list that leaves nothing out can hold a device that is no bike (L2-191 AC4).
+      const code = error instanceof BikeConnectionError ? error.code : null;
+      return everyDevice && code === 'not-a-bike' ? code : 'no-answer';
     } finally {
       this.connecting.set(false);
     }

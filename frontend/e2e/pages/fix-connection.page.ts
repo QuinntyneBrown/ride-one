@@ -20,6 +20,14 @@ export class FixConnectionPage {
   readonly quiet: Locator;
   readonly status: Locator;
   readonly found: Locator;
+  readonly panel: Locator;
+  /** What the app knows of this device. */
+  readonly known: Locator;
+  /** The headings of an end, the steps still open, and the report with its button. */
+  readonly ends: Locator;
+  readonly openSteps: Locator;
+  readonly report: Locator;
+  readonly copy: Locator;
   /** The seconds the bike has still to go without power. */
   readonly timer: Locator;
   /** What a screen reader was last told. */
@@ -40,6 +48,12 @@ export class FixConnectionPage {
     this.quiet = page.locator('.fix-actions__quiet');
     this.status = page.locator('.fix-actions__status');
     this.found = page.locator('.fix-found');
+    this.panel = page.locator('.fix-panel');
+    this.known = page.locator('.fix-known__fact');
+    this.ends = page.getByRole('main').getByRole('heading', { level: 2 });
+    this.openSteps = page.locator('.fix-end__step');
+    this.report = page.getByRole('region', { name: 'What we checked' });
+    this.copy = page.locator('.fix-report__copy');
     this.timer = page.getByRole('timer');
     this.announced = page.locator('.live-announcer');
   }
@@ -73,6 +87,12 @@ export class FixConnectionPage {
       }),
       on('Restart the bike', () => this.quiet.click()),
       on('Leave it unplugged', () => this.main.click()),
+      on('Check this device', async () => {
+        await this.back.click();
+        await this.quiet.click();
+      }),
+      on('Show every Bluetooth device', () => this.quiet.click()),
+      on('We still cannot find your bike', () => this.quiet.click()),
     ];
   }
 

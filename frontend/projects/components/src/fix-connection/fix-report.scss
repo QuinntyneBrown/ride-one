@@ -1,0 +1,74 @@
+// Block fix-report: what was checked, to copy.
+.fix-report__title {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: var(--font-weight-semibold);
+}
+@media (min-width: 48rem) {
+  .fix-report__title {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-report__title {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+}
+:host {
+  display: block;
+  align-self: start;
+  border-radius: var(--radius-2xl);
+  background: var(--color-panel);
+  padding: var(--space-5);
+}
+.fix-report__lines {
+  display: grid;
+  gap: var(--space-2-5);
+  margin-top: var(--space-4);
+}
+.fix-report__line {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.fix-report__name {
+  color: var(--color-muted);
+}
+.btn.fix-report__copy {
+  margin-top: var(--space-6);
+  --btn-font-size: var(--font-size-lg);
+}
+@media (min-width: 48rem) {
+  :host {
+    padding: var(--space-6);
+  }
+  .fix-report__lines {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+  .fix-report__line {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-report__lines {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
+  :host {
+    padding: var(--space-4) var(--space-5);
+  }
+  .fix-report__lines {
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+  }
+  .btn.fix-report__copy {
+    margin-top: var(--space-3);
+  }
+  .btn.fix-report__copy {
+    --btn-height: var(--target-ride);
+    --btn-font-size: var(--font-size-md);
+  }
+}

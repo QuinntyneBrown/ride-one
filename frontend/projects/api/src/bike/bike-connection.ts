@@ -16,6 +16,15 @@ export interface BikeInfo {
   readonly kind: BikeKind;
 }
 
+/** What the browser's chooser lists. */
+export interface BikeRequest {
+  /**
+   * Lists every Bluetooth device nearby instead of those that look like a bike. Only Fix Connection's last list asks
+   * for it, to tell a bike that is silent from one the filters miss (L2-191 AC3).
+   */
+  readonly everyDevice?: boolean;
+}
+
 /**
  * The link to the bike (docs/detailed-designs/bike/connect-a-bike). A Web Bluetooth link or, in a development build
  * opened with `?simulate`, the simulated bike (L2-024). Every page and store uses the token, never an implementation.
@@ -28,7 +37,7 @@ export interface BikeConnection {
   /** The last Web Bluetooth error as `name: message`, rendered as text, never HTML (L2-017 AC5). */
   readonly lastError: Signal<string | null>;
   /** Asks for a bike; `null` when the rider closes the browser's chooser without picking one. */
-  requestBike(): Promise<BikeInfo | null>;
+  requestBike(options?: BikeRequest): Promise<BikeInfo | null>;
   /**
    * Connects to the bike `requestBike` resolved, initialises it, and resolves once its first notification has
    * arrived (L2-013 AC4). Rejects with `no-answer` after 15 seconds without one, and whatever ends the attempt, the

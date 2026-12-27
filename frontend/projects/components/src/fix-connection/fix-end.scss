@@ -1,0 +1,77 @@
+// Block fix-end: where to look next when no bike was found.
+:host {
+  display: contents; // the block itself is the step's flex child
+}
+.fix-end {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+@media (min-width: 48rem) {
+  .fix-end {
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+}
+@media (min-width: 64rem) {
+  .fix-end {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fix-end__next {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+.fix-end__title {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: var(--font-weight-semibold);
+}
+.fix-end__body {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+.fix-end__open {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.btn.fix-end__step {
+  justify-content: flex-start;
+  --btn-font-size: var(--font-size-lg);
+  --btn-pad: var(--space-5);
+}
+@media (min-width: 48rem) {
+  .fix-end__title {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+  .fix-end__body {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-end {
+    margin-top: var(--space-4);
+  }
+  .fix-end__next {
+    gap: var(--space-4);
+  }
+  .fix-end__open {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fix-end__title {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+  .fix-end__body {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
+  .btn.fix-end__step {
+    --btn-height: var(--target-ride);
+    --btn-font-size: var(--font-size-md);
+  }
+}

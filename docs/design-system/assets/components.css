@@ -1646,6 +1646,7 @@ a.fix-card:hover, button.fix-card:hover, label.fix-card:hover { background: var(
   .fix-wait__bar { margin-top: var(--space-8); }
   .fix-known { margin-top: var(--space-3); font-size: var(--font-size-sm); line-height: var(--line-height-sm); }
   .fix-end__next { gap: var(--space-4); }
+  .fix-end__open { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fix-end__title { font-size: var(--font-size-lg); line-height: var(--line-height-lg); }
   .fix-end__body, .fix-report__lines { font-size: var(--font-size-md); line-height: var(--line-height-md); }
   .fix-report { padding: var(--space-4) var(--space-5); }

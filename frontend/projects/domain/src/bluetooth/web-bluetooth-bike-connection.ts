@@ -8,6 +8,7 @@ import {
   type BikeInfo,
   type BikeKind,
   type BikeLinkTap,
+  type BikeRequest,
   type BleState,
   type RememberedBikeRecord,
   TICKER,
@@ -81,21 +82,22 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
   readonly lastError = this.failure.asReadonly();
 
   /** Opens the browser's chooser; call it only from the rider's click. A closed chooser resolves `null`. */
-  async requestBike(): Promise<BikeInfo | null> {
-    const options: RequestDeviceOptions = {
+  async requestBike({ everyDevice = false }: BikeRequest = {}): Promise<BikeInfo | null> {
+    const optionalServices = [EchelonProtocol.service, FTMS];
+    const filters: BluetoothLEScanFilter[] = [
       // An Echelon bike may advertise only its own name ("ECHEX-3-141844") and a sibling of the control service
       // (0bf669f0-…), not the one it is controlled through, so a name filter finds it too; the service it is
       // controlled through is asked for as optional so it can be read once connected.
-      filters: [
-        { services: [EchelonProtocol.service] },
-        { services: [FTMS] },
-        { namePrefix: ECHELON_NAME_PREFIX },
-      ],
-      optionalServices: [EchelonProtocol.service, FTMS],
-    };
+      { services: [EchelonProtocol.service] },
+      { services: [FTMS] },
+      { namePrefix: ECHELON_NAME_PREFIX },
+    ];
+    const options: RequestDeviceOptions = everyDevice
+      ? { acceptAllDevices: true, optionalServices }
+      : { filters, optionalServices };
     this.tap?.event(
       'chooser-opened',
-      `filters=${JSON.stringify(options.filters)} optional-services=${JSON.stringify(options.optionalServices)}`,
+      `filters=${everyDevice ? 'none' : JSON.stringify(filters)} optional-services=${JSON.stringify(optionalServices)}`,
     );
     try {
       this.device = await navigator.bluetooth.requestDevice(options);
@@ -182,7 +184,11 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     const server = await gatt.connect();
     if (signal.aborted && !this.attempting && !this.link) gatt.disconnect();
     signal.throwIfAborted();
-    const services = await server.getPrimaryServices();
+    const services = await server.getPrimaryServices().catch((error: unknown) => {
+      // The browser's own word for a device with none of the services that were asked for.
+      if (error instanceof DOMException && error.name === 'NotFoundError') return [];
+      throw error;
+    });
     if (this.tap) await this.describe(services, this.tap);
     signal.throwIfAborted();
     const echelon = services.find((service) => service.uuid === EchelonProtocol.service);
@@ -190,8 +196,8 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     const service = echelon ?? ftms;
     if (!service)
       throw new BikeConnectionError(
-        'failed',
-        'The bike offers neither the Echelon service nor FTMS',
+        'not-a-bike',
+        'The device offers neither the Echelon service nor FTMS',
       );
     const link: BikeLink = echelon
       ? new EchelonLink(this.queue, this.onValue, this.ticker, (error) => this.onFailure(error))

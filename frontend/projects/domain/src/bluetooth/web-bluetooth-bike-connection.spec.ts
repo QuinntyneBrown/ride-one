@@ -295,7 +295,7 @@ describe('WebBluetoothBikeConnection, a bike that does not answer', () => {
   it('disconnects a bike whose attempt failed part way', async () => {
     bike.server.getPrimaryServices = async () => [];
 
-    expect(await outcome()).toBe('failed');
+    expect(await outcome()).toBe('not-a-bike');
     expect(bike.server.connected).toBe(false);
   });
 
@@ -343,5 +343,63 @@ describe('WebBluetoothBikeConnection, a bike that does not answer', () => {
     bike.frame();
 
     expect(await second).toBe('connected');
+  });
+});
+
+describe('WebBluetoothBikeConnection, a device picked from every device nearby', () => {
+  const connectionTo = (services: () => Promise<unknown[]>) => {
+    const asked: unknown[] = [];
+    const bike = fakeEchelon('Kitchen speaker');
+    bike.server.getPrimaryServices = services as typeof bike.server.getPrimaryServices;
+    Object.defineProperty(navigator, 'bluetooth', {
+      configurable: true,
+      value: {
+        requestDevice: (options: unknown) => {
+          asked.push(options);
+          return bike.bluetooth.requestDevice();
+        },
+      },
+    });
+    TestBed.configureTestingModule({
+      providers: [
+        WebBluetoothBikeConnection,
+        { provide: TICKER, useValue: { seconds: new Subject<number>() } },
+      ],
+    });
+    return { asked, bike, connection: TestBed.inject(WebBluetoothBikeConnection) };
+  };
+
+  beforeEach(() => void vi.spyOn(console, 'error').mockImplementation(() => undefined));
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'bluetooth');
+    vi.restoreAllMocks();
+  });
+
+  it('asks for every device with the same two services, and no filter (L2-191 AC3)', async () => {
+    const { asked, connection } = connectionTo(async () => []);
+
+    await connection.requestBike({ everyDevice: true });
+
+    expect(asked).toEqual([
+      { acceptAllDevices: true, optionalServices: [EchelonProtocol.service, 0x1826] },
+    ]);
+  });
+
+  it.each([
+    ['lists none of the services asked for', async () => []],
+    [
+      'is refused by the browser for having none',
+      async () => {
+        throw new DOMException('No Services found in device.', 'NotFoundError');
+      },
+    ],
+  ])('a device that %s is not a bike, and is let go of (L2-191 AC4)', async (_, services) => {
+    const { bike, connection } = connectionTo(services);
+    await connection.requestBike({ everyDevice: true });
+
+    await expect(connection.connect()).rejects.toMatchObject({ code: 'not-a-bike' });
+
+    expect(bike.server.connected).toBe(false);
+    expect(connection.ble()).toBe('idle');
   });
 });

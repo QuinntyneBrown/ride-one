@@ -3,15 +3,15 @@
 // Description: a bike paired in this browser is remembered. Telo Ride 1 opens on The Class and reconnects to it
 // through getDevices() without the chooser as soon as the bike advertises; a bike that is switched off, or a browser
 // without getDevices(), leaves The Class with no bike and "Connect your bike". Pairing a different bike replaces the
-// remembered one, and only its name and the browser's identifier for it are kept. Where a new rider opens is in
+// remembered one, and only its name, the browser's identifier for it and when it last connected are kept. Where a new rider opens is in
 // where-the-app-opens.spec.ts.
 //
 // Given a remembered bike that is switched off, when The Class shows, then it reads "No bike" and "Connect your
 // bike"; when the bike is switched on and advertises, then it connects without the chooser.
 // Given a browser without getDevices(), when The Class shows, then it reads "No bike" and "Connect your bike", and
 // nothing is asked of Bluetooth.
-// Given a remembered bike, when the rider pairs a different one, then the record holds that bike's identifier and
-// name, and nothing else.
+// Given a remembered bike, when the rider pairs a different one, then the record holds that bike's identifier,
+// name and the time, and nothing else.
 import { ECHELON_NOTIFY, ECHELON_WRITE, echelonBike } from './fixtures/echelon';
 import type { FakeBike } from './fixtures/fake-bluetooth';
 import { expect, test } from './fixtures/test';
@@ -120,7 +120,7 @@ test.describe('The remembered bike', () => {
 
     await expect
       .poll(() => bluetooth.remembered())
-      .toEqual({ id: 'fake-bike', name: 'Echelon EX-5s' });
+      .toEqual({ id: 'fake-bike', name: 'Echelon EX-5s', lastConnected: expect.any(Number) });
   });
 
   test('pairing a different bike replaces the remembered one (L2-015 AC3)', async ({
@@ -138,7 +138,7 @@ test.describe('The remembered bike', () => {
 
     await expect
       .poll(() => bluetooth.remembered())
-      .toEqual({ id: 'the-other-bike', name: 'Echelon EX-3' });
+      .toEqual({ id: 'the-other-bike', name: 'Echelon EX-3', lastConnected: expect.any(Number) });
     // Connect Bike leads on to The Class, with the new bike still connected: no second pairing, no chooser again.
     const theClass = new TheClassPage(page);
     await expect(theClass.bike).toHaveAccessibleName('Echelon EX-3 connected · Change');

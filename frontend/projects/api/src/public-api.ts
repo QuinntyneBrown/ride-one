@@ -4,6 +4,7 @@ export {
   BIKE_CONNECTION,
   type BikeConnection,
   type BikeInfo,
+  type BikeRequest,
   type BikeKind,
 } from './bike/bike-connection';
 export {

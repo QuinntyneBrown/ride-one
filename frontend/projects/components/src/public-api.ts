@@ -5,9 +5,12 @@ export { ConnectBlocker, type ConnectBlockerIcon } from './connect-blocker/conne
 export { ConnectStuck } from './connect-stuck/connect-stuck';
 export { FixActions } from './fix-connection/fix-actions';
 export { type FixCard, FixCards, type FixLightCard } from './fix-connection/fix-cards';
+export { type FixAdvice, FixEnd, type FixOpenStep } from './fix-connection/fix-end';
 export { FixFound } from './fix-connection/fix-found';
+export { FixKnown } from './fix-connection/fix-known';
 export { FixLight, type FixLightLook } from './fix-connection/fix-light';
 export { FixPanel } from './fix-connection/fix-panel';
+export { FixReport } from './fix-connection/fix-report';
 export { FixStep, type FixTip } from './fix-connection/fix-step';
 export { type FixStepMark, type FixStepName, FixSteps } from './fix-connection/fix-steps';
 export { FixWait } from './fix-connection/fix-wait';

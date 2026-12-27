@@ -1,0 +1,49 @@
+// Block fix-known: what the app knows, set apart from what it asks.
+:host {
+  display: contents; // the block itself is the step's flex child
+}
+.fix-known {
+  margin-top: var(--space-5);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+.fix-known__title {
+  flex-shrink: 0;
+  font-weight: var(--font-weight-semibold);
+}
+.fix-known__list {
+  display: grid;
+  gap: var(--space-1-5) var(--space-8);
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+}
+.fix-known__fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.fix-known__check {
+  flex-shrink: 0;
+  color: var(--color-fg);
+}
+@media (min-width: 48rem) {
+  .fix-known {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-8);
+    margin-top: var(--space-6);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
+  .fix-known__list {
+    grid-template-columns: repeat(2, auto);
+    margin-top: 0;
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .fix-known {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+  }
+}

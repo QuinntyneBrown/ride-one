@@ -30,6 +30,17 @@
             @case ('restart') {
               <wz-fix-cards [cards]="restart" [ordered]="true" />
             }
+            @case ('device') {
+              <wz-fix-cards [cards]="device" />
+              <wz-fix-known [facts]="known()" />
+            }
+            @case ('show-all') {
+              <wz-fix-panel
+                intro="Look for a name that starts with"
+                code="ECH"
+                body="Such as ECH-EX5S-141844. If you see it, pick it. If not, close the list."
+              />
+            }
             @case ('waiting') {
               <wz-fix-wait [left]="store.left() ?? 0" [of]="restSeconds" />
             }
@@ -39,6 +50,11 @@
                 title="Wait for the light to blink"
                 body="Most bikes beep first. A blinking light means the bike is free."
               />
+            }
+            @default {
+              <wz-fix-end [open]="open()" [advice]="advice()" (reopened)="store.reopen($event)">
+                <wz-fix-report [lines]="report()" [copy]="copy.result()" (copied)="copyReport()" />
+              </wz-fix-end>
             }
           }
         </wz-fix-step>
@@ -53,10 +69,8 @@
       [mainLabel]="foot.main.label"
       [quietLabel]="foot.quiet?.label ?? null"
       [busy]="store.pairing()"
-      (main)="go(foot.main)"
-      (quiet)="foot.quiet && go(foot.quiet)"
+      (main)="store.take(foot.main)"
+      (quiet)="foot.quiet && store.take(foot.quiet)"
     />
-  } @else if (view() === 'found') {
-    <wz-fix-actions mainLabel="Go to the class" (main)="store.toTheClass()" />
   }
 </div>

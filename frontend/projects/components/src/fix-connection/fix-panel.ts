@@ -12,6 +12,9 @@ import { FixLight, type FixLightLook } from './fix-light';
 export class FixPanel {
   /** The light to wait for, drawn above the words. */
   readonly light = input<FixLightLook | null>(null);
-  readonly title = input.required<string>();
+  readonly title = input<string | null>(null);
+  /** What to look for, as the bike spells it, with the line that leads to it. */
+  readonly intro = input<string | null>(null);
+  readonly code = input<string | null>(null);
   readonly body = input.required<string>();
 }
