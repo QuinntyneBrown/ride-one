@@ -169,6 +169,34 @@ describe('WebBluetoothBikeConnection', () => {
     expect(connection.ble()).toBe('disconnected');
   });
 
+  it('lets go for another tab as if the bike were lost, and tries again only when asked (L2-189 AC5)', async () => {
+    expect(connection.holds()).toBe(true);
+
+    connection.release();
+
+    expect(connection.ble()).toBe('disconnected');
+    expect(bike.server.connected).toBe(false);
+    expect(connection.holds()).toBe(false);
+    await vi.advanceTimersByTimeAsync(10 * RETRY_MS);
+    expect(bike.server.connected).toBe(false);
+
+    connection.reconnectNow();
+    await initialiseAndStream();
+    expect(connection.ble()).toBe('connected');
+  });
+
+  it('holds a dropped bike while it retries, until it lets go in the middle of a retry', async () => {
+    bike.drop();
+    expect(connection.holds()).toBe(true);
+    await vi.advanceTimersByTimeAsync(RETRY_MS + 100);
+
+    connection.release();
+    await vi.advanceTimersByTimeAsync(10 * RETRY_MS);
+
+    expect(connection.holds()).toBe(false);
+    expect(bike.server.connected).toBe(false);
+  });
+
   it('stops trying once the rider ends the ride (disconnect)', async () => {
     bike.switch(false);
     bike.drop();

@@ -17,7 +17,8 @@ export const rememberedBikeGuard: CanActivateFn = () => {
   const finishedRide = inject(FINISHED_RIDES).any();
   if (openingScreen({ rememberedBike: remembered !== null, finishedRide }) === 'connect-bike')
     return inject(Router).createUrlTree(['/connect']);
-  if (remembered)
+  // Coming back to The Class with the bike connected is no new connection.
+  if (remembered && connection.ble() !== 'connected')
     void connection.reconnectRemembered(remembered).then((connected) => {
       // It connected again, so the time it last did is now (L2-015 AC4), unless the rider paired another meanwhile.
       if (connected && connection.bike()?.id === remembered.id) store.save(remembered);

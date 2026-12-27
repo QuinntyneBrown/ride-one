@@ -38,13 +38,14 @@ class BikeRest <<service>> {
   +stop(): void
 }
 interface BikeTabs {
-  +holder(): Promise<string | null>
+  +holder(): Promise<BikeHolder | null>
   +takeOver(): Promise<void>
 }
 class BroadcastBikeTabs <<service>>
 interface BikeConnection {
   +requestBike(options?: BikeRequest): Promise<BikeInfo | null>
   +connect(): Promise<void>
+  +holds(): boolean
   +release(): void
 }
 interface RememberedBikeRecord {

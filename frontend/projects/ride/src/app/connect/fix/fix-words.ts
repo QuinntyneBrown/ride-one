@@ -1,3 +1,4 @@
+import type { BikeHolder } from '@telo/api';
 import type { FixAdvice, FixCard, FixLightCard, FixStepName, FixTip } from '@telo/components';
 import { type FixOutcome, type FixView, type FixWalk, ended, notTried } from './fix-walk';
 
@@ -11,7 +12,7 @@ export interface FixWords {
 /** What a button in the foot does: opens the browser's list, goes on, says the light is still off, or starts over. */
 export interface FixWay {
   readonly label: string;
-  readonly does: 'look' | 'next' | 'skip' | 'still-off' | 'start-over' | 'class';
+  readonly does: 'look' | 'next' | 'skip' | 'still-off' | 'start-over' | 'use-here' | 'class';
 }
 
 /** The foot: what the last search came to, the main button and the other one. */
@@ -121,7 +122,7 @@ export function stepNames(walk: FixWalk): FixStepName[] {
 
 type FixEndView = 'found' | 'still-missing' | 'still-off';
 
-const WORDS: Readonly<Record<Exclude<FixView, 'free' | FixEndView>, FixWords>> = {
+const WORDS: Readonly<Record<Exclude<FixView, 'tab' | 'free' | FixEndView>, FixWords>> = {
   light: {
     title: 'Check the light',
     lead: 'Pedal for a few seconds to wake the bike. What is its Bluetooth light doing?',
@@ -181,11 +182,24 @@ export function stepWords(walk: FixWalk): FixWords | null {
           : 'We have run out of things to fix from here. This is where to look next.',
         tip: null,
       };
+    case 'tab':
+      return heldByTab(walk.holder);
     case 'free':
       return holding(walk);
     default:
       return WORDS[walk.view];
   }
+}
+
+function heldByTab(holder: BikeHolder | null): FixWords {
+  const bike = holder?.bike || 'bike';
+  return {
+    title: 'Another Telo Ride 1 tab has your bike',
+    lead: holder?.connected
+      ? `It is open in this browser and connected to your ${bike}. The bike talks to one tab at a time.`
+      : `It is open in this browser and keeps trying to connect to your ${bike}. The bike talks to one tab at a time.`,
+    tip: null,
+  };
 }
 
 function holding(walk: FixWalk): FixWords {
@@ -217,6 +231,8 @@ export function foot(walk: FixWalk): FixFoot | null {
         main: { label: 'The light is on', does: 'next' },
         quiet: { label: 'It is still off', does: 'still-off' },
       };
+    case 'tab':
+      return { status: null, main: { label: 'Use it here', does: 'use-here' }, quiet: null };
     case 'restart':
       return { status: null, main: { label: 'It is unplugged', does: 'next' }, quiet: SKIP };
     case 'free':

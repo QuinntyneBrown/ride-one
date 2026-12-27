@@ -1,3 +1,5 @@
+import type { BikeHolder } from '@telo/api';
+
 /** What the rider said the bike's Bluetooth light is doing. */
 export type FixLightAnswer = 'blinking' | 'steady' | 'off' | 'cant-tell';
 
@@ -5,6 +7,7 @@ export type FixLightAnswer = 'blinking' | 'steady' | 'off' | 'cant-tell';
 export type FixView =
   | 'light'
   | 'no-power'
+  | 'tab'
   | 'free'
   | 'restart'
   | 'waiting'
@@ -29,6 +32,8 @@ export interface FixWalk {
   readonly tried: readonly number[];
   /** The rider opened this step from the end of the walk, and goes back there after it (L2-192 AC3). */
   readonly returning: boolean;
+  /** The other tab that has the bike, while the walk is about it (L2-189 AC4). */
+  readonly holder: BikeHolder | null;
   readonly outcome: FixOutcome | null;
 }
 
@@ -38,6 +43,7 @@ export const START: FixWalk = {
   light: null,
   tried: [],
   returning: false,
+  holder: null,
   outcome: null,
 };
 
@@ -45,6 +51,7 @@ export const START: FixWalk = {
 const STEP: Readonly<Partial<Record<FixView, number>>> = {
   light: 1,
   'no-power': 1,
+  tab: 2,
   free: 2,
   restart: 3,
   waiting: 3,
@@ -84,6 +91,11 @@ export function ended(view: FixView): boolean {
 export function show(walk: FixWalk, view: FixView): FixWalk {
   const returning = walk.returning && !ended(view);
   return { ...walk, view, step: STEP[view] ?? walk.step, returning, outcome: null };
+}
+
+/** Another tab has the bike (L2-189 AC4): the walk opens on that, with nothing to learn from the light. */
+export function heldBy(holder: BikeHolder): FixWalk {
+  return { ...tried(show(START, 'tab'), 1), holder };
 }
 
 /** Opens a step again from the end of the walk, to come back there after it (L2-192 AC3). */

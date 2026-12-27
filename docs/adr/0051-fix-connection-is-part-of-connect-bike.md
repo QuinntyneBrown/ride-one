@@ -60,7 +60,7 @@ Reading the code for this decision turned up two faults that look like the same 
 
 ## Consequences
 
-- Connect Bike's requirement grows by L2-187 to L2-192. Nothing of it is built yet.
+- Connect Bike's requirement grows by L2-187 to L2-192. Journey 41 built it.
 - The advice depends on the bike's light, which the app cannot see and which may differ by model.
   "Can't tell" is always an answer.
 - The tabs' messaging reaches one browser on one device. A tab on another device stays an

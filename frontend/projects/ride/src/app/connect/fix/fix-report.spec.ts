@@ -5,7 +5,12 @@ import { START, answer, show } from './fix-walk';
 // What the app says it knows, and the report: only what was checked, and nothing that identifies the bike.
 const LAST = new Date(2026, 11, 13, 18, 20).getTime();
 const NOW = new Date(2026, 11, 20).getTime();
-const facts: FixFacts = { bluetoothOn: true, bike: 'Echelon EX-5s', lastConnected: LAST };
+const facts: FixFacts = {
+  bluetoothOn: true,
+  noOtherTab: true,
+  bike: 'Echelon EX-5s',
+  lastConnected: LAST,
+};
 const ANDROID =
   'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
 const line = (name: string, of = facts, userAgent = ANDROID) =>
@@ -18,9 +23,12 @@ describe('fix-report', () => {
     expect(known(facts, NOW)).toEqual([
       'Bluetooth is on',
       'This browser can reach a bike',
+      'No other tab here has the bike',
       'Last connected 13 December, 18:20',
     ]);
-    expect(known({ ...facts, bluetoothOn: false, lastConnected: null }, NOW)).toEqual([]);
+    expect(
+      known({ ...facts, bluetoothOn: false, noOtherTab: false, lastConnected: null }, NOW),
+    ).toEqual([]);
     expect(known(facts, new Date(2027, 0, 2).getTime()).at(-1)).toBe(
       'Last connected 13 December 2026, 18:20',
     );
@@ -32,7 +40,7 @@ describe('fix-report', () => {
     ).toBe(
       [
         'App: Telo Ride 1, Chrome on Android',
-        'Bluetooth: On',
+        'Bluetooth: On, and no other tab has the bike',
         'Bike: Echelon EX-5s',
         'Last connected: 13 December 2026, 18:20',
         'Light: Blinking',

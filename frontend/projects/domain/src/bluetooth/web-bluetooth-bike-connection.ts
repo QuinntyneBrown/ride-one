@@ -363,6 +363,24 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     this.target = null;
   }
 
+  holds(): boolean {
+    const ble = this.linkState();
+    return ble === 'connected' || ble === 'connecting' || this.reconnector.active;
+  }
+
+  release(): void {
+    this.stopWaiting();
+    this.tap?.event('released');
+    // A bike this page had can be asked for again; one it never reached is for the rider to pick.
+    if (this.linkState() === 'connected' || this.linkState() === 'disconnected') {
+      this.reconnector.hold(() => this.attempt());
+      this.setBle('disconnected');
+    }
+    this.attempting?.abort(new BikeConnectionError('failed', 'Another tab took the bike'));
+    this.closeLink();
+    this.device?.gatt?.disconnect();
+  }
+
   disconnect(): void {
     this.stopWaiting();
     this.reconnector.stop();

@@ -5,6 +5,8 @@ import { LIGHTS, STEP_NAMES } from './fix-words';
 /** What the app has checked of this device, never what it supposes (L2-191 AC2). */
 export interface FixFacts {
   readonly bluetoothOn: boolean;
+  /** Whether every other tab here has been asked, and none has the bike (L2-189 AC4). */
+  readonly noOtherTab: boolean;
   /** The bike's name as it was remembered or picked, or `null` when there has been none. */
   readonly bike: string | null;
   /** When this device last connected to the bike, in milliseconds, or `null` when that is not known. */
@@ -20,9 +22,10 @@ const NOT_KNOWN = 'Not known';
 
 /** "What we know", a fact a line; one the app does not have is left out (L2-191 AC2). */
 export function known(facts: FixFacts, now: number): string[] {
-  const { bluetoothOn, lastConnected } = facts;
+  const { bluetoothOn, noOtherTab, lastConnected } = facts;
   return [
     ...(bluetoothOn ? ['Bluetooth is on', 'This browser can reach a bike'] : []),
+    ...(noOtherTab ? ['No other tab here has the bike'] : []),
     ...(lastConnected === null ? [] : [`Last connected ${dateAndTime(lastConnected, now)}`]),
   ];
 }
@@ -32,7 +35,7 @@ export function report(walk: FixWalk, facts: FixFacts, userAgent: string): FixRe
   const missed = notTried(walk).map((step) => STEP_NAMES[step - 1]);
   return [
     { name: 'App', value: `Telo Ride 1, ${browser(userAgent)}` },
-    { name: 'Bluetooth', value: facts.bluetoothOn ? 'On' : 'Off' },
+    { name: 'Bluetooth', value: bluetooth(facts) },
     { name: 'Bike', value: model(facts.bike) },
     {
       name: 'Last connected',
@@ -46,6 +49,10 @@ export function report(walk: FixWalk, facts: FixFacts, userAgent: string): FixRe
 /** The report as the text Copy report copies: its lines, and nothing else. */
 export function reportText(lines: readonly FixReportLine[]): string {
   return lines.map(({ name, value }) => `${name}: ${value}`).join('\n');
+}
+
+function bluetooth({ bluetoothOn, noOtherTab }: FixFacts): string {
+  return `${bluetoothOn ? 'On' : 'Off'}${noOtherTab ? ', and no other tab has the bike' : ''}`;
 }
 
 function light(answer: FixLightAnswer | null): string {

@@ -24,6 +24,12 @@
             @case ('no-power') {
               <wz-fix-cards [cards]="power" />
             }
+            @case ('tab') {
+              <wz-fix-panel
+                title="Use the bike in this tab instead"
+                body="The other tab lets go of the bike. If a ride is on there, it pauses."
+              />
+            }
             @case ('free') {
               <wz-fix-cards [cards]="holders" />
             }

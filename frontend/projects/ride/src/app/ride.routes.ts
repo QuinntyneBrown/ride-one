@@ -5,8 +5,16 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import type { Routes } from '@angular/router';
-import { ANNOUNCER, DISPLAY_PREFERENCES, FINISHED_RIDES, FULLSCREEN, RIDE_RECORD } from '@telo/api';
 import {
+  ANNOUNCER,
+  BIKE_TABS,
+  DISPLAY_PREFERENCES,
+  FINISHED_RIDES,
+  FULLSCREEN,
+  RIDE_RECORD,
+} from '@telo/api';
+import {
+  BroadcastBikeTabs,
   BrowserDisplayPreferences,
   BrowserFullscreen,
   LiveRegionAnnouncer,
@@ -29,6 +37,9 @@ const routes = (diagnostics: (Provider | EnvironmentProviders)[]): Routes => [
     path: '',
     providers: [
       provideBikeConnection(),
+      // Every open tab answers another that looks for the bike, from its first screen on (L2-189 AC4).
+      { provide: BIKE_TABS, useClass: BroadcastBikeTabs },
+      provideEnvironmentInitializer(() => void inject(BIKE_TABS)),
       // The record of finished rides, kept on the device (L2-168), which also says whether the rider has finished one:
       // the app opens by it (L2-167).
       { provide: RIDE_RECORD, useClass: RideRecordStore },

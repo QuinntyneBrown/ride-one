@@ -284,6 +284,18 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 41.6 · Another tab has the bike (2026-12-27)
+
+- **Applied from earlier.** Two pages of one browser context stand for two tabs, so the whole exchange is tested end to end, a ride's pause included.
+- **What slowed it down.** A page made in a context whose clock is paused is paused too: a spec with two pages resumes the clock before the second one opens.
+- **New lessons.** A tab that waits for its bike to advertise takes it the moment another lets go. When something is handed over, every waiter has to stand down, not only the holder.
+
+### 41.4 and 41.5 · Check this device, and how fixing ends (2026-12-27)
+
+- **Applied from earlier.** The stylesheet script of 41.2 saved time: four more blocks in one pass.
+- **What slowed it down.** Prettier had folded an import that an edit script looked for. Three open steps did not fit 1280 × 600; the mock had drawn two.
+- **New lessons.** Draw the fullest case of a state, not the usual one. A list of steps tried says more simply what a list of steps skipped says: a step behind the rider that is not in it was not tried. A browser names its own error for a device with none of the services asked for (`NotFoundError` from `getPrimaryServices()`), so test for both that and an empty list.
+
 ### 41.1 to 41.3 · Give up on a silent bike, free it, restart it (2026-12-27)
 
 - **Applied from earlier.** L49 saved time: every commit was a command of its own.

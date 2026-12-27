@@ -82,3 +82,14 @@
     --diagnostic-mark-lift: var(--space-36);
   }
 }
+
+// Fix Connection: above the buttons pinned to its foot, stacked on a phone and in one row from sm.
+:host(.diagnostic-mark--on-fix-connection) {
+  --diagnostic-mark-lift: var(--space-40);
+}
+
+@media (min-width: 40rem) {
+  :host(.diagnostic-mark--on-fix-connection) {
+    --diagnostic-mark-lift: var(--space-24);
+  }
+}

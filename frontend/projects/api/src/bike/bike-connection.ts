@@ -61,6 +61,13 @@ export interface BikeConnection {
    * drops and comes back afterwards is sent no resistance command (L2-093 AC3).
    */
   forgetTarget(): void;
+  /** Whether this page has the bike or is after it: connected, connecting, or trying a dropped one again. */
+  holds(): boolean;
+  /**
+   * Lets go of the bike for another tab of this browser (L2-189 AC5): the link and the retries stop, and `ble` reads
+   * `disconnected`, as for a bike that was lost, so a ride waits. `reconnectNow()` tries for the bike again.
+   */
+  release(): void;
   /** Drops the link and stops the notifications. */
   disconnect(): void;
 }

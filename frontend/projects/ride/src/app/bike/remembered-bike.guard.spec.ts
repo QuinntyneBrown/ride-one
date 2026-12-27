@@ -33,6 +33,7 @@ describe('rememberedBikeGuard', () => {
         {
           provide: BIKE_CONNECTION,
           useValue: {
+            ble: () => 'idle',
             // Never settles: the guard must not wait for the bike.
             reconnectRemembered: (bike: RememberedBikeRecord) => {
               reconnected.push(bike);
@@ -70,9 +71,16 @@ describe('rememberedBikeGuard', () => {
   });
 
   it.each([
-    { name: 'the remembered bike', now: BIKE.id, reached: true, saved: [BIKE] },
-    { name: 'another the rider paired meanwhile', now: 'other', reached: true, saved: [] },
-    { name: 'nothing', now: BIKE.id, reached: false, saved: [] },
+    { name: 'the remembered bike', ble: 'idle', now: BIKE.id, reached: true, saved: [BIKE] },
+    {
+      name: 'another the rider paired meanwhile',
+      ble: 'idle',
+      now: 'other',
+      reached: true,
+      saved: [],
+    },
+    { name: 'nothing', ble: 'idle', now: BIKE.id, reached: false, saved: [] },
+    { name: 'the bike all along', ble: 'connected', now: BIKE.id, reached: true, saved: [] },
   ])('connected to $name, it notes the time for that bike alone (L2-015 AC4)', async (row) => {
     const saved: RememberedBikeRecord[] = [];
     TestBed.configureTestingModule({
@@ -88,7 +96,11 @@ describe('rememberedBikeGuard', () => {
         { provide: FINISHED_RIDES, useValue: { any: () => false } },
         {
           provide: BIKE_CONNECTION,
-          useValue: { bike: () => ({ id: row.now }), reconnectRemembered: async () => row.reached },
+          useValue: {
+            ble: () => row.ble,
+            bike: () => ({ id: row.now }),
+            reconnectRemembered: async () => row.reached,
+          },
         },
       ],
     });

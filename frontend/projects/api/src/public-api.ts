@@ -1,4 +1,5 @@
 export type { BikeStatusTone, BikeStatusView, BleState } from './bike/bike-status';
+export { BIKE_TABS, type BikeHolder, type BikeTabs } from './bike/bike-tabs';
 export { BikeConnectionError, type BikeConnectionErrorCode } from './bike/bike-connection-error';
 export {
   BIKE_CONNECTION,

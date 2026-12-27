@@ -67,9 +67,19 @@ export class SimulatedBikeConnection implements BikeConnection, OnDestroy {
     return true;
   }
 
-  /** The simulated bike never drops, so there is nothing to retry. */
+  /** The simulated bike never drops; only one let go of for another tab is there to connect again. */
   reconnectNow(): void {
-    return;
+    if (this.link() === 'disconnected') void this.connect();
+  }
+
+  holds(): boolean {
+    return this.link() === 'connected';
+  }
+
+  release(): void {
+    if (!this.holds()) return;
+    this.disconnect();
+    this.link.set('disconnected');
   }
 
   async setResistance(level: number): Promise<number> {

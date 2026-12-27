@@ -10,6 +10,12 @@ export class DeviceReconnector {
   private attempt: (() => Promise<boolean>) | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private trying = false;
+  private held = false;
+
+  /** Whether a device is being tried again: an attempt is under way, or waiting its turn. */
+  get active(): boolean {
+    return this.attempt !== null && !this.held;
+  }
 
   start(attempt: () => Promise<boolean>): void {
     this.stop();
@@ -17,15 +23,24 @@ export class DeviceReconnector {
     this.wait();
   }
 
+  /** Tries the device only when `retryNow()` asks, until another `start()`. */
+  hold(attempt: () => Promise<boolean>): void {
+    this.stop();
+    this.attempt = attempt;
+    this.held = true;
+  }
+
   retryNow(): void {
     if (!this.attempt || this.trying) return;
     clearTimeout(this.timer);
+    this.held = false;
     void this.run();
   }
 
   stop(): void {
     clearTimeout(this.timer);
     this.attempt = null;
+    this.held = false;
   }
 
   private wait(): void {
