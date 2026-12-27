@@ -29,6 +29,7 @@ line first.
 | [Check bike and browser support](bike/check-bike-and-browser-support/README.md) | `L2-007` `L2-008` `L2-009` `L2-010` |
 | [Connect a bike](bike/connect-a-bike/README.md) | `L2-011` `L2-012` `L2-013` `L2-014` `L2-018` |
 | [Keep the bike connected](bike/keep-the-bike-connected/README.md) | `L2-015` `L2-016` `L2-017` `L2-019` |
+| [Fix a connection](bike/fix-a-connection/README.md) | `L2-187` `L2-188` `L2-189` `L2-190` `L2-191` `L2-192` |
 | [Read bike telemetry](bike/read-bike-telemetry/README.md) | `L2-020` `L2-021` `L2-023` |
 | [Control resistance](bike/control-resistance/README.md) | `L2-025` `L2-026` `L2-027` `L2-028` |
 | [Ride a simulated bike](bike/ride-a-simulated-bike/README.md) | `L2-024` |

@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Fix a connection
+
+Person(rider, "Rider", "Stands beside the bike")
+System_Boundary(telo, "Telo Ride 1") {
+  Container(app, "Ride app, this tab", "Angular, Chrome or Edge", "Fix Connection at /connect/fix")
+  Container(tab, "Ride app, another tab", "Angular, same browser", "May have the bike, or be retrying it")
+  ContainerDb(storage, "Browser storage", "localStorage", "The remembered bike and when it last connected")
+}
+System_Ext(bike, "Smart bike", "Echelon or FTMS")
+
+Rel(rider, app, "Works through the steps in")
+Rel(app, tab, "Asks who has the bike, asks it to let go", "BroadcastChannel")
+Rel(app, storage, "Reads and writes", "localStorage")
+Rel(app, bike, "Connects to", "Web Bluetooth")
+Rel(tab, bike, "Lets go of", "Web Bluetooth")
+@enduml

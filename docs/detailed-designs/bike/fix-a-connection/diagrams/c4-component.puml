@@ -1,0 +1,39 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Fix a connection
+
+Person(rider, "Rider", "Stands beside the bike")
+System_Ext(bike, "Smart bike", "Echelon or FTMS")
+
+Container_Boundary(ride, "Ride app — ride application") {
+  Component(guard, "fixConnectionGuard", "Route guard", "Sends a blocked browser to Connect Bike")
+  Component(page, "FixConnectionPage", "Angular component", "The screen; moves the focus")
+  Component(store, "FixConnectionStore", "Store", "The walk, Back, and the search")
+  Component(walk, "fix-walk", "Pure functions", "Views, steps and what follows each")
+  Component(rest, "BikeRest", "Service", "The minute without power")
+  Component(report, "fix-report", "Pure functions", "What we checked")
+}
+Container_Boundary(components, "Ride app — components library") {
+  Component(view, "wz-fix-*", "Presentation components", "Steps, cards, panel, wait, ends and actions")
+}
+Container_Boundary(domain, "Ride app — domain library") {
+  Component(conn, "WebBluetoothBikeConnection", "BIKE_CONNECTION", "requestBike(), connect(), release()")
+  Component(tabs, "BroadcastBikeTabs", "BIKE_TABS", "holder(), takeOver()")
+  Component(support, "WebBluetoothSupport", "BLUETOOTH_SUPPORT", "Bluetooth on, browser able")
+  Component(remembered, "RememberedBikeStore", "REMEMBERED_BIKE", "The bike and when it last connected")
+}
+
+Rel(rider, page, "Answers, ticks and searches on")
+Rel(guard, support, "Reads once")
+Rel(page, store, "Reads from and calls")
+Rel(page, view, "Renders")
+Rel(store, walk, "Moves through")
+Rel(store, rest, "Starts and releases")
+Rel(store, report, "Makes the report with")
+Rel(store, conn, "Searches and connects through")
+Rel(store, tabs, "Asks")
+Rel(store, remembered, "Reads and saves")
+Rel(tabs, conn, "Reads ble; release()")
+Rel(conn, bike, "Links to", "Web Bluetooth")
+@enduml

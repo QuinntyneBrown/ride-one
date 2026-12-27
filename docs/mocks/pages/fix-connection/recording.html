@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fix Connection · recording — Telo Ride 1 mocks</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="fix-connection">
+<meta name="mock:state" content="recording">
+<meta name="mock:requirements" content="L2-178 L2-188">
+<meta name="description" content="Step 2 with the diagnostic recording on (/connect/fix?diagnose): the recording mark stands above the buttons at the foot.">
+<link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../design-system/assets/components.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app fix">
+  <header class="fix__header">
+    <span class="lockup" role="img" aria-label="Telo Ride 1"><svg class="logo-mark" width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path class="logo-mark__ring" d="M37.79 21.57 A14 14 0 1 1 26.43 10.21"/><path class="logo-mark__crank" d="M24 24 L38 10"/><circle class="logo-mark__hub" cx="24" cy="24" r="4.6"/></svg><span class="wordmark">TELO<span class="wordmark__product">Ride 1</span></span></span>
+    <button class="icon-btn" type="button" aria-label="Full screen"><svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  </header>
+
+  <main id="main" class="fix__scroll">
+    <div class="fix__body">
+      <div>
+      <a class="btn btn--quiet fix__back" href="default.html"><svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</a>
+      <div class="fix-steps">
+        <div class="fix-steps__bars" aria-hidden="true"><span class="fix-steps__bar fix-steps__bar--reached"></span><span class="fix-steps__bar fix-steps__bar--reached"></span><span class="fix-steps__bar"></span><span class="fix-steps__bar"></span></div>
+        <p class="fix-steps__count">Step 2 of 4</p>
+        <ol class="fix-steps__list" aria-label="Steps">
+          <li class="fix-steps__step fix-steps__step--past"><span class="fix-steps__mark"><svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Check the light<span class="visually-hidden">, done</span></span></li>
+          <li class="fix-steps__step" aria-current="step"><span class="fix-steps__mark">2</span><span>Free the bike</span></li>
+          <li class="fix-steps__step"><span class="fix-steps__mark">3</span><span>Restart the bike</span></li>
+          <li class="fix-steps__step"><span class="fix-steps__mark">4</span><span>Check this device</span></li>
+        </ol>
+      </div>
+      </div>
+      <div class="fix-step">
+      <h1 class="fix-step__title">Most likely, another device has your bike</h1>
+      <p class="fix-step__lead">A steady light usually means something is connected. While it is, the bike is in no other list.</p>
+      <ul class="fix-cards">
+        <li class="fix-cards__item"><label class="fix-card"><input class="visually-hidden" type="checkbox"><span class="fix-card__box" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="fix-card__name">Close the Echelon app</span><span class="fix-card__how">Fully, on every phone and tablet that has it.</span></span></label></li>
+        <li class="fix-cards__item"><label class="fix-card"><input class="visually-hidden" type="checkbox"><span class="fix-card__box" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="fix-card__name">Close Telo Ride 1 on other devices</span><span class="fix-card__how">An open tab takes the bike back by itself.</span></span></label></li>
+        <li class="fix-cards__item"><label class="fix-card"><input class="visually-hidden" type="checkbox"><span class="fix-card__box" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="fix-card__name">Close other riding apps</span><span class="fix-card__how">Zwift, QZ or anything else that has used the bike.</span></span></label></li>
+        <li class="fix-cards__item"><label class="fix-card"><input class="visually-hidden" type="checkbox"><span class="fix-card__box" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="fix-card__name">Forget the bike in Bluetooth settings</span><span class="fix-card__how">On any phone, tablet or laptop that lists it.</span></span></label></li>
+      </ul>
+      <p class="fix-step__tip"><strong>Quickest:</strong> turn Bluetooth off on every other device nearby.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="fix-actions">
+    <div class="fix-actions__row"><a class="btn btn--quiet btn--xl fix-actions__quiet" href="restart.html">Skip this step</a><a class="btn btn--primary btn--xl fix-actions__main" href="found.html">Look for my bike</a></div>
+  </footer>
+  <button class="diagnostic-mark diagnostic-mark--on-fix-connection" type="button" aria-haspopup="dialog"><span class="diagnostic-mark__dot" aria-hidden="true"></span><span class="diagnostic-mark__label">Recording</span></button>
+</div>
+
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
+  <span class="mock-bar__screen">Fix Connection</span>
+  <ul class="mock-bar__states">
+    <li><a href="default.html">default</a></li>
+    <li><a href="no-power.html">no-power</a></li>
+    <li><a href="held.html">held</a></li>
+    <li><a href="held-unsure.html">held-unsure</a></li>
+    <li><a href="held-looked.html">held-looked</a></li>
+    <li><a href="held-pairing.html">held-pairing</a></li>
+    <li><a href="held-no-answer.html">held-no-answer</a></li>
+    <li><a href="bluetooth-off.html">bluetooth-off</a></li>
+    <li><a href="recording.html" aria-current="page">recording</a></li>
+    <li><a href="held-by-tab.html">held-by-tab</a></li>
+    <li><a href="restart.html">restart</a></li>
+    <li><a href="restart-waiting.html">restart-waiting</a></li>
+    <li><a href="restart-ready.html">restart-ready</a></li>
+    <li><a href="this-device.html">this-device</a></li>
+    <li><a href="show-all.html">show-all</a></li>
+    <li><a href="show-all-looked.html">show-all-looked</a></li>
+    <li><a href="not-a-bike.html">not-a-bike</a></li>
+    <li><a href="found.html">found</a></li>
+    <li><a href="still-missing.html">still-missing</a></li>
+    <li><a href="still-missing-open.html">still-missing-open</a></li>
+    <li><a href="still-off.html">still-off</a></li>
+    <li><a href="report-copied.html">report-copied</a></li>
+  </ul>
+  <button type="button" data-theme-toggle aria-pressed="true">☀ Light</button>
+  <button type="button" data-chrome-toggle aria-label="Hide mock chrome">×</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>
