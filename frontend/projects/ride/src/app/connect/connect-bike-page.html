@@ -28,6 +28,12 @@
           [href]="why.way === 'secure' ? support.secureUrl() : null"
           (retry)="why.way === 'pair' ? store.pair() : support.recheck()"
         />
+      } @else if (stuck(); as why) {
+        <wz-connect-stuck [title]="why.title" [body]="why.body">
+          <button wz-button variant="primary" size="xl" type="button" (click)="store.retry()">
+            Try again
+          </button>
+        </wz-connect-stuck>
       } @else {
         <div class="connect__pair">
           <wz-connect-device

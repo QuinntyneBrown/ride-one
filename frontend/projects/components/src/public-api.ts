@@ -2,6 +2,7 @@ export { FullscreenToggle } from './fullscreen-toggle/fullscreen-toggle';
 export { ConnectWorks } from './connect-works/connect-works';
 export { ConnectDevice, type ConnectDeviceState } from './connect-device/connect-device';
 export { ConnectBlocker, type ConnectBlockerIcon } from './connect-blocker/connect-blocker';
+export { ConnectStuck } from './connect-stuck/connect-stuck';
 export { BrowserNotice, type BrowserNoticeIcon } from './browser-notice/browser-notice';
 export { Button, type ButtonSize, type ButtonVariant } from './button/button';
 export { Lockup, type LockupSize } from './lockup/lockup';

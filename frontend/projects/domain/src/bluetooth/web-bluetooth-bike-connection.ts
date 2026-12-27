@@ -30,6 +30,9 @@ const FTMS = 0x1826;
 /** Echelon's bikes advertise a name that begins with this ("ECH-EX5S-141844", "ECHEX-3-141844"). */
 const ECHELON_NAME_PREFIX = 'ECH';
 
+/** How long a bike has to connect and send its first notification before an attempt is given up (L2-187 AC3). */
+export const ANSWER_MS = 15_000;
+
 /**
  * The link to a real bike over Web Bluetooth, the only code that touches `navigator.bluetooth` (AGENTS.md). It opens
  * the chooser filtered to the Echelon service and FTMS (L2-012), connects through the link the device's services
@@ -47,6 +50,8 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
   private device: BluetoothDevice | null = null;
   private watched: BluetoothDevice | null = null;
   private link: BikeLink | null = null;
+  /** The attempt under way, from `gatt.connect()` to the first notification; aborting it ends it (L2-187 AC3). */
+  private attempting: AbortController | null = null;
   /** The wait for the remembered bike to advertise: what ends it, and what it resolves to (L2-015 AC1). */
   private advertising: {
     readonly abort: AbortController;
@@ -118,6 +123,8 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     if (!this.device?.gatt) throw new BikeConnectionError('failed', 'No bike was chosen');
     // A bike the rider picks in the chooser ends the wait for the remembered one.
     this.stopWaiting();
+    // So does it end the retries of a dropped one, which would otherwise open a second link to it.
+    this.reconnector.stop();
     this.watch(this.device);
     this.setBle('connecting');
     try {
@@ -126,7 +133,7 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
       link.connected();
     } catch (error) {
       this.report(error);
-      this.closeLink();
+      this.unwatch();
       this.setBle('idle');
       throw error;
     }
@@ -137,11 +144,47 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     if (this.linkState() === 'disconnected') this.reconnector.retryNow();
   }
 
-  /** One attempt: GATT, the link, its initialisation, and the first notification after it. */
+  /**
+   * One attempt, given up when the bike has not connected and sent its first notification in 15 seconds. However it
+   * fails, the browser lets go of the bike too, so this page never holds a bike it is not using (L2-187 AC3, AC4).
+   */
   private async open(gatt: BluetoothRemoteGATTServer): Promise<BikeLink> {
+    const attempt = new AbortController();
+    this.attempting = attempt;
+    const timer = setTimeout(
+      () =>
+        attempt.abort(
+          new BikeConnectionError('no-answer', `The bike sent nothing for ${ANSWER_MS / 1000} s`),
+        ),
+      ANSWER_MS,
+    );
+    const givenUp = new Promise<never>((_, reject) =>
+      attempt.signal.addEventListener('abort', () => reject(attempt.signal.reason), { once: true }),
+    );
+    try {
+      return await Promise.race([this.reach(gatt, attempt.signal), givenUp]);
+    } catch (error) {
+      attempt.abort(error);
+      this.closeLink();
+      gatt.disconnect();
+      throw error;
+    } finally {
+      clearTimeout(timer);
+      if (this.attempting === attempt) this.attempting = null;
+    }
+  }
+
+  /**
+   * GATT, the link, its initialisation, and the first notification after it. The browser cannot cancel what it was
+   * asked, so an attempt given up meanwhile stops at the next answer and leaves nothing open.
+   */
+  private async reach(gatt: BluetoothRemoteGATTServer, signal: AbortSignal): Promise<BikeLink> {
     const server = await gatt.connect();
+    if (signal.aborted && !this.attempting && !this.link) gatt.disconnect();
+    signal.throwIfAborted();
     const services = await server.getPrimaryServices();
     if (this.tap) await this.describe(services, this.tap);
+    signal.throwIfAborted();
     const echelon = services.find((service) => service.uuid === EchelonProtocol.service);
     const ftms = services.find((service) => service.uuid === FtmsProtocol.service);
     const service = echelon ?? ftms;
@@ -159,11 +202,18 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     const kind: BikeKind = echelon ? 'echelon' : 'ftms';
     const bike = this.chosen();
     if (bike && bike.kind !== kind) this.choose({ ...bike, kind });
-    await link.open(service);
-    this.link = link;
-    await link.initialise();
-    await firstValueFrom(this.frames);
-    return link;
+    try {
+      await link.open(service);
+      signal.throwIfAborted();
+      this.link = link;
+      await link.initialise();
+      await firstValueFrom(this.frames);
+      signal.throwIfAborted();
+      return link;
+    } catch (error) {
+      link.close();
+      throw error;
+    }
   }
 
   /**
@@ -197,16 +247,20 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
     } catch (error) {
       this.report(error);
       this.tap?.event('reconnect-failed');
-      this.closeLink();
       return false;
     }
   }
 
   private watch(device: BluetoothDevice): void {
     if (this.watched === device) return;
-    this.watched?.removeEventListener('gattserverdisconnected', this.onDisconnected);
+    this.unwatch();
     device.addEventListener('gattserverdisconnected', this.onDisconnected);
     this.watched = device;
+  }
+
+  private unwatch(): void {
+    this.watched?.removeEventListener('gattserverdisconnected', this.onDisconnected);
+    this.watched = null;
   }
 
   private closeLink(): void {
@@ -306,6 +360,7 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
   disconnect(): void {
     this.stopWaiting();
     this.reconnector.stop();
+    this.attempting?.abort(new BikeConnectionError('failed', 'The app ended the attempt'));
     this.closeLink();
     this.setBle('idle');
     this.device?.gatt?.disconnect();
@@ -371,7 +426,7 @@ export class WebBluetoothBikeConnection implements BikeConnection, OnDestroy {
 
   ngOnDestroy(): void {
     this.disconnect();
-    this.watched?.removeEventListener('gattserverdisconnected', this.onDisconnected);
+    this.unwatch();
     this.received.complete();
   }
 

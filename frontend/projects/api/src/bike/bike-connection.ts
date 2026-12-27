@@ -31,7 +31,8 @@ export interface BikeConnection {
   requestBike(): Promise<BikeInfo | null>;
   /**
    * Connects to the bike `requestBike` resolved, initialises it, and resolves once its first notification has
-   * arrived (L2-013 AC4).
+   * arrived (L2-013 AC4). Rejects with `no-answer` after 15 seconds without one, and whatever ends the attempt, the
+   * bike is let go of (L2-187 AC3, AC4). Call it again to try the same bike without the chooser.
    */
   connect(): Promise<void>;
   /**

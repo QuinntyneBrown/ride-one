@@ -8,7 +8,7 @@ import { TICKER } from '@telo/api';
 import { Subject } from 'rxjs';
 import { EchelonProtocol, toHex } from '../protocol/echelon-protocol';
 import { RETRY_MS } from './device-reconnector';
-import { WebBluetoothBikeConnection } from './web-bluetooth-bike-connection';
+import { ANSWER_MS, WebBluetoothBikeConnection } from './web-bluetooth-bike-connection';
 
 const FRAME = [0xf0, 0xd1, 0x09, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x50, 0x00, 0x1f];
 const INIT = ['F0 A1 00 91', 'F0 A3 00 93', 'F0 B0 01 01 A2'];
@@ -47,6 +47,7 @@ function fakeEchelon(name = 'ECH-EX5S-141844') {
   });
   return {
     writes,
+    server,
     bluetooth: { requestDevice: async () => device },
     frame() {
       notify.value = new DataView(Uint8Array.from(FRAME).buffer);
@@ -214,4 +215,133 @@ describe('WebBluetoothBikeConnection, the kind of a bike', () => {
       connection.ngOnDestroy();
     },
   );
+});
+
+// Traces to: L2-187 AC3, AC4
+// Description: an attempt that ends without a connected bike, whatever ended it, lets go of the bike in the browser
+// too, and a bike that stays silent ends it after 15 seconds, on a first pairing and on a retry alike.
+describe('WebBluetoothBikeConnection, a bike that does not answer', () => {
+  let bike: ReturnType<typeof fakeEchelon>;
+  let connection: WebBluetoothBikeConnection;
+
+  beforeEach(async () => {
+    vi.useFakeTimers();
+    bike = fakeEchelon();
+    Object.defineProperty(navigator, 'bluetooth', { value: bike.bluetooth, configurable: true });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    TestBed.configureTestingModule({
+      providers: [
+        WebBluetoothBikeConnection,
+        { provide: TICKER, useValue: { seconds: new Subject<number>() } },
+      ],
+    });
+    connection = TestBed.inject(WebBluetoothBikeConnection);
+    await connection.requestBike();
+  });
+
+  afterEach(() => {
+    connection.ngOnDestroy();
+    Reflect.deleteProperty(navigator, 'bluetooth');
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  /** Connects and gives how it ended: `connected`, or the refusal's code. */
+  const outcome = () =>
+    connection.connect().then(
+      () => 'connected',
+      (error: { code?: string }) => error.code ?? String(error),
+    );
+
+  it('gives up on a silent bike after 15 seconds and disconnects it', async () => {
+    const ended = outcome();
+    await vi.advanceTimersByTimeAsync(ANSWER_MS - 1);
+    expect(connection.ble()).toBe('connecting');
+    expect(bike.server.connected).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(await ended).toBe('no-answer');
+    expect(connection.ble()).toBe('idle');
+    expect(bike.server.connected).toBe(false);
+  });
+
+  it('gives up on a GATT connection that never settles', async () => {
+    bike.server.connect = () => new Promise(() => undefined);
+    const ended = outcome();
+
+    await vi.advanceTimersByTimeAsync(ANSWER_MS);
+
+    expect(await ended).toBe('no-answer');
+  });
+
+  it('writes nothing more and stays idle when a given-up connection settles late', async () => {
+    let settle = (): void => undefined;
+    const connect = bike.server.connect;
+    bike.server.connect = () =>
+      new Promise((resolve) => (settle = () => void connect().then(resolve)));
+    const ended = outcome();
+    await vi.advanceTimersByTimeAsync(ANSWER_MS);
+    await ended;
+
+    settle();
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(bike.writes).toEqual([]);
+    expect(connection.ble()).toBe('idle');
+    expect(bike.server.connected).toBe(false);
+  });
+
+  it('disconnects a bike whose attempt failed part way', async () => {
+    bike.server.getPrimaryServices = async () => [];
+
+    expect(await outcome()).toBe('failed');
+    expect(bike.server.connected).toBe(false);
+  });
+
+  it('lets go of a silent bike on a retry too, and goes on retrying', async () => {
+    const ended = outcome();
+    await vi.advanceTimersByTimeAsync(700);
+    bike.frame();
+    await ended;
+    bike.drop();
+    await vi.advanceTimersByTimeAsync(RETRY_MS + ANSWER_MS);
+    expect(bike.server.connected).toBe(false);
+    expect(connection.ble()).toBe('disconnected');
+
+    await vi.advanceTimersByTimeAsync(RETRY_MS + 700);
+    bike.frame();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(connection.ble()).toBe('connected');
+  });
+
+  it('stops retrying the dropped bike once the rider connects one', async () => {
+    const first = outcome();
+    await vi.advanceTimersByTimeAsync(700);
+    bike.frame();
+    await first;
+    bike.drop();
+    const again = outcome();
+    await vi.advanceTimersByTimeAsync(700);
+    bike.frame();
+    expect(await again).toBe('connected');
+    bike.writes.length = 0;
+
+    await vi.advanceTimersByTimeAsync(RETRY_MS * 2);
+
+    expect(bike.writes).toEqual([]);
+  });
+
+  it('connects on a second try after a silent first', async () => {
+    const first = outcome();
+    await vi.advanceTimersByTimeAsync(ANSWER_MS);
+    await first;
+
+    const second = outcome();
+    await vi.advanceTimersByTimeAsync(700);
+    bike.frame();
+
+    expect(await second).toBe('connected');
+  });
 });
