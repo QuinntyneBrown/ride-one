@@ -1,0 +1,9 @@
+<div class="fix-wait" role="timer" [attr.aria-label]="left() + ' seconds left'">
+  <p class="fix-wait__left">
+    <span class="fix-wait__number">{{ left() }}</span>
+    seconds left
+  </p>
+  <div class="fix-wait__bar">
+    <span class="fix-wait__fill"></span>
+  </div>
+</div>

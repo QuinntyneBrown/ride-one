@@ -33,8 +33,8 @@ Neighbouring features own the adjacent concerns. The chooser with filters, the c
 
 **State in the `ride` application** (`ride/src/app/connect/fix/`)
 
-- **`fix-walk.ts`** holds the walk as pure functions over one immutable `FixWalk`: the view, the light, the steps tried and not tried, whether the rider came back from the end, and the outcome. `answer()`, `advance()`, `skip()` and `reopen()` each return the next walk. The table of views and their successors is there and nowhere else.
-- **`FixConnectionStore`** is provided by the page, so everything goes when the rider leaves (`L2-192` AC7). It keeps the walk and the walks before it, which **Back** restores one at a time. `look()` runs only from a click. It calls `requestBike()` first, before any `await`, because the chooser needs the press. A bike that connects by itself, because it was remembered and began to advertise, ends the walk the same way.
+- **`fix-walk.ts`** holds the walk as pure functions over one immutable `FixWalk`: the view, the light, the steps tried, whether the rider came back from the end, and the outcome. `answer()`, `show()`, `next()`, `searched()` and `reopen()` are its moves. **`fix-words.ts`** holds each view's words, the steps' marks and the foot's buttons. The table of views and their successors is there and nowhere else.
+- **`FixConnectionStore`** is provided by the page, so everything goes when the rider leaves (`L2-192` AC7). It keeps the walk and the walks before it, which **Back** restores one at a time. `look()` runs only from a click. It asks the browser whether Bluetooth is on, which takes an instant, and then opens the chooser, well inside the seconds for which the press counts. A bike that connects by itself, because it was remembered and began to advertise, ends the walk the same way.
 - **`BikeRest`** counts the minute without power from `MONOTONIC_TIME`. It wakes on each whole second and when a hidden tab shows again, and reads the time rather than counting wake-ups. It announces 30 and 10 seconds through `ANNOUNCER`; the view after it is announced by its heading taking the focus.
 - **`fix-report.ts`** makes the lines of "What we checked" and their text. A bike whose name is not a model's reads "An Echelon bike" or "Another smart bike", because an advertised name can hold a serial number (`L2-192` AC5).
 - **`fixConnectionGuard`** reads `BLUETOOTH_SUPPORT` once when the address opens and sends a blocked browser or one with Bluetooth off to Connect Bike (`L2-188` AC14). It does not watch afterwards, because step 4 asks the rider to switch Bluetooth off and on. A search with Bluetooth off says so in the foot.
@@ -60,7 +60,7 @@ Neighbouring features own the adjacent concerns. The chooser with filters, the c
 | `found` | | Go to the class | |
 | `still-missing`, `still-off` | | Start over | |
 
-After a search without a bike, the main button is the next step ("It was not there" in `show-all`) and the quiet one looks again. A step is "Not tried" when it was skipped or passed over by a blinking light, and is no longer once the rider searches from it. Skipping the search in `ready` leaves step 3 tried, because the bike was restarted. A step opened from the end returns to the end.
+After a search without a bike, the main button is the next step ("It was not there" in `show-all`) and the quiet one looks again. A step behind the rider reads "Not tried" until they have searched from it, or unplugged the bike. Skipping the search in `ready` leaves step 3 tried, because the bike was restarted. A step opened from the end returns to the end.
 
 **Acceptance tests**
 

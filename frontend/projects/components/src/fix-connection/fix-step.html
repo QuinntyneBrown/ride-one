@@ -1,0 +1,8 @@
+<h1 class="fix-step__title" tabindex="-1">{{ title() }}</h1>
+<p class="fix-step__lead">{{ lead() }}</p>
+<ng-content />
+@if (tip(); as tip) {
+  <p class="fix-step__tip">
+    <strong>{{ tip.strong }}</strong> {{ tip.text }}
+  </p>
+}

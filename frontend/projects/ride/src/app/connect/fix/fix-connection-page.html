@@ -1,0 +1,62 @@
+<div class="fix">
+  <header class="fix__header">
+    <wz-lockup />
+    <wz-fullscreen-button />
+  </header>
+  <main id="main" class="fix__scroll" tabindex="-1">
+    <div class="fix__body">
+      <div>
+        <button wz-button variant="quiet" type="button" class="fix__back" (click)="store.back()">
+          <svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+          </svg>
+          Back
+        </button>
+        <wz-fix-steps [steps]="steps()" />
+      </div>
+      @if (words(); as words) {
+        <wz-fix-step [title]="words.title" [lead]="words.lead" [tip]="words.tip">
+          @switch (view()) {
+            @case ('light') {
+              <wz-fix-cards [lights]="lights" (answered)="store.answer($event)" />
+            }
+            @case ('no-power') {
+              <wz-fix-cards [cards]="power" />
+            }
+            @case ('free') {
+              <wz-fix-cards [cards]="holders" />
+            }
+            @case ('restart') {
+              <wz-fix-cards [cards]="restart" [ordered]="true" />
+            }
+            @case ('waiting') {
+              <wz-fix-wait [left]="store.left() ?? 0" [of]="restSeconds" />
+            }
+            @case ('ready') {
+              <wz-fix-panel
+                light="blinking"
+                title="Wait for the light to blink"
+                body="Most bikes beep first. A blinking light means the bike is free."
+              />
+            }
+          }
+        </wz-fix-step>
+      } @else {
+        <wz-fix-found [bike]="bike()" />
+      }
+    </div>
+  </main>
+  @if (foot(); as foot) {
+    <wz-fix-actions
+      [status]="foot.status"
+      [mainLabel]="foot.main.label"
+      [quietLabel]="foot.quiet?.label ?? null"
+      [busy]="store.pairing()"
+      (main)="go(foot.main)"
+      (quiet)="foot.quiet && go(foot.quiet)"
+    />
+  } @else if (view() === 'found') {
+    <wz-fix-actions mainLabel="Go to the class" (main)="store.toTheClass()" />
+  }
+</div>

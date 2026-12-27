@@ -38,6 +38,11 @@ export class ConnectBikePage {
   readonly stuckTitle: Locator;
   readonly stuckBody: Locator;
   readonly tryAgain: Locator;
+  readonly lookAgain: Locator;
+  /** The ways into Fix Connection: at rest, after a chooser closed without a pick, and after a silent bike. */
+  readonly notInTheList: Locator;
+  readonly helpMeFindIt: Locator;
+  readonly fixTheConnection: Locator;
 
   constructor(private readonly page: Page) {
     this.header = page.locator('.connect__header');
@@ -67,6 +72,10 @@ export class ConnectBikePage {
     this.stuckTitle = page.locator('.connect-stuck__title');
     this.stuckBody = page.locator('.connect-stuck__body');
     this.tryAgain = this.stuck.getByRole('button', { name: 'Try again' });
+    this.lookAgain = this.stuck.getByRole('button', { name: 'Look again' });
+    this.notInTheList = page.getByRole('link', { name: 'Bike not in the list?' });
+    this.helpMeFindIt = this.stuck.getByRole('link', { name: 'Help me find it' });
+    this.fixTheConnection = this.stuck.getByRole('link', { name: 'Fix the connection' });
   }
 
   /**

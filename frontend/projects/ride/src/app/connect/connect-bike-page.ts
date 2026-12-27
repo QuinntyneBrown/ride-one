@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BLUETOOTH_SUPPORT } from '@telo/api';
 import {
   Button,
@@ -32,6 +33,7 @@ const OFFERED = 'Echelon EX-5s';
     ConnectDevice,
     ConnectStuck,
     ConnectWorks,
+    RouterLink,
   ],
   templateUrl: './connect-bike-page.html',
   styleUrl: './connect-bike-page.scss',
@@ -67,6 +69,7 @@ export default class ConnectBikePage {
         return { label: 'Pairing…', busy: true, disabled: true };
       case 'paired':
         return { label: 'Paired', busy: false, disabled: true };
+      case 'not-picked':
       case 'no-answer':
       case 'failed':
         return { label: `Pair ${OFFERED}`, busy: false, disabled: false };

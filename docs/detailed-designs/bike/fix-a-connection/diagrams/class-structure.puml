@@ -13,9 +13,9 @@ title Class structure — Fix a connection
 
 interface FixWalk {
   +view: FixView
+  +step: number
   +light: FixLight | null
-  +tried: readonly FixStepNumber[]
-  +skipped: readonly FixStepNumber[]
+  +tried: readonly number[]
   +returning: boolean
   +outcome: FixOutcome | null
 }
@@ -26,7 +26,7 @@ class FixConnectionStore <<store>> {
   +answer(light: FixLight): void
   +look(): Promise<void>
   +next(): void
-  +skip(): void
+
   +back(): void
   +useItHere(): Promise<void>
   +startOver(): void

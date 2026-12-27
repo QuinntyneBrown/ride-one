@@ -14,6 +14,8 @@ export type ConnectView =
   | { readonly kind: 'searching' }
   | { readonly kind: 'pairing'; readonly bike: BikeInfo }
   | { readonly kind: 'paired'; readonly bike: BikeInfo }
+  /** The chooser closed with nothing picked (L2-187 AC2): not an error, but a rider who may need help. */
+  | { readonly kind: 'not-picked' }
   /** The picked bike did not connect; `silent` when 15 seconds passed, rather than an attempt that failed sooner. */
   | { readonly kind: 'no-answer'; readonly bike: BikeInfo; readonly silent: boolean }
   | { readonly kind: 'failed'; readonly reason: BikeConnectionErrorCode };
@@ -42,12 +44,12 @@ export class ConnectBikeStore {
 
   async pair(): Promise<void> {
     const kind = this.state().kind;
-    if (kind !== 'default' && kind !== 'failed') return;
+    if (kind !== 'default' && kind !== 'not-picked' && kind !== 'failed') return;
     this.state.set({ kind: 'searching' });
     try {
       const bike = await this.connection.requestBike();
       if (!bike) {
-        this.state.set({ kind: 'default' });
+        this.state.set({ kind: 'not-picked' });
         return;
       }
       await this.reach(bike);

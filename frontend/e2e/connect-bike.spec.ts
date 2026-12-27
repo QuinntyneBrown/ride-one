@@ -63,7 +63,7 @@ test.describe('Connect Bike', () => {
         'Beta',
       ]);
       // The header is above the content, not part of it, and the content is the title, the lead, the card, the
-      // button and the list: no hint and no other words.
+      // button, the way into Fix Connection and the list: no other words.
       expect(await connect.headerInMain()).toBe(false);
       await expect(connect.content).toHaveText(
         [
@@ -71,6 +71,7 @@ test.describe('Connect Bike', () => {
           LEAD,
           'Echelon EX-5s',
           'Pair Echelon EX-5s',
+          'Bike not in the list?',
           'Works with',
           'Echelon EX-5s',
           'Full control',
@@ -162,7 +163,7 @@ test.describe('Connect Bike', () => {
     await expect(connect.deviceIdentifier).toHaveText('EX5S-141844');
   });
 
-  test('the pair button opens the chooser from the keyboard, and a closed chooser returns to rest (L2-012 AC1, AC3)', async ({
+  test('the pair button opens the chooser from the keyboard, and a closed chooser offers help (L2-012 AC1, AC3)', async ({
     page,
     bluetooth,
   }) => {
@@ -177,10 +178,7 @@ test.describe('Connect Bike', () => {
 
     await bluetooth.closeChooser();
 
-    await expect(connect.pairButton).toHaveText('Pair Echelon EX-5s');
-    await expect(connect.pairButton).toBeEnabled();
-    await expect(connect.deviceName).toHaveText('Echelon EX-5s');
-    await expect(connect.deviceIdentifier).toHaveCount(0);
+    await expect(connect.stuckTitle).toHaveText("Didn't see your bike?");
     await expect(connect.blocker).toHaveCount(0);
   });
 

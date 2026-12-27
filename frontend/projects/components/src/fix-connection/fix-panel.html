@@ -1,0 +1,7 @@
+<div class="fix-panel">
+  @if (light(); as look) {
+    <wz-fix-light class="fix-panel__light" [look]="look" [large]="true" />
+  }
+  <p class="fix-panel__title">{{ title() }}</p>
+  <p class="fix-panel__body">{{ body() }}</p>
+</div>

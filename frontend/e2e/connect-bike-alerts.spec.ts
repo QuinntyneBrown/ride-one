@@ -204,7 +204,7 @@ test.describe('Say why the bike cannot be reached', () => {
 
     await bluetooth.closeChooser();
 
-    await expect(connect.pairButton).toHaveText('Pair Echelon EX-5s');
+    await expect(connect.stuckTitle).toHaveText("Didn't see your bike?");
     await expect(connect.blocker).toHaveCount(0);
   });
 
@@ -234,7 +234,7 @@ test.describe('Say why the bike cannot be reached', () => {
 
     await expect.poll(() => bluetooth.requests()).toEqual([REQUEST, REQUEST]);
     await expect(connect.blocker).toHaveCount(0);
-    await expect(connect.pairButton).toHaveText('Pair Echelon EX-5s');
+    await expect(connect.stuckTitle).toHaveText("Didn't see your bike?");
   });
 
   for (const width of [390, 768, 1024, 1440]) {

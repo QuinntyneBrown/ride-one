@@ -1,0 +1,8 @@
+@if (look() === 'cant-tell') {
+  ?
+} @else {
+  @if (look() === 'blinking') {
+    <span class="fix-light__ring"></span>
+  }
+  <span class="fix-light__dot"></span>
+}

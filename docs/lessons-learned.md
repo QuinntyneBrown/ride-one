@@ -284,6 +284,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 41.1 to 41.3 · Give up on a silent bike, free it, restart it (2026-12-27)
+
+- **Applied from earlier.** L49 saved time: every commit was a command of its own.
+- **What slowed it down.** The container's Chromium is older than the one the repository's Playwright asks for, so no spec could start. The component styles were ported by hand at first; a script that split the design system's stylesheet by block gave the same rules in one pass.
+- **New lessons.** Where the pinned browser is missing, pass a Playwright config kept outside the repository with `executablePath`, and never edit the repository's. A card grid in a component of its own still fills the step's height when its host is `display: contents`. Under Playwright's clock time still runs between calls, so match a countdown to a second either way.
+
 ### Ibiza 1 · Drive-side chase and cadence (2026-12-13)
 
 - **Applied from earlier.** L218 saved time. With the clock paused the same stretch can be compared across builds.

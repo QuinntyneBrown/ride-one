@@ -54,6 +54,12 @@ const routes = (diagnostics: (Provider | EnvironmentProviders)[]): Routes => [
         title: 'Connect your bike · Telo Ride 1',
         loadComponent: () => import('./connect/connect-bike-page'),
       },
+      // Fix Connection, its second part, for a bike that will not connect (docs/mocks/pages/fix-connection/, ADR 0051).
+      {
+        path: 'connect/fix',
+        loadChildren: () =>
+          import('./connect/fix/fix-connection.routes').then((m) => m.fixConnectionRoutes),
+      },
       // Class Ride (docs/mocks/pages/class-ride/, L2-087). The start button on The Class opens it; opened without a
       // connected bike, in a blocked browser too, the address opens `/` instead and nothing is asked of the bike
       // (AC4, L2-010 AC2). No class has an address of its own (L2-080 AC4).
