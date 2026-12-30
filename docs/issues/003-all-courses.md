@@ -19,7 +19,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [012 — Col du Granit in Class and Laps](012-col-du-granit.md)
 - [x] [013 — Sella Ronda in Class and Laps](013-sella-ronda.md)
 - [x] [014 — Cinque Terre in Class and Laps](014-cinqueterre.md)
-- [ ] [015 — Haleakalā in Class and Laps](015-haleakala.md)
+- [x] [015 — Haleakalā in Class and Laps](015-haleakala.md)
 - [ ] [016 — Adelaide Hills in Class and Laps](016-adelaide-hills.md)
 - [ ] [017 — Aguascalientes Velodrome in Class and Laps](017-aguascalientes.md)
 - [ ] [018 — Algarve Cliffs in Class and Laps](018-algarve-cliffs.md)

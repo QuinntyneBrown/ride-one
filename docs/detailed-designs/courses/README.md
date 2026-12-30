@@ -31,3 +31,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Sella Ronda](../../mocks/pages/courses/sellaronda.html) · Over/Under Intervals on the Passo Sella · 28:00 · Hard
 
 - [Cinque Terre](../../mocks/pages/courses/cinqueterre.html) · 3 Mins On, 2 Mins Off · 40:00 · Hard
+
+- [Haleakalā](../../mocks/pages/courses/haleakala.html) · Maximum Intensity Hill Climb Efforts · 35:00 · Brutal

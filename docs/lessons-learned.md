@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.12 · Haleakalā
+
+The shared test checked the 35:00 boundary in both modes. Matching the 5 course files for haleakala against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.11 · Cinque Terre
 
 The shared test checked the 40:00 boundary in both modes. Matching the 2 course files for cinqueterre against Ride before release kept the scenery check independent of the clock test.
