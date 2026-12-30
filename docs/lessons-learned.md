@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.32 · Big Sur
+
+The shared test checked the 30:00 boundary in both modes. Matching the 2 course files for bigsur against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.31 · Bealach na Bà
 
 The shared test checked the 22:00 boundary in both modes. Matching the 2 course files for bealach against Ride before release kept the scenery check independent of the clock test.

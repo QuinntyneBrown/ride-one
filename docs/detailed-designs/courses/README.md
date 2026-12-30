@@ -71,3 +71,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Beach Road, Melbourne](../../mocks/pages/courses/beachroad.html) · Port Phillip Bay · 45:50 · Moderate
 
 - [Bealach na Bà](../../mocks/pages/courses/bealach.html) · Applecross pass · 22:00 · Hard
+
+- [Big Sur](../../mocks/pages/courses/bigsur.html) · Pacific Coast Highway · 30:00 · Moderate
