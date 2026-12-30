@@ -9,8 +9,7 @@
 ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
 
-Telo Ride 1, from the Telo family, is the focused edition of Telo Ride: **one class, nothing
-else.** It pairs with a smart bike at home over Bluetooth, plays the class video, or draws the
+Telo Ride 1, from the Telo family, is the focused edition of Telo Ride: **one class and unlimited Caribana Parade laps.** It pairs with a smart bike at home over Bluetooth, plays the class video, or draws the
 Ibiza Sunset Strip course to music if you choose it, and sets the bike's resistance for every
 interval while you pedal. Connect the bike, take the class, see your
 number, and come back to beat it.
@@ -46,7 +45,7 @@ Edge, and finishes a ride on the device without a network.
 
 ## The ride
 
-Four screens, in order:
+The ride follows these steps.
 
 1. **Connect Bike.** A new rider pairs the bike through the browser's chooser. Telo Ride 1
    remembers it and opens on The Class next time. Bluetooth turned off and an unsupported browser
@@ -57,6 +56,7 @@ Four screens, in order:
    button starts it, or says "Connect your bike" when no bike is connected. The header shows the
    connected bike and lets the rider change it. A returning rider also sees how many times they
    have ridden it, and their best and last output.
+   Choose **Laps** for Caribana Parade on Lake Shore Boulevard in Toronto. A lap is 15 minutes, 6.555 km and 151 m of climbing. The bike repeats the original 19 intervals at your chosen intensity. The checkered line starts another lap automatically. Use **Finish** at any time. The summary includes all your work, and only full laps count toward your best lap and lifetime laps.
 3. **Class Ride.** The video plays in sync, or the course is drawn as the rider rides, while the
    class's plan sets the target resistance; the rider just pedals. In Ibiza, *Beautiful Boom Bap*
    plays in the background. Power, cadence and the interval countdown sit under the video. It is always
@@ -67,8 +67,7 @@ Four screens, in order:
 
 ## What Telo Ride 1 leaves out
 
-Everything Telo Ride has beyond the one class: the class library, races, every map and world but
-Ibiza Sunset Strip, group classes and live races, XP, rider levels, stars and unlocks, sign-in, and the custom
+The class library, races, every map and world except Ibiza Sunset Strip and Caribana Parade, group classes and live races, XP, rider levels, stars and unlocks, sign-in, and the custom
 workout. There are no menus. One thing is not part of the rider's app at all: a diagnostic
 recording for a bike that misbehaves, on only when the app is opened with `?diagnose`.
 
@@ -101,11 +100,8 @@ being cut down to Telo Ride 1. What the one class needs is already built there a
 - **A solo class.** The video in sync, the plan driving resistance, the clock, pause, leave and
   finish.
 
-Still to do: the change of class to Intervals to the Beat, riding in Ibiza and its music
-(`docs/specs/`), The Class and Class Done as Telo Ride 1 designs them, the TELO RIDE 1 wordmark,
-keeping the rider's ride count and best and last output, and taking out what Telo Ride 1 leaves
-out. The code for those features (the other courses) and the docs that describe them
-(the detailed designs and the ADRs) are still Telo Ride's until each is rewritten or removed.
+- **Two courses.** Ibiza Sunset Strip has a flyover before the class. Caribana Parade starts with the countdown. Both use the same solo cyclist, sound choices and intensity controls. The rider’s choice and records stay on the device.
+
 [`docs/journeys.md`](docs/journeys.md) lists what is carried over and what is left to build.
 
 ## Supported bikes and browsers
@@ -231,8 +227,7 @@ ride-one/
 ```
 
 The `world` library (`frontend/projects/world`) and the Blender courses (`blender/`,
-`tools/blender`) are carried over from Telo Ride's races; riding in Ibiza builds on them, and the
-other courses leave in a later change.
+`tools/blender`) come from Telo Ride. [Caribana Parade](docs/detailed-designs/class-ride/caribana/README.md) ports the tablet street and its two Blender assets.
 
 ## Documentation
 
@@ -255,7 +250,7 @@ Contributions are welcome. Before you open a pull request, read
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and [`AGENTS.md`](AGENTS.md) for the
 architecture rules. In summary:
 
-- If it does not serve the one class, it does not belong in Telo Ride 1.
+- If it does not serve Class or Laps, it does not belong in Telo Ride 1.
 - Every change to product code needs a requirement, a detailed design and a mock before any code
   is written.
 - Work in small slices, and write the failing acceptance test first.

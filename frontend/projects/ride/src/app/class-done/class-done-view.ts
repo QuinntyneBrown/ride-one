@@ -45,8 +45,10 @@ export function classDoneView(result: ClassResult): ClassDoneView {
   const output = String(kj);
   const previous = result.previousBestKj;
   const best = previous !== null && kj > previous;
-  const verdict =
-    previous === null
+  const laps = result.laps;
+  const verdict = laps
+    ? laps.completed + (laps.completed === 1 ? ' lap completed' : ' laps completed')
+    : previous === null
       ? 'Class done. That’s your number to beat.'
       : best
         ? 'New best output'
@@ -62,8 +64,11 @@ export function classDoneView(result: ClassResult): ClassDoneView {
     onTarget: `${Math.round(result.onTargetShare * 100)}%`,
     verdict,
     best,
-    bestFact:
-      previous === null
+    bestFact: laps
+      ? laps.bestKj === null
+        ? null
+        : { label: 'Best lap', value: laps.bestKj + ' kJ' }
+      : previous === null
         ? null
         : { label: best ? 'Previous best' : 'Best', value: `${previous} kJ` },
     saved: result.saved,

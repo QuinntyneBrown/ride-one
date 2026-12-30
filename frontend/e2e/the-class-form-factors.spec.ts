@@ -342,6 +342,8 @@ test.describe('The Class by form factor', () => {
         'Skip to content',
         'Echelon EX-5s connected · Change',
         'Full screen',
+        'Class',
+        'Laps',
         'Class video',
         'Start class',
       ]);

@@ -41,6 +41,7 @@ export {
 } from './engine/ride-ending';
 export { RideTicker } from './engine/ride-ticker';
 export { EffortTally } from './engine/effort-tally';
+export { LapRecorder } from './engine/lap-recorder';
 export { RideRecorder } from './engine/ride-recorder';
 export { DRIFT_LIMIT_SECONDS, VideoClockSync } from './engine/video-clock-sync';
 export { VIDEO_STALL_SECONDS, VideoStallWatch } from './engine/video-stall-watch';

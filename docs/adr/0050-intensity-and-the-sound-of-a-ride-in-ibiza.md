@@ -1,6 +1,6 @@
 # 0050. Intensity for every ride, and four sounds for a ride in Ibiza, one of them YouTube with its picture hidden
 
-- **Status:** Accepted
+- **Status:** Accepted. Amended by [0053](0053-caribana-parade-laps.md) for Laps.
 - **Date:** 2026-11-25
 - **Amends:** [0047](0047-a-ride-in-ibiza-is-class-ride-with-the-course-in-the-box.md) (the class video inset in the course comes back, as the rider's choice), [0049](0049-a-ride-is-shaped-like-a-race-for-one.md) (Class Done may ask one question before **Done**)
 - **Narrows:** L2-176 AC9 (the music is no longer the app's only sound in Ibiza), L2-079 AC1 (**Done** is no longer Class Done's only action)

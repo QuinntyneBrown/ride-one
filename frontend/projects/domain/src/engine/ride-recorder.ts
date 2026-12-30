@@ -2,19 +2,22 @@
  * A ride's record from its start to its finish, for its result (L2-078 AC1). For each second ridden it adds the power
  * to the output; seconds a hidden tab skipped count at the power of the moment, and an unknown power counts as none.
  * It counts the seconds whose power was within 10 % of the target (L2-037 AC3) for the share on target. It holds three
- * numbers however long the ride, and nothing is counted past four hours. The record stays on the device: Telo Ride 1
+ * numbers however long the ride, with a four-hour cap for Class and no cap for Laps. The record stays on the device: Telo Ride 1
  * sends a finished ride nowhere (ADR 0039).
  */
 export class RideRecorder {
   static readonly maxSeconds = 14_400;
 
+  protected get limit(): number {
+    return RideRecorder.maxSeconds;
+  }
   private seconds = 0;
   private joules = 0;
   private onTargetSeconds = 0;
 
   /** `seconds` seconds ridden at `powerW`, on target when that power was within 10 % of the target. */
   record(powerW: number | null, seconds = 1, onTarget = false): void {
-    const kept = Math.min(seconds, RideRecorder.maxSeconds - this.seconds);
+    const kept = Math.min(seconds, this.limit - this.seconds);
     if (kept <= 0) return;
     this.seconds += kept;
     if (onTarget) this.onTargetSeconds += kept;

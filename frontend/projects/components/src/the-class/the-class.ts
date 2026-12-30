@@ -32,6 +32,8 @@ export class TheClass implements AfterViewInit {
   readonly view = input.required<TheClassView>();
 
   /** The start button was pressed. */
+  readonly laps = input(false);
+  readonly mode = output<boolean>();
   readonly start = output<void>();
   /** The rider chose how to ride. */
   readonly choose = output<Way>();

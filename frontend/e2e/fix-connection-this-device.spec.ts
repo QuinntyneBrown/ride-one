@@ -17,7 +17,7 @@ test.describe('Check this device', () => {
     page,
     bluetooth,
   }) => {
-    await page.clock.install({ time: new Date('2026-12-13T18:20:00') });
+    await page.clock.install({ time: new Date('2026-12-13T18:20:00Z') });
     await bluetooth.offer(echelonBike);
     const connect = new ConnectBikePage(page);
     const fix = new FixConnectionPage(page);
@@ -44,6 +44,7 @@ test.describe('Check this device', () => {
     await expect(fix.known).toHaveText([
       'Bluetooth is on',
       'This browser can reach a bike',
+      'No other tab here has the bike',
       'Last connected 13 December, 18:20',
     ]);
   });

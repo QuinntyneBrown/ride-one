@@ -33,6 +33,7 @@ import {
   RideClock,
   RideIntensity,
   EffortTally,
+  LapRecorder,
   RideRecorder,
   RideTicker,
   VideoClockSync,
@@ -40,6 +41,8 @@ import {
   WorkoutEngine,
   rideWith,
 } from '@telo/domain';
+import { CARIBANA, caribana } from '../classes/caribana';
+import { formatClock } from '@telo/components';
 import { classStepAnnouncement } from '../rides/step-announcement';
 import {
   lostBikeMessage,
@@ -133,10 +136,13 @@ export class ClassRideStore {
   private destroyed = false;
 
   /**
-   * How the ride is ridden, as the rider chose on The Class (L2-173 AC5): with the class video, or in Ibiza. A browser
-   * that cannot draw the course rides with the class video (AC6).
+   * How the ride is ridden, as the rider chose on The Class (L2-173 AC5): with the class video, in Ibiza or on Caribana Parade laps. A browser
+   * that cannot draw Ibiza rides with the class video (AC6).
    */
-  readonly way = rideWith(inject(HOW_TO_RIDE).kept(), inject(COURSE_GRAPHICS).available());
+  readonly laps = inject(HOW_TO_RIDE).laps();
+  readonly way = this.laps
+    ? 'caribana'
+    : rideWith(inject(HOW_TO_RIDE).kept(), inject(COURSE_GRAPHICS).available());
   /** What the lost-bike alert says is paused: the video, or in Ibiza the ride (L2-092 AC1). */
   readonly lostBody = computed(() => lostBikeMessage(this.way, this.stage()));
   /** The stage the ride is in: waiting, the countdown, riding, finished or rolling out (ADR 0049). */
@@ -153,6 +159,23 @@ export class ClassRideStore {
   readonly courseUnavailable = this.courseFailed.asReadonly();
   readonly ride = this.loaded.asReadonly();
   readonly elapsed = this.ticker.second;
+  readonly lapTime = computed(() =>
+    this.laps ? this.elapsed() % CARIBANA.duration : this.elapsed(),
+  );
+  readonly lapStatus = computed(() => {
+    const completed = Math.floor(this.elapsed() / CARIBANA.duration);
+    const crossing = completed > 0 && this.lapTime() < 4;
+    return (
+      (crossing ? 'Lap ' + completed + ' complete · ' : '') +
+      'Lap ' +
+      (completed + 1) +
+      ' · ' +
+      formatClock(this.elapsed()) +
+      ' · ' +
+      Math.round(this.recorder?.outputKj ?? 0) +
+      ' kJ'
+    );
+  });
   /**
    * Where the plan stands. At the plan's end the engine has none; through the ending the card holds the cool-down at
    * 0:00 with its bar full (L2-181 AC4).
@@ -189,7 +212,7 @@ export class ClassRideStore {
    */
   readonly courseSeconds = computed(() => {
     const ending = this.ending.state();
-    const length = this.loaded()?.lengthSeconds ?? 0;
+    const length = this.laps ? this.lastSecond : (this.loaded()?.lengthSeconds ?? 0);
     return this.ended() && ending
       ? length + Math.floor(ending.elapsedMs / 1000)
       : this.ticker.second();
@@ -251,7 +274,7 @@ export class ClassRideStore {
     });
     // The music plays through a ride in Ibiza while the sound is Music, and holds with it, as the course does (L2-176
     // AC1, AC4, L2-185); a ride with the class video has its own sound and no music (AC3).
-    if (this.way === 'ibiza') {
+    if (this.way !== 'video') {
       // The inset's player follows the rider's choice of YouTube video, or goes with it (L2-186 AC5).
       const video = computed(() => this.youtube()?.videoId ?? null);
       effect(() => {
@@ -280,7 +303,8 @@ export class ClassRideStore {
     }
     // The ride opens at the rider's default intensity, before the plan's first level is sent (L2-183 AC2).
     this.rideIntensity.start(inject(INTENSITY_DEFAULT).kept());
-    this.start(inject(THE_CLASS).get());
+    const definition = inject(THE_CLASS).get();
+    this.start(this.laps ? caribana(definition.video) : definition);
     this.destroyRef.onDestroy(() => {
       this.destroyed = true;
       // The connection outlives the ride: it must not send this ride's level after a later reconnect (L2-093 AC3).
@@ -303,7 +327,7 @@ export class ClassRideStore {
   readonly youtube = computed(() => {
     const sound = this.soundChoice.sound();
     const ride = this.loaded();
-    if (this.way !== 'ibiza' || !ride || (sound !== 'youtube-video' && sound !== 'youtube-audio'))
+    if (this.way === 'video' || !ride || (sound !== 'youtube-video' && sound !== 'youtube-audio'))
       return null;
     const source: YouTubeSource =
       this.soundChoice.video() === 'class'
@@ -413,7 +437,7 @@ export class ClassRideStore {
 
   /** The video time at which the ride's 0:00 stands: the class video's offset, or the chosen YouTube video's. */
   private syncOffset(): number {
-    if (this.way === 'ibiza') return this.youtube()?.syncOffsetSeconds ?? 0;
+    if (this.way !== 'video') return this.youtube()?.syncOffsetSeconds ?? 0;
     return this.loaded()?.video.syncOffsetSeconds ?? 0;
   }
 
@@ -488,8 +512,10 @@ export class ClassRideStore {
     const ride = this.loaded();
     if (!ride || this.destroyed) return;
     this.stage.set('riding');
-    this.recorder = new RideRecorder();
-    this.efforts = new EffortTally(ride.plan.segments);
+    this.recorder = this.laps
+      ? new LapRecorder(ride.lengthSeconds, (kj) => this.rideRecord.addLap(kj))
+      : new RideRecorder();
+    if (!this.laps) this.efforts = new EffortTally(ride.plan.segments);
     this.activity.begin();
     this.clock.start(at);
     this.ticker.start();
@@ -500,7 +526,7 @@ export class ClassRideStore {
   private start(dto: ClassDefinition): void {
     this.loaded.set(dto);
     this.wakeLock.hold();
-    this.engine.follow(dto.plan);
+    this.engine.follow(dto.plan, this.laps ? dto.lengthSeconds : 0);
     this.countdownTimer.go.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((at) => this.go(at));
     effect(() => {
       const stage = this.ending.state()?.stage;
@@ -508,8 +534,8 @@ export class ClassRideStore {
       if (stage === 'over') untracked(() => this.close());
     });
     this.ticker.ticks.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((second) => {
-      this.record(Math.min(second, dto.lengthSeconds));
-      if (second >= dto.lengthSeconds) return this.finish(dto);
+      this.record(this.laps ? second : Math.min(second, dto.lengthSeconds));
+      if (!this.laps && second >= dto.lengthSeconds) return this.finish(dto);
       // A ride in Ibiza has no video to stall (L2-174 AC1), unless the rider chose a YouTube sound (L2-186 AC6).
       if (this.way === 'video' || this.youtube() !== null)
         this.stalled.set(this.stall.check(this.player()?.state() ?? 'loading', second));
@@ -544,15 +570,24 @@ export class ClassRideStore {
    * in the navigation's state (L2-093 AC2, L2-078 AC1). The ride is sent nowhere (L2-132 AC3, ADR 0039). Leaving the
    * page releases the rest.
    */
+  finishLaps(): void {
+    const ride = this.loaded();
+    if (!ride || !this.laps || this.stage() !== 'riding') return;
+    this.record(Math.floor(this.clock.elapsedMs() / 1000));
+    this.finish(ride);
+  }
+
   private finish(ride: ClassDefinition): void {
     this.clock.pause();
     this.ticker.stop();
     // The best before this ride is counted: Class Done compares with it, and a reload still does (L2-077).
-    const previousBestKj = this.rideRecord.read().bestKj;
+    const laps = this.recorder instanceof LapRecorder ? this.recorder : null;
+    const previousBestKj = laps ? null : this.rideRecord.read().bestKj;
     const classResult: ClassResult = {
       classId: ride.id,
       title: ride.title,
-      elapsedSeconds: ride.lengthSeconds,
+      elapsedSeconds: laps ? laps.elapsedSeconds : ride.lengthSeconds,
+      laps: laps?.result,
       outputKj: this.recorder?.outputKj ?? 0,
       onTargetShare: this.recorder?.onTargetShare ?? 0,
       previousBestKj,
@@ -562,7 +597,7 @@ export class ClassRideStore {
       // Class Done asks whether to keep the intensity the ride ended at (L2-184 AC1).
       intensity: this.rideIntensity.value(),
     };
-    const saved = this.rideRecord.add(classResult.outputKj);
+    const saved = laps ? laps.saved : this.rideRecord.add(classResult.outputKj);
     this.classResult = { ...classResult, saved };
     this.result.set({
       outputKj: Math.round(classResult.outputKj),
@@ -595,6 +630,9 @@ export class ClassRideStore {
     const power = this.telemetry.powerW();
     const target = this.plan()?.targetPower ?? null;
     const onTarget = power !== null && target !== null && PowerModel.onTarget(power, target);
+    const before = Math.floor(this.lastSecond / CARIBANA.duration);
+    if (this.laps && Math.floor(second / CARIBANA.duration) > before)
+      this.announcer.announce('Lap ' + Math.floor(second / CARIBANA.duration) + ' complete');
     this.recorder?.record(power, second - this.lastSecond, onTarget);
     this.efforts?.add(power, this.lastSecond, second);
     this.lastSecond = second;

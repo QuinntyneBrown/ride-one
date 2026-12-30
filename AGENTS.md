@@ -1,12 +1,11 @@
 ## Purpose
 
-> Telo Ride 1, from the Telo family, is the focused edition of Telo Ride: one class, nothing
-> else. It pairs with a smart bike at home over Bluetooth, plays the class video, or draws the
+> Telo Ride 1, from the Telo family, is the focused edition of Telo Ride: one class and unlimited Caribana Parade laps. It pairs with a smart bike at home over Bluetooth, plays the class video, or draws the
 > Ibiza Sunset Strip course to music if the rider chooses it, and sets the bike's resistance for
 > every interval while the rider pedals. Connect the bike, take the class,
 > see your number, and come back to beat it.
 
-**Direction.** Telo Ride 1 is Telo Ride with everything but one class taken away. It has five
+**Direction.** Telo Ride 1 is Telo Ride with one class and unlimited solo laps. It has five
 screens and no menus:
 
 1. **Connect Bike**: pair the bike once; it is remembered. A new rider starts here. When the bike
@@ -15,16 +14,17 @@ screens and no menus:
    checking this device (ADR 0051).
 2. **The Class**: the home screen and the only class, **Intervals to the Beat** (GCN Training,
    `intervals-to-the-beat`, 20:00): its video, title, length, a chart of what the bike will do,
-   the choice to ride with the class video or in Ibiza (**Ibiza Sunset Strip**, the only course,
+   the choice to ride with the class video or in Ibiza (**Ibiza Sunset Strip**, the Class course,
    built in Blender from the class's plan), and one start button ("Connect your bike" when no
    bike is connected). A returning rider also sees their ride count, best output and last output.
+   **Laps** on the same home screen selects Caribana Parade in Toronto. Each 15-minute lap covers 6.555 km with 151 m of climbing. Cross the line to continue automatically or choose Finish at any time. Laps uses the Ride One cyclist and Ibiza sound controls. Completed laps and best lap output stay separate from class records (ADR 0053).
 3. **Ibiza Flyover**: before a ride in Ibiza only, the course seen from above, start to finish,
    while it loads; the camera lands on the grid. The rider can skip it or cancel. It never holds
    the ride: it gives way if the course cannot be drawn, and is not shown with reduced motion.
 4. **Class Ride**: a countdown ("3, 2, 1, Go!"), then the video in sync, or the course drawn as
    the rider rides, while the class's plan sets target resistance; the rider just pedals. An
    intensity control from 0 to 10, like a volume control, makes every interval from then on
-   harder or easier (5 is the class as it is). In Ibiza the rider chooses the sound: one track,
+   harder or easier (5 is the class as it is). On both courses the rider chooses the sound: one track,
    *Beautiful Boom Bap* (Music_Unlimited, Pixabay), the marketing film's music, self-hosted; no
    music; a YouTube video in the course's top-right corner (a default video or the class video,
    in time with the ride); or that video's audio alone (ADR 0050). Always solo, so the rider can
@@ -37,15 +37,15 @@ screens and no menus:
    **Done** returns to The Class.
 
 A ride borrows a race's shape and nothing else: the flyover, the countdown and the finish banner
-are for one rider alone, with no other riders, positions, laps or places (ADR 0049).
+are for one rider alone, with no other riders, positions or places (ADR 0049).
 
-Telo Ride 1 has no class library, races, maps or worlds beyond Ibiza Sunset Strip, music beyond
-that one track and the YouTube video the rider chooses in Ibiza, group classes or live races, XP, rider
+Telo Ride 1 has no class library, races, maps or worlds beyond Ibiza Sunset Strip and Caribana Parade, music beyond
+that one track and the YouTube video the rider chooses on either course, group classes or live races, XP, rider
 levels, stars or unlocks, sign-in, or custom workout. One thing sits behind configuration and is
 no part of the rider's app: the diagnostic recording (L2-178, ADR 0048), on only when the app is
 opened with `?diagnose`, for finding why a bike will not connect, report pedalling or take a
 target resistance. Before adding or changing anything, ask how
-it serves connecting the bike and taking the one class; if it does not, do not build it, and if a
+it serves connecting the bike and riding the class or laps; if it does not, do not build it, and if a
 request works against it, say so.
 
 The mission, Telo Ride 1's single L0 requirement, is not written yet. When it is, it goes in
@@ -101,7 +101,7 @@ rewritten for Telo Ride 1.
 
 - Keep and build on what the five screens need: the Bluetooth link, the protocol, the engine, the
   simulated bike, the video library, the solo class ride and its result, and, for riding in
-  Ibiza, the Ibiza Sunset Strip course, its Blender build and the course renderer in `world`.
+  Ibiza, the Ibiza Sunset Strip course, its Blender build and the course renderer in `world`. Keep the Caribana Parade street, its tablet assets and repeating lap plan for Laps.
 - Do not extend a feature Telo Ride 1 leaves out. Removing one is a change of its own, with its
   requirement, docs and tests cut down in the same change, and an ADR where it reverses one.
 - When a doc is rewritten for Telo Ride 1, it says so and drops what Telo Ride 1 leaves out.
@@ -111,7 +111,7 @@ rewritten for Telo Ride 1.
 - **The frontend is the product.** `frontend/` is an Angular workspace and holds the
   implementation: Web Bluetooth connectivity, the protocol, the workout engine, sessions and
   every screen. It runs in Chrome or Edge; a ride finishes on the device without a network.
-- **There is no backend.** Telo Ride 1 is static files (ADR 0037, ADR 0043): the one class ships
+- **There is no backend.** Telo Ride 1 is static files (ADR 0037, ADR 0043): the class and the lap plan ship
   with the app and the rider's record stays on the device. Nothing in the app calls an API. The
   host's configuration is `frontend/projects/ride/public/staticwebapp.config.json`, which the
   build carries; `docs/deployment.md` has the host's set-up.
@@ -128,7 +128,7 @@ rewritten for Telo Ride 1.
 Use the words the specs use in code, docs and UI; no synonyms. The bike's reported level is
 "resistance", the requested one "target resistance"; the Bluetooth link state is `ble`. The
 screens are Connect Bike, The Class, Ibiza Flyover, Class Ride and Class Done; the ride's setting from 0 to 10 is
-its "intensity", and what plays in Ibiza its "sound"; a ride's result
+its "intensity", and what plays on a course its "sound"; a ride's result
 is its "output" in kJ, and the class's hard intervals are its "efforts". The course seen from
 above is the "flyover", the three seconds before the clock starts the "countdown", the banner
 at 20:00 the "finish banner", and the seconds after it the "roll-out".
@@ -151,8 +151,8 @@ A multi-project workspace under `frontend/projects/`. The baseline is three libr
 (contracts, types and injection tokens), `domain`
 (the bike and its rules: `protocol/`, `bluetooth/`, `engine/`, `storage/`) and `components`
 (presentation), and one application, `ride`. A `video` library (the YouTube player, imported
-dynamically) and a `world` library (the Ibiza Sunset Strip course's renderer, imported dynamically, ADRs
-0030 and 0047) have joined them.
+dynamically) and a `world` library (the Ibiza Sunset Strip and Caribana Parade renderers, imported dynamically, ADRs
+0030, 0047 and 0053) have joined them.
 
 That baseline is where the organisation starts, not a limit on it. When a concern earns its own
 library (a `browser` project for browser-only implementations, as `world` is for the course's

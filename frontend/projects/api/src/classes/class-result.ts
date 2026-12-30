@@ -3,6 +3,7 @@
  * its title, its length, the output in kJ, the share of running seconds on target and the best before it.
  */
 export interface ClassResult {
+  readonly laps?: { completed: number; bestKj: number | null };
   readonly classId: string;
   readonly title: string;
   readonly elapsedSeconds: number;

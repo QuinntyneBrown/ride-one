@@ -15,15 +15,39 @@
         </div>
       </div>
       <section class="the-class__info" aria-labelledby="class-title">
+        <div class="the-class__mode" role="group" aria-label="Ride">
+          <button
+            wz-button
+            size="sm"
+            type="button"
+            [variant]="laps() ? 'raised' : 'primary'"
+            [attr.aria-pressed]="!laps()"
+            (click)="mode.emit(false)"
+          >
+            Class
+          </button>
+          <button
+            wz-button
+            size="sm"
+            type="button"
+            [variant]="laps() ? 'primary' : 'raised'"
+            [attr.aria-pressed]="laps()"
+            (click)="mode.emit(true)"
+          >
+            Laps
+          </button>
+        </div>
         <p class="the-class__meta">{{ view().meta }}</p>
         <h1 class="the-class__title" id="class-title">{{ view().title }}</h1>
         <p class="the-class__summary">{{ view().summary }}</p>
-        <wz-ride-with
-          class="the-class__ride-with"
-          [options]="view().options"
-          [chosen]="view().rideWith"
-          (choose)="choose.emit($event)"
-        />
+        @if (!laps()) {
+          <wz-ride-with
+            class="the-class__ride-with"
+            [options]="view().options"
+            [chosen]="view().rideWith"
+            (choose)="choose.emit($event)"
+          />
+        }
         <div class="the-class__facts">
           <p class="the-class__length">
             <span class="the-class__duration">{{ view().length }}</span><span
@@ -34,15 +58,15 @@
           @if (view().record; as record) {
             <dl class="the-class__stats">
               <div class="the-class__stat">
-                <dt class="the-class__stat-label">Rides</dt>
+                <dt class="the-class__stat-label">{{ laps() ? 'Laps' : 'Rides' }}</dt>
                 <dd class="the-class__stat-value">{{ record.rides }}</dd>
               </div>
               <div class="the-class__stat">
-                <dt class="the-class__stat-label">Best output</dt>
+                <dt class="the-class__stat-label">{{ laps() ? 'Best lap' : 'Best output' }}</dt>
                 <dd class="the-class__stat-value">{{ record.best }}</dd>
               </div>
               <div class="the-class__stat">
-                <dt class="the-class__stat-label">Last time</dt>
+                <dt class="the-class__stat-label">{{ laps() ? 'Last lap' : 'Last time' }}</dt>
                 <dd class="the-class__stat-value">{{ record.last }}</dd>
               </div>
             </dl>

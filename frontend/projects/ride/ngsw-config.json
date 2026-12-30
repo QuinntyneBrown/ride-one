@@ -30,7 +30,7 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/courses/**", "/riders/**", "/machines/**"]
+        "files": ["/courses/**", "/worlds/caribana/**", "/riders/**", "/machines/**"]
       }
     }
   ]

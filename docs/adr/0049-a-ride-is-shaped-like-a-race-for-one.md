@@ -1,6 +1,6 @@
 # 0049. A ride is shaped like a race for one: five screens, with Ibiza Flyover before a ride in Ibiza
 
-- **Status:** Accepted
+- **Status:** Accepted. Amended by [0053](0053-caribana-parade-laps.md) for Laps.
 - **Date:** 2026-11-24
 - **Amends:** [0040](0040-four-screens-and-no-menus.md) (four screens become five), [0047](0047-a-ride-in-ibiza-is-class-ride-with-the-course-in-the-box.md) ("No screen before the ride": a ride in Ibiza has Ibiza Flyover before it, and the clock starts on "Go!", not when Class Ride opens)
 - **Narrows:** [0046](0046-class-ride-at-ride-behind-a-connected-bike.md) (`/ride` shows Ibiza Flyover, then Class Ride)

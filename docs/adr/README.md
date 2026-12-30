@@ -43,14 +43,15 @@
 | [0039](0039-no-account-nothing-signed-in-recorded-or-earned.md) | Telo Ride 1 has no account: nothing is signed in, recorded or earned | Accepted |
 | [0040](0040-four-screens-and-no-menus.md) | Telo Ride 1 has four screens and no menus | Accepted, amended by 0048, 0049 and 0051 |
 | [0041](0041-one-application-the-marketing-site-is-removed.md) | One application: the marketing site is removed | Accepted |
-| [0042](0042-one-class-and-one-course-shipped-with-the-app.md) | One class and one course, shipped with the app | Accepted |
+| [0042](0042-one-class-and-one-course-shipped-with-the-app.md) | One class and one course, shipped with the app | Accepted, amended by 0053 |
 | [0043](0043-static-files-on-azure-static-web-apps.md) | Static files on Azure Static Web Apps: the backend is removed | Accepted |
-| [0044](0044-the-class-offers-two-ways-to-ride.md) | The Class offers two ways to ride, wired to the two rides the app has | Accepted |
+| [0044](0044-the-class-offers-two-ways-to-ride.md) | The Class offers two ways to ride, wired to the two rides the app has | Accepted, amended by 0053 |
 | [0045](0045-the-courses-rider-built-in-blender.md) | The course's rider is one mesh built in Blender, carried over from Telo Ride | Accepted |
 | [0046](0046-class-ride-at-ride-behind-a-connected-bike.md) | Class Ride is at `/ride`, and only a connected bike opens it | Accepted, narrowed by 0049 |
-| [0047](0047-a-ride-in-ibiza-is-class-ride-with-the-course-in-the-box.md) | A ride in Ibiza is Class Ride with the course in the video's box; World loading and Telo Ride's worlds are removed | Accepted, amended by 0049 and 0050 |
+| [0047](0047-a-ride-in-ibiza-is-class-ride-with-the-course-in-the-box.md) | A ride in Ibiza is Class Ride with the course in the video's box; World loading and Telo Ride's worlds are removed | Accepted, amended by 0049 and 0050, amended by 0053 |
 | [0048](0048-diagnostic-recording-behind-configuration.md) | Diagnostic recording behind configuration | Accepted |
-| [0049](0049-a-ride-is-shaped-like-a-race-for-one.md) | A ride is shaped like a race for one: five screens, with Ibiza Flyover before a ride in Ibiza | Accepted, amended by 0050 |
-| [0050](0050-intensity-and-the-sound-of-a-ride-in-ibiza.md) | Intensity for every ride, and four sounds for a ride in Ibiza, one of them YouTube with its picture hidden | Accepted |
+| [0049](0049-a-ride-is-shaped-like-a-race-for-one.md) | A ride is shaped like a race for one: five screens, with Ibiza Flyover before a ride in Ibiza | Accepted, amended by 0050, amended by 0053 |
+| [0050](0050-intensity-and-the-sound-of-a-ride-in-ibiza.md) | Intensity for every ride, and four sounds for a ride in Ibiza, one of them YouTube with its picture hidden | Accepted, amended by 0053 |
 | [0051](0051-fix-connection-is-part-of-connect-bike.md) | When the bike will not connect, Connect Bike walks the rider through fixing it | Accepted |
 | [0052](0052-deploy-main-directly.md) | Deploy main directly to Azure | Accepted |
+| [0053](0053-caribana-parade-laps.md) | Caribana Parade laps alongside Class | Accepted |

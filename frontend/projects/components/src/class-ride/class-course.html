@@ -27,9 +27,11 @@
   }
 </div>
 @if (unavailable()) {
-  <wz-inline-message class="class-course__notice" tone="warn" role="status"
-    >Ibiza can’t be drawn. The bike will still follow the class.</wz-inline-message
-  >
+  <wz-inline-message class="class-course__notice" tone="warn" role="status">{{
+    name() === 'Caribana Parade'
+      ? 'Caribana can’t be drawn. The bike will still follow the lap.'
+      : 'Ibiza can’t be drawn. The bike will still follow the class.'
+  }}</wz-inline-message>
 }
 @if (youtubeUnavailable()) {
   <wz-inline-message class="class-course__youtube-notice" tone="warn" role="status"

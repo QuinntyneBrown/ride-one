@@ -19,6 +19,8 @@
   @if (store.view(); as view) {
     <wz-the-class
       [view]="view"
+      [laps]="store.laps()"
+      (mode)="store.select($event)"
       (start)="start(view.start.opens)"
       (choose)="store.choose($event)"
       (videoFrame)="store.parkVideo($event)"

@@ -107,6 +107,7 @@ Not counted, though their code stays until a slice below replaces or removes it:
 | 41.4 | Check this device | What to check here, what the app knows, when the bike last connected, and the one unfiltered chooser. | 2 | 41. Fix a connection | L2-191, L2-015 AC4 | 100% |
 | 41.5 | How fixing ends | No bike with the open steps first, no power, and a report to copy. | 2 | 41. Fix a connection | L2-192 | 100% |
 | 41.6 | Another tab has the bike | The tabs of one browser find each other; "Use it here" has the other let go. | 2 | 41. Fix a connection | L2-189 AC4, AC5 | 100% |
+| 42.1 | Caribana Parade laps | Choose Laps, repeat the original plan and compare complete laps. | 3 | 42. Caribana Parade laps | L2-193 | 100% |
 | 38.1 | Switch the recording on and save it                    | Off for every rider with none of its code fetched; `?diagnose` shows the recording mark, whose dialog saves the recording as a text file.                                                                                                                                                                                                                                                                                                                                       | 2    | 38. Diagnose a bike that misbehaves           | L2-178 AC1, AC2, AC10, AC11, AC15–17; L2-115              | 100%       |
 | 38.2 | Record what the bike sends                             | Each notification's bytes with what the app's decoder made of them, a dropped frame included, and the readouts Class Ride showed.                                                                                                                                                                                                                                                                                                                                               | 2    | 38. Diagnose a bike that misbehaves           | L2-178 AC3, AC4, AC8                                      | 100%       |
 | 38.3 | Record what the app writes                             | Every command and keepalive with its outcome, a failed write included, and the target resistance beside a resistance command.                                                                                                                                                                                                                                                                                                                                                   | 1    | 38. Diagnose a bike that misbehaves           | L2-178 AC5                                                | 100%       |
@@ -115,7 +116,7 @@ Not counted, though their code stays until a slice below replaces or removes it:
 | 38.6 | Capture the screen                                     | One still of the tab kept with the recording and saved with it; a refusal, or a browser that cannot, leaves the ride alone.                                                                                                                                                                                                                                                                                                                                                     | 2    | 38. Diagnose a bike that misbehaves           | L2-178 AC13, AC14                                         | 100%       |
 | 38.7 | Leave nothing behind                                   | Streams, timers, listeners and object URLs released; the long ride and the heap checked with the recording on; one critical path in CI.                                                                                                                                                                                                                                                                                                                                         | 1    | 38. Diagnose a bike that misbehaves           | L2-178 AC19, AC20                                         | 100%       |
 
-**Total:** 84 slices, 172 days. **Complete:** 84 slices, 172 days (100%), 11 of them carried over.
+**Total:** 85 slices, 175 days. **Complete:** 85 slices, 175 days (100%), 11 of them carried over.
 **To build:** none. Journey 41 added six slices and 12 days for fixing a connection (L2-187 to L2-192, ADR 0051). Journey 40 added six slices and 14 days for intensity and the sound of a ride in Ibiza (L2-183 to L2-186, ADR 0050). Journey 39 added six slices and 16 days for the shape of a ride (L2-179 to L2-182, ADR 0049). Journey 38 added seven slices and 11 days for L2-178 (ADR 0048). Slice 30.2 added journey 37, nine slices and 20 days: no slice of
 the plan built riding in Ibiza (L2-174 to L2-177).
 
@@ -171,3 +172,11 @@ Refinements to journey 37 in Telo Ride 1. Each entry covers the implementation a
 - 10. The last light — 100% implemented.
 
 Frame timing and preparation of the first bloom for journey 37.7 are 100% implemented and checked locally. A full class on a low-power tablet still needs a device measurement.
+
+## 42. Caribana Parade laps
+
+**Effort** 3 days. **% complete** 100%.
+
+1. Choose Class or Laps. The remembered selection survives connecting a bike.
+2. Ride through each finish line on the original plan with continuous sound and the solo cyclist.
+3. Finish at will, check session totals and return to the separate lap record.

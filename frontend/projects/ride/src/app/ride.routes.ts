@@ -20,6 +20,7 @@ import {
   LiveRegionAnnouncer,
   RideRecordStore,
 } from '@telo/domain';
+import { provideHowToRide } from './classes/provide-how-to-ride';
 import { provideAppCache } from './app-cache/provide-app-cache';
 import { provideAppUpdates } from './app-update/provide-app-updates';
 import { connectedBikeGuard } from './bike/connected-bike.guard';
@@ -37,6 +38,7 @@ const routes = (diagnostics: (Provider | EnvironmentProviders)[]): Routes => [
     path: '',
     providers: [
       provideBikeConnection(),
+      provideHowToRide(),
       // Every open tab answers another that looks for the bike, from its first screen on (L2-189 AC4).
       { provide: BIKE_TABS, useClass: BroadcastBikeTabs },
       provideEnvironmentInitializer(() => void inject(BIKE_TABS)),

@@ -374,3 +374,13 @@
     font-size: var(--font-size-5xl);
   }
 }
+
+.the-class__mode {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  button {
+    min-height: 44px;
+    flex: 1;
+  }
+}

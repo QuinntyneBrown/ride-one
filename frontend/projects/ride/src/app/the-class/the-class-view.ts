@@ -8,12 +8,14 @@ import type {
   TheClassView,
   WhatTheBikeWillDo,
 } from '@telo/api';
+import { CARIBANA } from '../classes/caribana';
 import { formatClock } from '@telo/components';
 import { PlanSummary } from '@telo/domain';
 import { IBIZA_SUNSET_STRIP as IBIZA } from '../classes/ibiza-sunset-strip';
 
 /** What The Class is drawn from. */
 export interface TheClassState {
+  readonly laps?: boolean;
   readonly definition: ClassDefinition;
   /** The bike is connected (`ble` is `connected`). */
   readonly connected: boolean;
@@ -106,17 +108,23 @@ export function theClassView(state: TheClassState): TheClassView {
     title: definition.title,
     summary: definition.summary,
     length: formatClock(definition.lengthSeconds),
-    lengthLabel: 'start to finish',
+    lengthLabel: state.laps ? 'per lap' : 'start to finish',
     // YouTube's 4:3 cover, cropped to its 16:9 picture (ADR 0014).
     cover: {
       url: `https://i.ytimg.com/vi/${encodeURIComponent(definition.video.videoId)}/hqdefault.jpg`,
       alt: `Video: ${definition.title}, ${definition.channel}`,
     },
-    still: state.rideWith === 'ibiza' ? IBIZA.still : null,
+    still: state.laps ? CARIBANA.still : state.rideWith === 'ibiza' ? IBIZA.still : null,
     videoUnavailable: state.videoUnavailable,
     rideWith: state.rideWith,
     options: rideWithOptions(state.drawable),
-    start: startAction(state.connected, state.blocked, state.record.rides > 0),
+    start: state.laps
+      ? {
+          ...startAction(state.connected, state.blocked, false),
+          label: state.connected ? 'Start laps' : 'Connect your bike',
+          hint: null,
+        }
+      : startAction(state.connected, state.blocked, state.record.rides > 0),
     record: recordView(state.record),
     plan: whatTheBikeWillDo(definition.plan.segments),
   };

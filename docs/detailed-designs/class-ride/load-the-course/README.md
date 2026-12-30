@@ -2,7 +2,7 @@
 
 ## Overview
 
-A ride in Ibiza draws Ibiza Sunset Strip, the only course, in the box of Class Ride. The course is
+A ride in Ibiza draws Ibiza Sunset Strip, the course for Class, in the box of Class Ride. The course is
 not part of the app's first download: the 3D renderer, the map, the road's centre line and the
 rider's figure are fetched from the app's own origin when a ride in Ibiza starts, and never before.
 A rider who rides with the class video never fetches them.

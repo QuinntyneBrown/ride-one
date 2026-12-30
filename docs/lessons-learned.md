@@ -284,6 +284,12 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 42 · Caribana Parade laps (2026-12-30)
+
+- **Applied from earlier.** Playwright’s paused clock made a four-hour ride reproducible in seconds. Lazy loading kept the street and both Blender files out of the home screen.
+- **What slowed it down.** Ride includes a procedural street alongside the production tablet version. Following the renderer’s actual load path identified the two files needed.
+- **New lessons.** Keep the active clock continuous. Wrap plan time at 900 seconds, scenery at 360 metres and finish markings at 6,555 metres independently. A delayed sample may cross several lines.
+
 ### 41.6 · Another tab has the bike (2026-12-27)
 
 - **Applied from earlier.** Two pages of one browser context stand for two tabs, so the whole exchange is tested end to end, a ride's pause included.

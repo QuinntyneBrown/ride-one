@@ -1658,3 +1658,8 @@ a.fix-card:hover, button.fix-card:hover, label.fix-card:hover { background: var(
   .fix-actions__row { padding-block: var(--space-2); }
   .btn.fix-actions__main, .btn.fix-actions__quiet { --btn-height: var(--control-height-xl); }
 }
+
+/* Caribana Parade laps, Journey 42 */
+.the-class__mode { display: flex; gap: var(--space-2); margin-bottom: var(--space-2); }
+.the-class__mode .btn { flex: 1; min-height: 44px; }
+.class-ride__lap { position: absolute; bottom: var(--space-2); left: 50%; transform: translateX(-50%); padding: var(--space-2); border-radius: var(--space-2); width: max-content; max-width: 68%; background: var(--color-ink); color: var(--color-fg); font-weight: 700; text-align: center; }

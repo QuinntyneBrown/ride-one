@@ -1,6 +1,6 @@
 # 0042. One class and one course, shipped with the app
 
-- **Status:** Accepted
+- **Status:** Accepted. Amended by [0053](0053-caribana-parade-laps.md) for Laps.
 - **Date:** 2026-11-23
 - **Carries out:** [0037](0037-no-backend-the-class-ships-with-the-app.md) (the class ships with the app), [0036](0036-no-races-in-telo-ride-1.md) (the other seven courses go with the class library)
 - **Supersedes:** [0028](0028-class-catalogue-shipped-with-the-backend.md), [0014](0014-class-catalogue-as-a-file.md)

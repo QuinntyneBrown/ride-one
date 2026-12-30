@@ -25,3 +25,7 @@ Use the same number in the first heading and keep the metadata on one line.
 - Estimate effort in working days.
 - Mark checklist items with `- [ ]` or `- [x]` so the viewer can count progress.
 - Use relative links to Markdown files under `docs/` to open them in the viewer.
+
+## Issues
+
+- [001 — Caribana Parade laps](001-caribana-parade-laps.md)

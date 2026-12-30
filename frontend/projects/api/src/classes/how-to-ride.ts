@@ -1,11 +1,13 @@
 import { InjectionToken } from '@angular/core';
 
-/** The two ways to ride the one class (L2-173): with its video, or in Ibiza Sunset Strip, the only course. */
+/** The two ways to ride the one class (L2-173): with its video, or in Ibiza Sunset Strip, the course for Class. */
 export type RideWith = 'video' | 'ibiza';
 
 /** The rider's choice of how to ride, kept on this device and sent nowhere (L2-173 AC2, L2-132 AC2). */
 export interface HowToRide {
   /** The way the rider last chose, or `null` for a rider who has never chosen or a record that cannot be read. */
+  laps(): boolean;
+  chooseLaps(value: boolean): void;
   kept(): RideWith | null;
   keep(way: RideWith): void;
 }

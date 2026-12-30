@@ -16,6 +16,8 @@ export interface RideRecordSnapshot {
 export interface RideRecord {
   /** Read synchronously from the device's storage; a value it cannot read counts as no rides. */
   read(): RideRecordSnapshot;
+  readLaps(): RideRecordSnapshot;
+  addLap(outputKj: number): boolean;
   /** Counts a finished ride of `outputKj`; returns `false` when the device would not keep it (L2-168 AC4). */
   add(outputKj: number): boolean;
 }

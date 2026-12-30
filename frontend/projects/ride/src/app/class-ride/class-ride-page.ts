@@ -18,6 +18,7 @@ import {
   ClassVideo,
   InlineMessage,
 } from '@telo/components';
+import { CARIBANA } from '../classes/caribana';
 import { IBIZA_SUNSET_STRIP } from '../classes/ibiza-sunset-strip';
 import { FullscreenButton } from '../fullscreen/fullscreen-button';
 import { ClassRideStore } from './class-ride-store';
@@ -62,8 +63,8 @@ import { CourseSceneHost } from './course-scene-host';
 })
 export default class ClassRidePage {
   protected readonly store = inject(ClassRideStore);
-  /** The one course, for a ride in Ibiza: its name and its still. */
-  protected readonly course = IBIZA_SUNSET_STRIP;
+  /** The selected course and loading still. */
+  protected readonly course = this.store.laps ? CARIBANA : IBIZA_SUNSET_STRIP;
 
   constructor() {
     // Class Ride has the screen: the countdown begins, "3" with the bike already set (L2-180 AC1).

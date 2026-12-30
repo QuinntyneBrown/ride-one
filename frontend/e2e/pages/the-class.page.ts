@@ -68,6 +68,12 @@ export class TheClassPage {
   /** Join, which Telo Ride offered for a group session; Telo Ride 1 has none. */
   readonly join: Locator;
 
+  get laps() {
+    return this.page.getByRole('button', { name: 'Laps', exact: true });
+  }
+  get classMode() {
+    return this.page.getByRole('button', { name: 'Class', exact: true });
+  }
   constructor(private readonly page: Page) {
     this.header = new ClassHeader(page);
     this.skipLink = page.getByRole('link', { name: 'Skip to content' });

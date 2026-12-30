@@ -107,6 +107,7 @@
       "title": "The Class",
       "route": "/",
       "requirements": [
+        "L2-193",
         "L2-008",
         "L2-009",
         "L2-010",
@@ -118,6 +119,8 @@
         "L2-178"
       ],
       "states": [
+        "laps",
+        "laps-returning",
         "default",
         "returning",
         "no-bike",
@@ -164,6 +167,7 @@
       "title": "Class Ride",
       "route": "/ride",
       "requirements": [
+        "L2-193",
         "L2-014",
         "L2-023",
         "L2-026",
@@ -188,6 +192,8 @@
         "L2-186"
       ],
       "states": [
+        "laps",
+        "lap-complete",
         "default",
         "intensity",
         "countdown",
@@ -233,6 +239,7 @@
       "title": "Class Done",
       "route": "/done",
       "requirements": [
+        "L2-193",
         "L2-077",
         "L2-078",
         "L2-079",
@@ -240,6 +247,8 @@
         "L2-178"
       ],
       "states": [
+        "laps",
+        "partial-lap",
         "default",
         "first",
         "not-best",

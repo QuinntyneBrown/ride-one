@@ -1,6 +1,6 @@
 # 0044. The Class offers two ways to ride, wired to the two rides the app has
 
-- **Status:** Accepted
+- **Status:** Accepted. Amended by [0053](0053-caribana-parade-laps.md) for Laps.
 - **Date:** 2026-11-23
 - **Carries out:** [0042](0042-one-class-and-one-course-shipped-with-the-app.md) ("until slice 30.2 gives the rider the choice")
 - **Narrows:** [0040](0040-four-screens-and-no-menus.md) (the header's bike status is a link, and the class offers a choice of picture)

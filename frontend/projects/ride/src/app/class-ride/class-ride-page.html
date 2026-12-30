@@ -5,7 +5,7 @@
       class="class-ride__header"
       [title]="ride.title"
       mode="Solo"
-      [elapsed]="store.elapsed()"
+      [elapsed]="store.lapTime()"
       [total]="ride.lengthSeconds"
     >
       <!-- No Pause before "Go!", and none after the finish: there is no ride to hold (L2-180 AC6). -->
@@ -38,7 +38,19 @@
         </button>
       }
       <!-- Leave goes to the class and asks for no confirmation (L2-093 AC1); leaving the page stops the ride. -->
-      @if (store.header().leave) {
+      @if (store.laps && store.phase() === 'riding') {
+        <button
+          wz-button
+          variant="primary"
+          size="sm"
+          type="button"
+          slot="end"
+          class="class-ride__action"
+          (click)="store.finishLaps()"
+        >
+          Finish
+        </button>
+      } @else if (store.header().leave) {
         <a
           wz-button
           size="sm"
@@ -60,7 +72,7 @@
       <h1 class="visually-hidden">{{ ride.title }} · solo class ride</h1>
       <div class="class-ride__stage">
         <!-- In Ibiza the course takes the video's box, and no video player is loaded (L2-087 AC6, L2-174 AC1). -->
-        @if (store.way === 'ibiza') {
+        @if (store.way !== 'video') {
           <wz-class-course
             [name]="course.name"
             [still]="course.still"
@@ -79,6 +91,9 @@
               (drawn)="store.showCourse()"
               (unavailable)="store.failCourse()"
             />
+            @if (store.laps && store.phase() === 'riding') {
+              <p class="class-ride__lap" slot="overlay">{{ store.lapStatus() }}</p>
+            }
             <wz-class-sound
               slot="sound"
               [sound]="store.sound()"

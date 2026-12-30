@@ -198,3 +198,7 @@ Run on 24 November 2026, from the repository root.
 
 Not done: the 360px and 1280px captures were not read for every page in both themes; the automatic scan above covers overflow and contrast for all of them, and a person should still leaf through the core-set pages, whose specimens were redrawn by hand.
 
+
+## Class and Laps
+
+The home screen uses two pressed buttons above the ride details with a 44 px minimum target and primary fill on the selected button. Laps replaces Ride with. The course shows a compact status strip for lap, elapsed time, output and Finish. A short completion message replaces the lap number at the line. Class Done uses the verdict for completed laps and the best fact for best lap output. See [Journey 42](../mocks/pages/the-class/laps.html).

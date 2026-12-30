@@ -6,7 +6,9 @@ Patterns OS prototype **"Telo Ride 1"** (OS `vnjsCrjBAfcZGnW9rHMoch`, prototype
 prototype's five frames and the OS's `shared/` code; each state is a frame drawn with the args the
 prototype passes it. They are the source of truth for the UI (see `AGENTS.md`).
 
-Telo Ride 1 is one class, start to finish: pair the bike, ride *Intervals to the Beat* (GCN Training)
+[Laps](pages/the-class/laps.html) and its [returning state](pages/the-class/laps-returning.html) extend the original prototype under ADR 0053. [Caribana Parade](pages/class-ride/laps.html) uses the course controls during every lap. The [finish line](pages/class-ride/lap-complete.html) keeps the ride going. Finish opens [lap results](pages/class-done/laps.html) or [a partial first lap](pages/class-done/partial-lap.html). Loading, pause, sound, lost bike and roll-out inherit the course states with Caribana Parade as the course.
+
+In Class, pair the bike, ride *Intervals to the Beat* (GCN Training)
 along to its video while the plan sets resistance, and see your output. There is no Home, Race, class
 library, Profile or sign-in in this design. The set replaces the earlier mocks of the larger
 **"Ride"** prototype (`f5zb7cLTQFMdzC5JcFyupj`, in the same OS); they are in git history.

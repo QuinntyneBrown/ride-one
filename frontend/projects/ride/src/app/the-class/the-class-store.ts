@@ -15,6 +15,7 @@ import {
   RIDE_RECORD,
 } from '@telo/api';
 import { isBlocked, rideWith } from '@telo/domain';
+import { caribana } from '../classes/caribana';
 import { theClassView } from './the-class-view';
 
 /** The class, or `null` for one that is refused because it breaks a rule (L2-080 AC3). */
@@ -53,6 +54,14 @@ export class TheClassStore {
   private destroyed = false;
 
   /** How the class will be ridden: as kept, and with the video where the course cannot be drawn (L2-173 AC1, AC6). */
+  readonly laps = signal(this.howToRide.laps());
+  select(laps: boolean): void {
+    if (laps === this.laps()) return;
+    this.howToRide.chooseLaps(laps);
+    this.laps.set(laps);
+    if (laps) this.unpark();
+    else this.park();
+  }
   readonly rideWith = computed(() => rideWith(this.kept(), this.drawable));
 
   /** The connected bike's name for the header's link, or `null` with no connected bike (L2-019 AC1, AC2). */
@@ -66,13 +75,14 @@ export class TheClassStore {
   readonly view = computed<TheClassView | null>(() =>
     this.loaded
       ? theClassView({
-          definition: this.loaded,
+          definition: this.laps() ? caribana(this.loaded.video) : this.loaded,
+          laps: this.laps(),
           connected: this.connection.ble() === 'connected',
           blocked: isBlocked(this.support.state()),
           rideWith: this.rideWith(),
           drawable: this.drawable,
           videoUnavailable: this.playerMissing() || this.player()?.state() === 'error',
-          record: this.record.read(),
+          record: this.laps() ? this.record.readLaps() : this.record.read(),
         })
       : null,
   );
@@ -109,7 +119,7 @@ export class TheClassStore {
   private park(): void {
     const dto = this.loaded;
     const host = this.videoHost;
-    if (!dto || !host || this.rideWith() !== 'video' || this.playerMissing()) return;
+    if (this.laps() || !dto || !host || this.rideWith() !== 'video' || this.playerMissing()) return;
     const turn = ++this.turn;
     this.playerFactory().then(
       (player) => {

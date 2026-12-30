@@ -4,6 +4,7 @@ import type { FinishedRides, RideRecord, RideRecordSnapshot } from '@telo/api';
 /** Where the record lives in localStorage. */
 export const RIDE_RECORD_KEY = 'telo-ride.record';
 
+const LAP_KEY = 'telo-ride.caribana';
 const NONE: RideRecordSnapshot = { rides: 0, bestKj: null, lastKj: null };
 
 /**
@@ -17,8 +18,14 @@ export class RideRecordStore implements RideRecord, FinishedRides {
   private readonly window = inject(DOCUMENT).defaultView;
 
   read(): RideRecordSnapshot {
+    return this.snapshot(RIDE_RECORD_KEY);
+  }
+  readLaps(): RideRecordSnapshot {
+    return this.snapshot(LAP_KEY);
+  }
+  private snapshot(key: string): RideRecordSnapshot {
     try {
-      const raw = this.window?.localStorage.getItem(RIDE_RECORD_KEY);
+      const raw = this.window?.localStorage.getItem(key);
       return raw ? parse(JSON.parse(raw)) : NONE;
     } catch {
       return NONE;
@@ -26,16 +33,22 @@ export class RideRecordStore implements RideRecord, FinishedRides {
   }
 
   any(): boolean {
-    return this.read().rides > 0;
+    return this.read().rides > 0 || this.readLaps().rides > 0;
   }
 
   add(outputKj: number): boolean {
-    const before = this.read();
+    return this.save(RIDE_RECORD_KEY, outputKj);
+  }
+  addLap(outputKj: number): boolean {
+    return this.save(LAP_KEY, outputKj);
+  }
+  private save(key: string, outputKj: number): boolean {
+    const before = this.snapshot(key);
     const last = Math.max(0, Math.round(outputKj));
     const best = before.bestKj === null ? last : Math.max(before.bestKj, last);
     try {
       this.window?.localStorage.setItem(
-        RIDE_RECORD_KEY,
+        key,
         JSON.stringify({ rides: before.rides + 1, best, last }),
       );
       return true;

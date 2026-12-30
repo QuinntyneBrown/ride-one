@@ -62,16 +62,19 @@ export function rideHeader(phase: RidePhase): RideHeader {
  * What the lost-bike alert says the ride is doing meanwhile: the video with the class video, the ride in Ibiza
  * (L2-092 AC1), or, in the countdown, that the class has not started (L2-180 AC7).
  */
-export function lostBikeMessage(ridingIn: 'video' | 'ibiza', phase: RidePhase = 'riding'): string {
+export function lostBikeMessage(
+  ridingIn: 'video' | 'ibiza' | 'caribana',
+  phase: RidePhase = 'riding',
+): string {
   if (phase === 'countdown')
     return 'The class has not started. Pedal to wake the bike, then reconnect.';
-  return ridingIn === 'ibiza'
+  return ridingIn !== 'video'
     ? 'The ride is paused. Pedal to wake the bike, then reconnect.'
     : 'The video is paused. Pedal to wake the bike, then reconnect.';
 }
 
 /** The roll-out card's title: the promenade in Ibiza, plain "Rolling on" with the class video (L2-182 AC4). */
-export function rollOutTitle(ridingIn: 'video' | 'ibiza'): string {
+export function rollOutTitle(ridingIn: 'video' | 'ibiza' | 'caribana'): string {
   return ridingIn === 'ibiza' ? 'Rolling on down the promenade' : 'Rolling on';
 }
 

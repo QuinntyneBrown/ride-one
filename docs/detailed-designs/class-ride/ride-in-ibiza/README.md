@@ -3,7 +3,7 @@
 ## Overview
 
 Telo Ride 1 has one class, Intervals to the Beat, and two ways to ride it: with the class video, or
-in Ibiza. A ride in Ibiza draws Ibiza Sunset Strip, the only course, in the box of Class Ride where
+in Ibiza. A ride in Ibiza draws Ibiza Sunset Strip, the course for Class, in the box of Class Ride where
 the class video would play. The course is a road built in Blender from the class's own plan: 8.4 km
 and 159 m of climbing over the class's 20:00. The plan still sets the bike's target resistance; the
 course shows the rider where they are in the plan, so each hill arrives as the resistance changes

@@ -157,6 +157,8 @@ test.describe('The Class in a blocked browser', () => {
       'No bike · Connect',
       'Full screen',
       'Copy link',
+      'Class',
+      'Laps',
       'Class video',
     ]);
 

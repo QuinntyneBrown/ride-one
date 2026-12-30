@@ -46,7 +46,9 @@ export class WorkoutEngine {
     });
   }
 
-  follow(plan: Plan): void {
+  private periodMs = 0;
+  follow(plan: Plan, repeatSeconds = 0): void {
+    this.periodMs = repeatSeconds * 1000;
     const first = this.plan === null;
     this.plan = plan;
     if (first)
@@ -80,7 +82,7 @@ export class WorkoutEngine {
 
   /** The plan's state at `elapsedMs`, its target power that of the level sent (L2-089 AC2). */
   private at(elapsedMs: number): PlanState | null {
-    const state = planStateAt(this.plan!, elapsedMs);
+    const state = planStateAt(this.plan!, this.periodMs ? elapsedMs % this.periodMs : elapsedMs);
     if (state === null || this.intensity === null) return state;
     const { cadenceAim, level } = state.segment;
     return { ...state, targetPower: PowerModel.target(cadenceAim, this.level(level)) };

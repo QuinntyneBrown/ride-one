@@ -137,6 +137,15 @@ export class ClassRidePage {
   readonly raiseIntensity: Locator;
   readonly lowerIntensity: Locator;
 
+  get parade() {
+    return this.page.getByRole('img', { name: 'Caribana Parade', exact: true });
+  }
+  get lapStatus() {
+    return this.page.locator('.class-ride__lap');
+  }
+  get finishLaps() {
+    return this.page.getByRole('button', { name: 'Finish', exact: true });
+  }
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 });
     this.header = new ClassHeader(page);
