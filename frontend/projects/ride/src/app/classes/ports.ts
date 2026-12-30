@@ -512,4 +512,33 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'amsterdam',
+    name: 'Amsterdam Canals',
+    routeName: 'Herengracht',
+    place: 'The canal quays of Amsterdam',
+    distanceKm: 8,
+    climbingM: 28,
+    rating: 'Easy',
+    id: 'amsterdam-canals',
+    thumbnail: 'maps/amsterdam-canals.jpg',
+    still: {
+      url: 'maps/amsterdam-canals-photo.jpg',
+      alt: 'Amsterdam Canals · The canal quays of Amsterdam',
+    },
+    duration: 1200,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 240, level: 12, cadenceAim: 80 },
+        { kind: 'work', duration: 120, level: 14, cadenceAim: 80 },
+        { kind: 'recover', duration: 120, level: 16, cadenceAim: 80 },
+        { kind: 'work', duration: 120, level: 18, cadenceAim: 80 },
+        { kind: 'work', duration: 120, level: 19, cadenceAim: 80 },
+        { kind: 'recover', duration: 120, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 120, level: 21, cadenceAim: 80 },
+        { kind: 'recover', duration: 120, level: 16, cadenceAim: 80 },
+        { kind: 'cool-down', duration: 120, level: 13, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];

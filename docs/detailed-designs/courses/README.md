@@ -41,3 +41,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Algarve Cliffs](../../mocks/pages/courses/algarve.html) · The clifftop road · 40:00 · Hard
 
 - [Alpe d'Huez](../../mocks/pages/courses/alpe.html) · The 21 hairpins · 20:00 · Hard
+
+- [Amsterdam Canals](../../mocks/pages/courses/amsterdam.html) · Herengracht · 20:00 · Easy
