@@ -21,7 +21,16 @@ if (process.argv[2] === 'publish') {
   const az = (args) =>
     execFileSync(
       'az',
-      ['storage', 'blob', ...args, '--account-name', account, '--only-show-errors'],
+      [
+        'storage',
+        'blob',
+        ...args,
+        '--account-name',
+        account,
+        '--auth-mode',
+        'login',
+        '--only-show-errors',
+      ],
       { encoding: 'utf8' },
     );
   const remote = new Map(
