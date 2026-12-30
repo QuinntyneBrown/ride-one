@@ -36,7 +36,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [029 — Col d'Aubisque in Class and Laps](029-col-aubisque.md)
 - [x] [030 — Sixth Street, Austin in Class and Laps](030-sixth-street-austin.md)
 - [x] [031 — Bathsheba, Barbados in Class and Laps](031-bathsheba-barbados.md)
-- [ ] [032 — Bay of Islands Group Ride in Class and Laps](032-bay-of-islands.md)
+- [x] [032 — Bay of Islands Group Ride in Class and Laps](032-bay-of-islands.md)
 - [ ] [033 — Beach Road, Melbourne in Class and Laps](033-beach-road-melbourne.md)
 - [ ] [034 — Bealach na Bà in Class and Laps](034-bealach-na-ba.md)
 - [ ] [035 — Big Sur in Class and Laps](035-big-sur.md)

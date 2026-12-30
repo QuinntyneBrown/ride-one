@@ -65,3 +65,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Sixth Street, Austin](../../mocks/pages/courses/austin.html) · Sixth Street night crit · 33:40 · Moderate
 
 - [Bathsheba, Barbados](../../mocks/pages/courses/bathsheba.html) · East Coast Road · 25:00 · Easy
+
+- [Bay of Islands Group Ride](../../mocks/pages/courses/bayofislands.html) · Northland bay road · 61:20 · Moderate
