@@ -103,7 +103,7 @@
     },
     {
       "id": "courses", "kind": "page", "title": "Courses", "route": "/",
-      "requirements": ["L2-195"], "states": ["default", "filtered", "empty", "details", "laps", "caribana-details", "caribana-laps", "prairie"],
+      "requirements": ["L2-195"], "states": ["default", "filtered", "empty", "details", "laps", "caribana-details", "caribana-laps", "prairie", "oldtown"],
       "not_applicable": {"loading": "Local catalog", "error": "Local catalog"}
     },
     {

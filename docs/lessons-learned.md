@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.4 · Old Town Criterium
+
+The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for oldtown against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.3 · Prairie Paceline
 
 The accelerated clock and named scene checks caught missing gallery entries before the renderer port. The generic renderer uses many dynamic imports. Check the generated service worker manifest as well as the initial bundle to keep scenery on demand.
