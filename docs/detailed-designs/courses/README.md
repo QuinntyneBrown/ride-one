@@ -63,3 +63,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Col d'Aubisque](../../mocks/pages/courses/aubisque.html) · Cirque du Litor · 33:00 · Hard
 
 - [Sixth Street, Austin](../../mocks/pages/courses/austin.html) · Sixth Street night crit · 33:40 · Moderate
+
+- [Bathsheba, Barbados](../../mocks/pages/courses/bathsheba.html) · East Coast Road · 25:00 · Easy

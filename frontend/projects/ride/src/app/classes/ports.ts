@@ -948,4 +948,33 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'bathsheba',
+    name: 'Bathsheba, Barbados',
+    routeName: 'East Coast Road',
+    place: 'Saint Joseph, Barbados',
+    distanceKm: 10.7,
+    climbingM: 31,
+    rating: 'Easy',
+    id: 'bathsheba-barbados',
+    thumbnail: 'maps/bathsheba-barbados.jpg',
+    still: {
+      url: 'maps/bathsheba-barbados-photo.jpg',
+      alt: 'Bathsheba, Barbados · Saint Joseph, Barbados',
+    },
+    duration: 1500,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 180, level: 14, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 18, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 14, cadenceAim: 80 },
+        { kind: 'recover', duration: 120, level: 11, cadenceAim: 80 },
+        { kind: 'work', duration: 180, level: 14, cadenceAim: 90 },
+        { kind: 'recover', duration: 240, level: 16, cadenceAim: 90 },
+        { kind: 'work', duration: 300, level: 18, cadenceAim: 90 },
+        { kind: 'work', duration: 120, level: 19, cadenceAim: 90 },
+        { kind: 'cool-down', duration: 240, level: 13, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];
