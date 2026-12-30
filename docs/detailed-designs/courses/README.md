@@ -61,3 +61,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Atlantic Ocean Road](../../mocks/pages/courses/atlanticroad.html) · Storseisundet Bridge · 30:00 · Hard
 
 - [Col d'Aubisque](../../mocks/pages/courses/aubisque.html) · Cirque du Litor · 33:00 · Hard
+
+- [Sixth Street, Austin](../../mocks/pages/courses/austin.html) · Sixth Street night crit · 33:40 · Moderate

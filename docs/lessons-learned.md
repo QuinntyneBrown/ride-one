@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.27 · Sixth Street, Austin
+
+The shared test checked the 33:40 boundary in both modes. Matching the 2 course files for austin against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.26 · Col d'Aubisque
 
 The shared test checked the 33:00 boundary in both modes. Matching the 2 course files for aubisque against Ride before release kept the scenery check independent of the clock test.
