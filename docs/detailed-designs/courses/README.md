@@ -13,3 +13,5 @@ Use each map’s name, route, place, thumbnail and rating from the Ride catalog.
 - [Old Town Criterium](../../mocks/pages/courses/oldtown.html) · Cathedral Circuit · 30:00 · Easy
 
 - [Cliffside Coast](../../mocks/pages/courses/coast.html) · Headland Road · 30:00 · Moderate
+
+- [Neon Docklands](../../mocks/pages/courses/docklands.html) · Harbour Bridges Loop · 30:00 · Moderate
