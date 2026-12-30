@@ -77,3 +77,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Blackpool Illuminations](../../mocks/pages/courses/blackpool.html) · The Promenade · 14:00 · Moderate
 
 - [Blue Mountains, Jamaica](../../mocks/pages/courses/bluemountains.html) · The coffee road · 35:00 · Hard
+
+- [Blue Ridge Parkway](../../mocks/pages/courses/blueridge.html) · The Parkway · 55:00 · Hard
