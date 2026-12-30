@@ -803,4 +803,33 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'atlanticroad',
+    name: 'Atlantic Ocean Road',
+    routeName: 'Storseisundet Bridge',
+    place: 'Møre og Romsdal, Norway',
+    distanceKm: 13.125,
+    climbingM: 65,
+    rating: 'Hard',
+    id: 'atlantic-ocean-road',
+    thumbnail: 'maps/atlantic-ocean-road.jpg',
+    still: {
+      url: 'maps/atlantic-ocean-road-photo.jpg',
+      alt: 'Atlantic Ocean Road · Møre og Romsdal, Norway',
+    },
+    duration: 1800,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 60, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 16, cadenceAim: 85 },
+        { kind: 'recover', duration: 120, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 300, level: 21, cadenceAim: 90 },
+        { kind: 'recover', duration: 60, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 420, level: 21, cadenceAim: 90 },
+        { kind: 'recover', duration: 60, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 600, level: 21, cadenceAim: 90 },
+        { kind: 'cool-down', duration: 120, level: 11, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];

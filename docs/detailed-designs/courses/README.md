@@ -57,3 +57,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Philadelphia Art Museum Steps](../../mocks/pages/courses/artmuseum.html) · Benjamin Franklin Parkway · 19:40 · Hard
 
 - [Atacama Desert](../../mocks/pages/courses/atacama.html) · The salar road · 50:00 · Hard
+
+- [Atlantic Ocean Road](../../mocks/pages/courses/atlanticroad.html) · Storseisundet Bridge · 30:00 · Hard
