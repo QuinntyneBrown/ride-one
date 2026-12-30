@@ -53,3 +53,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Antwerp Port Sprint](../../mocks/pages/courses/antwerp.html) · Scheldt Quays · 50:00 · Hard
 
 - [Arenberg Forest](../../mocks/pages/courses/arenberg.html) · Trouée d’Arenberg · 25:00 · Hard
+
+- [Philadelphia Art Museum Steps](../../mocks/pages/courses/artmuseum.html) · Benjamin Franklin Parkway · 19:40 · Hard
