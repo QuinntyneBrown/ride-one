@@ -39,3 +39,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Aguascalientes Velodrome](../../mocks/pages/courses/aguascalientes.html) · The pursuit line · 30:00 · Hard
 
 - [Algarve Cliffs](../../mocks/pages/courses/algarve.html) · The clifftop road · 40:00 · Hard
+
+- [Alpe d'Huez](../../mocks/pages/courses/alpe.html) · The 21 hairpins · 20:00 · Hard

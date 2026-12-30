@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.16 · Alpe d'Huez
+
+The shared test checked the 20:00 boundary in both modes. Matching the 2 course files for alpe against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.15 · Algarve Cliffs
 
 The shared test checked the 40:00 boundary in both modes. Matching the 2 course files for algarve against Ride before release kept the scenery check independent of the clock test.
