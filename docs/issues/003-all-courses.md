@@ -31,7 +31,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [024 — Antwerp Port Sprint in Class and Laps](024-antwerp-port-sprint.md)
 - [x] [025 — Arenberg Forest in Class and Laps](025-arenberg-forest.md)
 - [x] [026 — Philadelphia Art Museum Steps in Class and Laps](026-philadelphia-art-museum.md)
-- [ ] [027 — Atacama Desert in Class and Laps](027-atacama-desert.md)
+- [x] [027 — Atacama Desert in Class and Laps](027-atacama-desert.md)
 - [ ] [028 — Atlantic Ocean Road in Class and Laps](028-atlantic-ocean-road.md)
 - [ ] [029 — Col d'Aubisque in Class and Laps](029-col-aubisque.md)
 - [ ] [030 — Sixth Street, Austin in Class and Laps](030-sixth-street-austin.md)
