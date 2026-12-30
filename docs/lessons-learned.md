@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.3 · Prairie Paceline
+
+The accelerated clock and named scene checks caught missing gallery entries before the renderer port. The generic renderer uses many dynamic imports. Check the generated service worker manifest as well as the initial bundle to keep scenery on demand.
+
 ### 44.2 · Caribana Parade
 
 Opening the course from the gallery exposed the old mode restriction. The shared page object and accelerated clock let us compare a single class with a four-hour session. The line must be ahead of the start, even when the street repeats. Keep the chase distance relative to the track geometry and preserve the cyclist scale.

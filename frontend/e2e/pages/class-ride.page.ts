@@ -141,6 +141,11 @@ export class ClassRidePage {
   get parade() {
     return this.page.getByRole('img', { name: 'Caribana Parade', exact: true });
   }
+  scene(name: string) {
+    return this.page
+      .locator('.class-course canvas')
+      .and(this.page.getByRole('img', { name, exact: true }));
+  }
   get lapStatus() {
     return this.page.locator('.class-ride__lap');
   }

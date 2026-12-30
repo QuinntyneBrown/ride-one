@@ -10,9 +10,10 @@ are, and what to check on the real host.
 
 `npm run build` in `frontend/` writes `frontend/dist/ride/browser/`: `index.html`, the hashed
 scripts and stylesheet, the service worker (`ngsw-worker.js`, `ngsw.json`), the manifest, fonts,
-icons, the Ibiza Sunset Strip course and `staticwebapp.config.json`. That folder is
-the whole deployment (4.7 MB since slice 37.1 removed the worlds' music, ADR 0047; the Free plan
-holds 250 MB).
+icons, released course files, map previews and `staticwebapp.config.json`. Check the total build
+against the Free plan’s 250 MB limit before each release. The service worker caches course assets
+and individual scenery modules on first use. Verify the deployed commit against the last line of
+`ngsw-worker.js` after the deployment workflow succeeds.
 
 `staticwebapp.config.json` is the host's configuration. Its source is
 `frontend/projects/ride/public/staticwebapp.config.json`; change it there.

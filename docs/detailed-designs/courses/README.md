@@ -5,3 +5,7 @@
 Search the entire released catalog before windowing. Measure the scroll region and render visible rows plus two above and below. Reset on filter changes, restore the current item and position when returning. Use native controls and arrow keys across rows. Show recent rides first by default. Keep video and existing records accessible.
 
 Class uses one original plan, Laps uses the same plan modulo its duration. The active clock drives the lap recorder, resistance and line. Wrap only course position, keeping sound and ride time continuous. Use native scenery including interactive features, preserve Ride 1 cyclist and release the scene on exit. Keep the still and workout when rendering fails.
+
+## Course releases
+
+Use each map’s name, route, place, thumbnail and rating from the Ride catalog. Validate its stages against the file. Keep the gallery index separate from plan data. Use catalog IDs to retain separate results. The public asset path is courses/<world> with its original extension. Preserve the scene life cycle, camera framing and first-frame fallback. [Prairie Paceline](../../mocks/pages/courses/prairie.html) is the first port.

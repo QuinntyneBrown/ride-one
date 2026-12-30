@@ -95,7 +95,7 @@ being cut down to Telo Ride 1. What the one class needs is already built there a
 - **A solo class.** The video in sync, the plan driving resistance, the clock, pause, leave and
   finish.
 
-- **Courses.** Ride Ibiza Sunset Strip (20:00) and Caribana Parade (15:00) as Class or Laps. Ibiza Sunset Strip has a flyover before the class. Caribana Parade starts with the countdown. Both use the same solo cyclist, sound choices and intensity controls. The rider’s choice and records stay on the device.
+- **Courses.** Search by course, route or place and filter by difficulty, duration and climbing. Choose Class or Laps on any [released course](docs/issues/003-all-courses.md). Ibiza Sunset Strip has a flyover before the class. Caribana Parade starts with the countdown. All courses use the same solo cyclist, sound choices and intensity controls. The rider’s choice and records stay on the device.
 
 [`docs/journeys.md`](docs/journeys.md) lists what is carried over and what is left to build.
 

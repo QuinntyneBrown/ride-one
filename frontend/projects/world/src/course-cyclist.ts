@@ -460,6 +460,10 @@ export class CourseCyclistKit {
     });
   }
 
+  get wheelRadians(): number {
+    return this.spokeTexture.rotation;
+  }
+
   /** Turns every rider's wheels to where they are after `metres` of road. */
   roll(metres: number): void {
     this.spokeTexture.rotation = (-metres / WHEEL) % (Math.PI * 2);

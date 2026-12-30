@@ -10,7 +10,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 
 - [x] [004 — Courses and Ibiza Sunset Strip](004-ibiza-sunset-strip.md)
 - [x] [005 — Caribana Parade in Class and Laps](005-caribana-parade.md)
-- [ ] [006 — Prairie Paceline in Class and Laps](006-prairie-paceline.md)
+- [x] [006 — Prairie Paceline in Class and Laps](006-prairie-paceline.md)
 - [ ] [007 — Old Town Criterium in Class and Laps](007-old-town-criterium.md)
 - [ ] [008 — Cliffside Coast in Class and Laps](008-cliffside-coast.md)
 - [ ] [009 — Neon Docklands in Class and Laps](009-neon-docklands.md)
