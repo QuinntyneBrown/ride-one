@@ -69,3 +69,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Bay of Islands Group Ride](../../mocks/pages/courses/bayofislands.html) · Northland bay road · 61:20 · Moderate
 
 - [Beach Road, Melbourne](../../mocks/pages/courses/beachroad.html) · Port Phillip Bay · 45:50 · Moderate
+
+- [Bealach na Bà](../../mocks/pages/courses/bealach.html) · Applecross pass · 22:00 · Hard
