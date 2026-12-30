@@ -133,6 +133,12 @@ is its "output" in kJ, and the class's hard intervals are its "efforts". The cou
 above is the "flyover", the three seconds before the clock starts the "countdown", the banner
 at 20:00 the "finish banner", and the seconds after it the "roll-out".
 
+## Issue tracking
+
+Track work in `docs/issues/`. Copy [TEMPLATE.md](docs/issues/TEMPLATE.md) and follow the
+[issue conventions](docs/issues/README.md). Run `npm run issues` from `frontend/` to browse.
+Do not use GitHub Issues.
+
 ## Prefer best practice
 
 Choose the platform's established best practice (Angular, Playwright, WCAG) over the

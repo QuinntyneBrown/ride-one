@@ -5,6 +5,7 @@
   "packageManager": "npm@11.19.1",
   "scripts": {
     "ng": "ng",
+    "issues": "node ../tools/issues-viewer/server.mjs",
     "start": "ng serve ride",
     "build": "ng build ride",
     "bundle:size": "node scripts/bundle-size.mjs",
