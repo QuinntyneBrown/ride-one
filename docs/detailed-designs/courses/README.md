@@ -49,3 +49,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Angkor Temples](../../mocks/pages/courses/angkor.html) · Temple Road · 59:00 · Moderate
 
 - [Angliru](../../mocks/pages/courses/angliru.html) · Cueña les Cabres · 40:00 · Brutal
+
+- [Antwerp Port Sprint](../../mocks/pages/courses/antwerp.html) · Scheldt Quays · 50:00 · Hard
