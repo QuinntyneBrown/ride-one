@@ -67,3 +67,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Bathsheba, Barbados](../../mocks/pages/courses/bathsheba.html) · East Coast Road · 25:00 · Easy
 
 - [Bay of Islands Group Ride](../../mocks/pages/courses/bayofislands.html) · Northland bay road · 61:20 · Moderate
+
+- [Beach Road, Melbourne](../../mocks/pages/courses/beachroad.html) · Port Phillip Bay · 45:50 · Moderate

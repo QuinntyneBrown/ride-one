@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.30 · Beach Road, Melbourne
+
+The shared test checked the 45:50 boundary in both modes. Matching the 2 course files for beachroad against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.29 · Bay of Islands Group Ride
 
 The shared test checked the 61:20 boundary in both modes. Matching the 2 course files for bayofislands against Ride before release kept the scenery check independent of the clock test.
