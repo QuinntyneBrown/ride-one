@@ -25,3 +25,5 @@ Keep gallery state while viewing details. Remove the inactive landmark and its o
 On production builds, stage the ported files outside the app before building. Configure a versioned URL in the document and use it for the renderer’s course fetches and Three.js loads. Keep the logical course path for scenery selection. Cache requested files on demand. Local builds resolve the same paths locally. Use the existing still fallback on load failure. Test both paths using a local fixture.
 
 - [Vice City](../../mocks/pages/courses/vicecity.html) · Ocean Drive to the Causeway · 30:00 · Moderate
+
+- [Col du Granit](../../mocks/pages/courses/granite.html) · Col du Granit (no separate route name) · 30:00 · Brutal

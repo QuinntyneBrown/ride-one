@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.9 · Col du Granit
+
+The shared test checked the 30:00 boundary in both modes. Matching the 5 course files for granite against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.8 · Vice City
 
 The shared test checked the 30:00 boundary in both modes. Matching the 2 course files for vicecity against Ride before release kept the scenery check independent of the clock test.
