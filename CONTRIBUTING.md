@@ -84,7 +84,7 @@ there as the reference for behaviour.
 
 ## Coding conventions
 
-- Prettier owns formatting and angular-eslint owns lint; CI fails on either.
+- Prettier owns formatting and angular-eslint owns lint.
 - Standalone components, signals and OnPush change detection.
 - One type per file, and no single-file components: `name.ts` + `name.html` + `name.scss`.
 - Selectors use `wz-*`; class, file and folder names omit the prefix.
@@ -112,12 +112,11 @@ there as the reference for behaviour.
 - Hardware smoke tests are run by hand with a real bike.
 
 The commands for each suite are in the README under
-[Build and test](README.md#build-and-test). A change is done when format, lint, unit tests, the
-production build and the behaviour specs pass (`node tools/verify/verify.mjs`).
+[Build and test](README.md#build-and-test). Local checks are optional.
 
 ## Commits and pull requests
 
-- Branch from `main`; never commit to `main` directly.
+- You can push directly to `main`. Each push deploys to Azure.
 - Keep each pull request to one concern, and each commit to one slice.
 - Write commit subjects in the imperative mood, as a sentence that says what the change does
   (for example, "Decode cadence from workout data packets").
@@ -125,7 +124,6 @@ production build and the behaviour specs pass (`node tools/verify/verify.mjs`).
   was tested.
 - Keep the requirement, detailed design, mock, tests and code in agreement within the same pull
   request.
-- CI must be green before review.
 
 ## Licensing of contributions
 

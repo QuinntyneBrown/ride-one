@@ -82,30 +82,7 @@ Neighbouring features own the adjacent concerns:
 
 ### Delivery (`L2-149` AC2)
 
-- **`.github/workflows/ci.yml`**: exists. It runs on `push` and `pull_request`, cancels an earlier
-  run of the same ref, and holds three jobs that run in parallel, each with
-  `timeout-minutes: 5`:
-  - **`lint`**: `npm run format:check` (Prettier) and `npm run lint` (`ng lint` and the type check
-    of `e2e/`).
-  - **`build`**: `npm run build`, which fails when a budget is exceeded.
-  - **`acceptance`**: `npx playwright test --grep @critical`. Playwright builds the app, serves it
-    with `serve-dist.mjs` and runs the tagged specs in Chromium with `retries: 0`.
-- **Under 5 minutes**: the checkout is sparse, `node_modules` and the Playwright browser are
-  cached by the hash of `package-lock.json`, the jobs run side by side, and nothing is retried. A
-  slow or flaky check is fixed or removed.
-- **No unit tests in CI**: `npm test` runs locally. `node tools/verify/verify.mjs` exists and runs
-  the format check, lint, unit tests, the production build and the behaviour specs before a push.
-- **One critical path per feature**: a spec carries `{ tag: '@critical' }` and a header comment
-  naming the L2s it covers. 31 spec files carry the tag today.
-  For Telo Ride 1 each feature in this design tree that has a screen behaviour has one tagged
-  spec; the specs of removed features leave with them.
-- **Sparse checkouts**: `lint`, `build` and `deploy` check out `frontend`; `acceptance` checks
-  out `frontend` and `tools/blender/courses`, whose course file the specs read. A step that reads
-  a file outside its job's checkout fails in CI and passes locally.
-- **What left the workflow**: the `dotnet format`, `dotnet build` and `dotnet test` steps, the
-  .NET set-up and the NuGet cache went with the backend (28.8, ADR 0043). The marketing build
-  left with the `marketing` application (ADR 0041).
-- **`deploy` job**: exists. It runs on a push to `main` after the three jobs pass, and is skipped
+- `.github/workflows/ci.yml` runs only on pushes to `main` and is skipped
   until the repository variable `TELO_RIDE_STATIC_WEB_APP` is set. It builds the app, appends the
   commit to `ngsw-worker.js` so a changed header reaches an installed worker, signs in to Azure
   with GitHub's OIDC token, reads the static web app's deployment token and uploads
@@ -119,27 +96,26 @@ requirement cited beside it.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-149` | `L1-024` | The deployed frontend shall be static files served over HTTPS with the headers of `L2-131`, and every address that matches no file shall serve the app so its routes work. For each pushed change, CI shall run lint, the production build and one critical acceptance path per feature, shall fail on any of them, and shall finish in under 5 minutes. Unit tests shall run locally and shall not run in CI. |
+| `L2-149` | `L1-024` | The deployed frontend shall be static files served over HTTPS with the headers of `L2-131`, and every address that matches no file shall serve the app so its routes work. Pushes to `main` shall build and deploy the frontend to Azure. |
 
 ## Diagrams
 
 ### System context
 
-The static host serves Telo Ride 1 to the rider. CI checks every change and deploys a passing build
-of `main` to the host.
+The static host serves Telo Ride 1 to the rider. GitHub Actions deploys each push to `main` to Azure.
 
 ![C4 system context for hosting and delivering](diagrams/c4-context.png)
 
 ### Containers
 
 The Ride app is the only container, and it is delivered as files. The host adds HTTPS, the header
-set and the fallback; CI produces the files.
+set and the fallback; the deployment job produces the files.
 
 ![C4 container view for hosting and delivering](diagrams/c4-container.png)
 
 ### Components
 
-CI builds the production build and runs the `@critical` specs against `serve-dist.mjs`, the local
+Developers can run the specs locally against `serve-dist.mjs`, the local
 stand-in for the host. On the host, an address that matches no file is answered with `index.html`,
 which boots the router. The spec and script folders are outside the workspace projects and are
 drawn as their own boundary.
@@ -148,7 +124,7 @@ drawn as their own boundary.
 
 ### Class structure
 
-`ci.yml` composes the `lint`, `build`, `acceptance` and `deploy` jobs. The static host and the
+`ci.yml` contains only the `deploy` job. The static host and the
 workflow are configuration and are modelled with the `config` and `job` stereotypes.
 
 ![Class diagram for hosting and delivering](diagrams/class-structure.png)

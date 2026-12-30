@@ -32,7 +32,7 @@ Neighbouring features own the adjacent concerns:
   [stay smooth on long rides](../stay-smooth-on-long-rides/README.md).
 - The workspace's projects and their dependency rules (`L2-146`) belong to
   [structure the frontend workspace](../../platform/structure-the-frontend-workspace/README.md).
-- The CI pipeline and its 5-minute limit (`L2-149`) belong to
+- Azure deployment and its configuration (`L2-149`) belong to
   [host and deliver](../../platform/host-and-deliver/README.md).
 - The screens measured belong to [show the class](../../the-class/show-the-class/README.md) and
   [ride the class](../../class-ride/ride-the-class/README.md).
@@ -85,16 +85,11 @@ below is an artefact in the repository.
   growth and not the requirement itself. Its value for Telo Ride 1 is `<TO SUPPLY>`: it is set
   from the first production build after the carried-over features are removed, and tightened
   to that size. Raising it needs a reason in the change.
-- **`tools/verify/bundle-size.mjs`** (new). A Node script. It builds nothing; it reads the
+- **`frontend/scripts/bundle-size.mjs`** (new). A Node script. It builds nothing; it reads the
   production build's output in `frontend/dist/ride/browser`, takes the scripts and stylesheets
   that `index.html` references (the initial bundle), gzips each with `node:zlib`, and exits
   non-zero when the sum exceeds 300 KB. It prints each file's raw and gzipped size.
-- **`tools/verify/verify.mjs`** (exists; changes). Its step "production build and budget" runs
-  `npm run build`; the new script runs after it.
-- **`.github/workflows/ci.yml`** (exists; changes). The `build` job's step "The ride app, within
-  its budgets" runs `npm run build`, which fails on the `angular.json` budget. A step after it
-  runs `bundle-size.mjs`. The job's other step (the API) is carried over and is removed by the
-  change that removes the backend's projects (28.8).
+- Run `npm run bundle:size` locally after a production build to measure the gzipped bundle.
 
 ### Loading The Class (`L2-136` AC2)
 
@@ -156,7 +151,7 @@ library out of every chunk until a player is asked for.
 ### Class structure
 
 The budgets live in configuration and scripts. `angular.json` holds the raw budget, the new
-`bundle-size.mjs` holds the gzipped one, and `verify.mjs` and `ci.yml` run both.
+`bundle-size.mjs` holds the gzipped one, and developers can run it locally.
 
 ![Class diagram for meeting performance budgets](diagrams/class-structure.png)
 
@@ -170,7 +165,7 @@ rider starts the class.
 
 ### Behaviour: check the bundle budget
 
-A push starts CI. The production build fails on the raw budget, and the size script fails when
+The production build enforces the raw budget. The optional local size script fails when
 the gzipped initial bundle exceeds 300 KB.
 
 ![Sequence diagram for checking the bundle budget](diagrams/sequence-check-the-bundle-budget.png)

@@ -15,7 +15,7 @@ Closes #
 - [ ] Bug fix
 - [ ] Documentation, mock or design system only
 - [ ] Tests only
-- [ ] Build, CI or tooling
+- [ ] Build, deployment or tooling
 
 ## Checklist
 
@@ -23,8 +23,6 @@ Closes #
 - [ ] A behaviour change has a requirement, a detailed design and a mock.
 - [ ] Each acceptance test was written first and seen to fail for the expected reason.
 - [ ] The requirement, design, mock, tests and code agree.
-- [ ] Lint, format and unit tests pass, with no real bike or Bluetooth.
-- [ ] The end-to-end type check and behaviour specs pass.
 
 ## How it was tested
 

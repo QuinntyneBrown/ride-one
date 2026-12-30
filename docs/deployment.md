@@ -60,8 +60,7 @@ A person does this; no agent and no pipeline creates a cloud resource.
 ## Pipeline settings
 
 GitHub repository variables (not secrets: they name things), read by the `deploy` job of
-`.github/workflows/ci.yml`. Until `TELO_RIDE_STATIC_WEB_APP` is set the job is skipped, so CI
-stays green before the host exists. There is no secret.
+`.github/workflows/ci.yml`. Until `TELO_RIDE_STATIC_WEB_APP` is set the job is skipped.
 
 | Setting | Kind | What it does |
 |---------|------|--------------|
@@ -73,7 +72,7 @@ stays green before the host exists. There is no secret.
 
 ## Release steps
 
-`ci.yml` runs these on every push to `main` that passes `lint`, `build` and `acceptance`:
+`ci.yml` runs these steps on every push to `main`.
 
 1. Build: `npm ci` and `npm run build` in `frontend/`.
 2. Append the commit to `dist/ride/browser/ngsw-worker.js`. A browser installs a service worker

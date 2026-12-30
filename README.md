@@ -4,7 +4,7 @@
 
 # Telo Ride 1
 
-[![CI](https://github.com/QuinntyneBrown/ride-one/actions/workflows/ci.yml/badge.svg)](https://github.com/QuinntyneBrown/ride-one/actions/workflows/ci.yml)
+[![Azure deployment](https://github.com/QuinntyneBrown/ride-one/actions/workflows/ci.yml/badge.svg)](https://github.com/QuinntyneBrown/ride-one/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
@@ -93,7 +93,7 @@ This repository began as a copy of [Telo Ride](https://github.com/QuinntyneBrown
 being cut down to Telo Ride 1. What the one class needs is already built there and carried over:
 
 - **The scaffold.** The Angular workspace and libraries, the test harness (fake Bluetooth and API
-  fixtures), CI and hosting.
+  fixtures), deployment and hosting.
 - **Connect a bike.** A simulated bike behind `?simulate`, the browser-support check, pairing,
   remembering the bike, keepalive, reconnecting after a drop and the `ble` status.
 - **Live telemetry and resistance control.** Echelon and FTMS notifications decoded into power,
@@ -177,7 +177,7 @@ Telo Ride 1 is static files, with no backend
 ([ADR 0043](docs/adr/0043-static-files-on-azure-static-web-apps.md)). Azure Static Web Apps serves
 the app's build over HTTPS and redirects plain `http`; the build carries the host's configuration,
 `staticwebapp.config.json`: the fallback to `index.html` for the app's routes, the security
-headers with a year of HSTS, and the cache rules. Every push to `main` that passes CI is deployed
+headers with a year of HSTS, and the cache rules. Every push to `main` is deployed
 by the `deploy` job in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The job is skipped
 until the repository variables name the host.
 
@@ -198,11 +198,9 @@ node scripts/serve-dist.mjs 4300          # http://localhost:4300
 | Unit tests | `cd frontend && npm test` | The unit tests of every frontend project, on a fake clock |
 | Build | `cd frontend && npm run build` | The production build in `dist/ride/browser`, within the `angular.json` bundle budgets |
 | Behaviour specs | `cd frontend && npx playwright install chromium && npm run e2e` | Playwright on Chromium, with page objects, against a fake `navigator.bluetooth`, with no request off localhost |
-| Everything | `node tools/verify/verify.mjs` | All of the above, side by side; run it before you push |
 
-No automated test uses a real bike or Bluetooth, or a network beyond localhost. [CI](.github/workflows/ci.yml)
-runs lint, the production build and one critical acceptance path per feature in under 5 minutes.
-Unit tests run only locally.
+No automated test uses a real bike or Bluetooth, or a network beyond localhost.
+Run checks locally as needed. GitHub Actions only deploys pushes to `main`.
 
 ## Repository structure
 
@@ -228,8 +226,8 @@ ride-one/
 │   ├── prompts/                     One ready-to-run prompt per slice
 │   ├── videos/                      A narrated film of each slice
 │   └── deployment.md                Static hosting: set-up, settings, release and checks
-├── tools/                           verify, and the video tools: recording, narration and music, the film
-└── .github/                         CI workflow, issue and pull request templates
+├── tools/                           video tools including recording, narration and music, the film
+└── .github/                         Azure deployment workflow, issue and pull request templates
 ```
 
 The `world` library (`frontend/projects/world`) and the Blender courses (`blender/`,

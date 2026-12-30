@@ -53,3 +53,4 @@
 | [0049](0049-a-ride-is-shaped-like-a-race-for-one.md) | A ride is shaped like a race for one: five screens, with Ibiza Flyover before a ride in Ibiza | Accepted, amended by 0050 |
 | [0050](0050-intensity-and-the-sound-of-a-ride-in-ibiza.md) | Intensity for every ride, and four sounds for a ride in Ibiza, one of them YouTube with its picture hidden | Accepted |
 | [0051](0051-fix-connection-is-part-of-connect-bike.md) | When the bike will not connect, Connect Bike walks the rider through fixing it | Accepted |
+| [0052](0052-deploy-main-directly.md) | Deploy main directly to Azure | Accepted |

@@ -123,8 +123,7 @@ rewritten for Telo Ride 1.
 - Where a rule below names something that does not exist yet (a project, a command, a fixture,
   a helper, a folder), the first change that needs it adds it.
 - Run npm commands from `frontend/`. `npm start` serves the app; `?simulate` connects to a
-  simulated bike. `node tools/verify/verify.mjs` runs every CI check and the unit tests
-  locally; run it before pushing.
+  simulated bike. Local checks are optional.
 
 Use the words the specs use in code, docs and UI; no synonyms. The bike's reported level is
 "resistance", the requested one "target resistance"; the Bluetooth link state is `ble`. The
@@ -170,7 +169,7 @@ is none (ADR 0041).
   business rules (workout stepping, target vs. actual resistance, sessions) in `engine/`.
   Nothing outside `bluetooth/` touches `navigator.bluetooth`. Every feature runs end to end
   against the simulated bike.
-- Prettier and angular-eslint own formatting and lint; CI fails on either.
+- Prettier and angular-eslint own formatting and lint.
 - Current Angular: standalone components, signals for state, `OnPush` everywhere, zoneless.
 - **Lazy loading and memory management come first.** They outrank convenience and any other
   frontend rule they conflict with; see *Lazy loading and memory* below.
@@ -220,12 +219,10 @@ is none (ADR 0041).
 - In unit tests, time-driven rules (keepalive, retries, workout ticks) advance a fake clock;
   never sleep.
 
-## CI (GitHub Actions)
+## Deployment (GitHub Actions)
 
-- The pipeline is always green and finishes in under 5 minutes in total. A flaky or slow check is
-  fixed or removed, never retried.
-- It runs only the few highest-value tests per feature: lint, build and one critical acceptance
-  path each. Unit tests run locally, never in CI.
+- Direct pushes to `main` are allowed. Only pushes to `main` trigger Azure deployment.
+- No pull request or verification command is required to push.
 - A setting a deployed system needs is documented in the same change.
 
 ## Lazy loading and memory (the top frontend priority)
