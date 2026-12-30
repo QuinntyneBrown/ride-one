@@ -27,7 +27,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [020 — Amsterdam Canals in Class and Laps](020-amsterdam-canals.md)
 - [x] [021 — Els Àngels, Girona in Class and Laps](021-els-angels.md)
 - [x] [022 — Angkor Temples in Class and Laps](022-angkor-temples.md)
-- [ ] [023 — Angliru in Class and Laps](023-alto-angliru.md)
+- [x] [023 — Angliru in Class and Laps](023-alto-angliru.md)
 - [ ] [024 — Antwerp Port Sprint in Class and Laps](024-antwerp-port-sprint.md)
 - [ ] [025 — Arenberg Forest in Class and Laps](025-arenberg-forest.md)
 - [ ] [026 — Philadelphia Art Museum Steps in Class and Laps](026-philadelphia-art-museum.md)
