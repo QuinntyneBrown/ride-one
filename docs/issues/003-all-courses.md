@@ -33,7 +33,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [026 — Philadelphia Art Museum Steps in Class and Laps](026-philadelphia-art-museum.md)
 - [x] [027 — Atacama Desert in Class and Laps](027-atacama-desert.md)
 - [x] [028 — Atlantic Ocean Road in Class and Laps](028-atlantic-ocean-road.md)
-- [ ] [029 — Col d'Aubisque in Class and Laps](029-col-aubisque.md)
+- [x] [029 — Col d'Aubisque in Class and Laps](029-col-aubisque.md)
 - [ ] [030 — Sixth Street, Austin in Class and Laps](030-sixth-street-austin.md)
 - [ ] [031 — Bathsheba, Barbados in Class and Laps](031-bathsheba-barbados.md)
 - [ ] [032 — Bay of Islands Group Ride in Class and Laps](032-bay-of-islands.md)

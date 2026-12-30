@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.26 · Col d'Aubisque
+
+The shared test checked the 33:00 boundary in both modes. Matching the 2 course files for aubisque against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.25 · Atlantic Ocean Road
 
 The shared test checked the 30:00 boundary in both modes. Matching the 2 course files for atlanticroad against Ride before release kept the scenery check independent of the clock test.

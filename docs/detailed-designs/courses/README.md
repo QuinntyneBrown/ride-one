@@ -59,3 +59,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Atacama Desert](../../mocks/pages/courses/atacama.html) · The salar road · 50:00 · Hard
 
 - [Atlantic Ocean Road](../../mocks/pages/courses/atlanticroad.html) · Storseisundet Bridge · 30:00 · Hard
+
+- [Col d'Aubisque](../../mocks/pages/courses/aubisque.html) · Cirque du Litor · 33:00 · Hard
