@@ -13,6 +13,7 @@ const BUFFERING = 3;
 interface YtPlayer {
   getIframe(): HTMLIFrameElement;
   getCurrentTime(): number;
+  getDuration(): number;
   playVideo(): void;
   pauseVideo(): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
@@ -65,11 +66,13 @@ function loadApi(document: Document): Promise<YtNamespace> {
 export class YouTubeVideoPlayer implements VideoPlayer {
   private readonly current = signal<PlayerState>('loading');
   private player: YtPlayer | null = null;
+  private wantsPlay = false;
   private destroyed = false;
 
   readonly state = this.current.asReadonly();
 
   async load(host: HTMLElement, videoId: string, options: PlayerOptions): Promise<void> {
+    this.wantsPlay = options.autoplay;
     let api: YtNamespace;
     try {
       api = await loadApi(host.ownerDocument);
@@ -95,14 +98,24 @@ export class YouTubeVideoPlayer implements VideoPlayer {
       },
       events: {
         onReady: ({ target }: YtEvent) => {
+          if (this.destroyed) return;
           const frame = target.getIframe();
           frame.setAttribute('title', options.title);
           if (!options.controls) frame.setAttribute('tabindex', '-1');
-          if (!options.autoplay) return;
-          target.seekTo(options.startSeconds, true);
+          if (!this.wantsPlay) return;
+          const duration = options.repeat ? target.getDuration?.() : 0;
+          target.seekTo(
+            duration > 0 ? options.startSeconds % duration : options.startSeconds,
+            true,
+          );
           target.playVideo();
         },
-        onStateChange: ({ data }: YtEvent) => {
+        onStateChange: ({ data, target }: YtEvent) => {
+          if (this.destroyed) return;
+          if (data === 0 && options.repeat && this.wantsPlay) {
+            target.seekTo(0, true);
+            target.playVideo();
+          }
           if (data === PLAYING) this.current.set('playing');
           else if (data === PAUSED) this.current.set('paused');
           else if (data === BUFFERING) this.current.set('buffering');
@@ -116,11 +129,16 @@ export class YouTubeVideoPlayer implements VideoPlayer {
     return this.player?.getCurrentTime() ?? 0;
   }
 
+  duration(): number {
+    return this.player?.getDuration?.() ?? 0;
+  }
   play(): void {
+    this.wantsPlay = true;
     this.player?.playVideo();
   }
 
   pause(): void {
+    this.wantsPlay = false;
     this.player?.pauseVideo();
   }
 

@@ -85,16 +85,20 @@
   @if (youtubeChosen()) {
     <fieldset class="class-sound__group">
       <legend class="class-sound__legend">Video</legend>
-      <label class="class-sound__option">
-        <input
-          type="radio"
-          name="class-sound-video"
-          value="default"
-          [checked]="video() === 'default'"
-          (change)="videoChange.emit('default')"
-        />
-        <span class="class-sound__text">Default video</span>
-      </label>
+      @for (entry of playlist(); track entry.key) {
+        <label class="class-sound__option">
+          <input
+            type="radio"
+            name="class-sound-video"
+            [value]="entry.key"
+            [checked]="video() === entry.key"
+            (change)="videoChange.emit(entry.key)"
+          />
+          <span class="class-sound__text"
+            >{{ entry.title }}<span class="class-sound__hint">{{ entry.videoId }}</span></span
+          >
+        </label>
+      }
       <label class="class-sound__option">
         <input
           type="radio"
@@ -109,5 +113,16 @@
         >
       </label>
     </fieldset>
+  }
+  @if (youtube()) {
+    <button
+      wz-button
+      type="button"
+      variant="raised"
+      aria-haspopup="dialog"
+      (click)="escape(); manage.emit()"
+    >
+      Manage music
+    </button>
   }
 </div>

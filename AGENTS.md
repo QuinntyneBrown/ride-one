@@ -26,8 +26,9 @@ screens and no menus:
    intensity control from 0 to 10, like a volume control, makes every interval from then on
    harder or easier (5 is the class as it is). On both courses the rider chooses the sound: one track,
    *Beautiful Boom Bap* (Music_Unlimited, Pixabay), the marketing film's music, self-hosted; no
-   music; a YouTube video in the course's top-right corner (a default video or the class video,
-   in time with the ride); or that video's audio alone (ADR 0050). Always solo, so the rider can
+   music; a YouTube video in the course's top-right corner from a device-local playlist or the class video
+   in time with the ride, or that video's audio alone (ADRs 0050 and 0054). Sound opens Manage music
+   to add, name, reorder and remove videos. The selected playlist video repeats. Always solo, so the rider can
    pause, leave or finish.
    At 20:00 a finish banner shows the output, the target resistance eases off, and the video or
    the course carries on for a few seconds (the roll-out) before Class Done opens on its own.
@@ -200,9 +201,8 @@ is none (ADR 0041).
   its unit tests, never in a component.
 - Each service has a contract and an injection token in `api`; components depend on the token.
 - **No inline forms.** Button-triggered editing opens a CDK Dialog or navigates to a screen.
-  Never hand-roll modals. The diagnostic recording's dialog is the one exception: it is the
-  platform's `<dialog>` element, because the CDK would grow every rider's initial bundle for a
-  dialog no rider can open (ADR 0048).
+  Never hand-roll modals. Diagnostic recording and Manage music use the platform's
+  `<dialog>` element to keep CDK out of the initial bundle (ADRs 0048 and 0054).
 - A contract refuses with an error whose `code` a screen branches on; the rider sees a generic
   message. Device names and error strings are data, rendered as text, never as HTML.
 - Every interaction works by touch on a phone and by keyboard on a desktop; touch targets are

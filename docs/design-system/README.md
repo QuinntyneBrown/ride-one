@@ -202,3 +202,7 @@ Not done: the 360px and 1280px captures were not read for every page in both the
 ## Class and Laps
 
 The home screen uses two pressed buttons above the ride details with a 44 px minimum target and primary fill on the selected button. Laps replaces Ride with. The course shows a compact status strip for lap, elapsed time, output and Finish. A short completion message replaces the lap number at the line. Class Done uses the verdict for completed laps and the best fact for best lap output. See [Journey 42](../mocks/pages/the-class/laps.html).
+
+## Manage music
+
+[Sound](../mocks/pages/class-ride/playlist.html) lists the saved videos above the class video. [Manage music](../mocks/dialogs/manage-music/default.html) uses a scrollable panel, editable names, move and remove controls, a link and name field, and Cancel and Save. Targets are at least 44 px. Validation messages appear beside the fields.

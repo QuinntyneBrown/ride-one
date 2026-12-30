@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ViewContainerRef,
+  inject,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   Button,
@@ -66,6 +72,14 @@ export default class ClassRidePage {
   /** The selected course and loading still. */
   protected readonly course = this.store.laps ? CARIBANA : IBIZA_SUNSET_STRIP;
 
+  private readonly container = inject(ViewContainerRef);
+  private readonly destroyRef = inject(DestroyRef);
+  protected async manageMusic(): Promise<void> {
+    const { ManageMusic } = await import('./manage-music/manage-music');
+    if (this.destroyRef.destroyed || this.container.length) return;
+    const editor = this.container.createComponent(ManageMusic);
+    editor.instance.closed.subscribe(() => editor.destroy());
+  }
   constructor() {
     // Class Ride has the screen: the countdown begins, "3" with the bike already set (L2-180 AC1).
     this.store.beginCountdown();

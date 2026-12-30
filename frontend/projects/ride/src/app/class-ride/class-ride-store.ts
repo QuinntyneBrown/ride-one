@@ -54,13 +54,6 @@ import {
 import type { RidePhase } from './ride-phase';
 import { type StatView, cadenceStat, powerStat } from './stat-view';
 
-/** The video a YouTube sound plays in Ibiza unless the rider chose the class's own (L2-186, ADR 0050). */
-export const DEFAULT_VIDEO: YouTubeSource = {
-  videoId: 'xfgZRgPkoME',
-  syncOffsetSeconds: 0,
-  title: 'Default video',
-};
-
 /** A video the ride plays, and the video time at which the ride's 0:00 stands. */
 interface YouTubeSource {
   readonly videoId: string;
@@ -319,6 +312,7 @@ export class ClassRideStore {
 
   /** The rider's sound in Ibiza and the video a YouTube sound plays, kept on the device (L2-185). */
   readonly sound = this.soundChoice.sound;
+  readonly playlist = this.soundChoice.playlist;
   readonly soundVideo = this.soundChoice.video;
   /**
    * The video a YouTube sound plays in Ibiza, and whether only its sound is wanted, or `null` with Music or No music
@@ -329,14 +323,10 @@ export class ClassRideStore {
     const ride = this.loaded();
     if (this.way === 'video' || !ride || (sound !== 'youtube-video' && sound !== 'youtube-audio'))
       return null;
-    const source: YouTubeSource =
-      this.soundChoice.video() === 'class'
-        ? {
-            videoId: ride.video.videoId,
-            syncOffsetSeconds: ride.video.syncOffsetSeconds,
-            title: ride.title,
-          }
-        : DEFAULT_VIDEO;
+    const entry = this.playlist().find((v) => v.key === this.soundVideo());
+    const source: YouTubeSource = entry
+      ? { videoId: entry.videoId, title: entry.title, syncOffsetSeconds: 0 }
+      : { ...ride.video, title: 'Intervals to the Beat' };
     return { ...source, audio: sound === 'youtube-audio' };
   });
   /** Whether the chosen YouTube video cannot play: a notice under the course says so (L2-186 AC6). */
@@ -418,6 +408,7 @@ export class ClassRideStore {
             controls: false,
             autoplay: !parked,
             title: source.title,
+            repeat: this.repeating(),
           })
           // "Go!" came while the player was still loading: it plays on from the clock.
           .then(() => {
@@ -435,7 +426,17 @@ export class ClassRideStore {
     return this.pausedByRider() || this.pausedByBike();
   }
 
-  /** The video time at which the ride's 0:00 stands: the class video's offset, or the chosen YouTube video's. */
+  private repeating(): boolean {
+    return this.way !== 'video' && this.soundVideo() !== 'class';
+  }
+
+  /** Repeated videos follow active ride time, including across lap boundaries. */
+  private videoElapsed(player: VideoPlayer): number {
+    const elapsed = this.clock.elapsedMs() / 1000;
+    const duration = this.repeating() ? player.duration() : 0;
+    return duration > 0 ? elapsed % duration : elapsed;
+  }
+
   private syncOffset(): number {
     if (this.way !== 'video') return this.youtube()?.syncOffsetSeconds ?? 0;
     return this.loaded()?.video.syncOffsetSeconds ?? 0;
@@ -646,7 +647,7 @@ export class ClassRideStore {
   private carryOn(): void {
     this.clock.resume();
     const player = this.player();
-    player?.seekTo(this.syncOffset() + this.clock.elapsedMs() / 1000);
+    player?.seekTo(this.syncOffset() + this.videoElapsed(player));
     player?.play();
   }
 
@@ -655,7 +656,7 @@ export class ClassRideStore {
     if (player?.state() !== 'playing') return;
     // A player that became ready during a pause starts playing on its own; it follows the pause instead.
     if (this.held()) return player.pause();
-    const elapsed = this.clock.elapsedMs() / 1000;
+    const elapsed = this.videoElapsed(player);
     const seek = this.sync.check(player.currentTime(), elapsed, this.syncOffset());
     if (seek !== null) player.seekTo(seek);
   }

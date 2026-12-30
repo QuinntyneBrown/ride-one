@@ -1663,3 +1663,9 @@ a.fix-card:hover, button.fix-card:hover, label.fix-card:hover { background: var(
 .the-class__mode { display: flex; gap: var(--space-2); margin-bottom: var(--space-2); }
 .the-class__mode .btn { flex: 1; min-height: 44px; }
 .class-ride__lap { position: absolute; bottom: var(--space-2); left: 50%; transform: translateX(-50%); padding: var(--space-2); border-radius: var(--space-2); width: max-content; max-width: 68%; background: var(--color-ink); color: var(--color-fg); font-weight: 700; text-align: center; }
+
+.manage-music { background: var(--color-panel); color: var(--color-fg); width: min(32rem,90vw); border: 0; padding: var(--space-5); border-radius: var(--radius-xl); }
+.manage-music li,.manage-music footer {display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap; margin-block:var(--space-3)}
+.manage-music input,.manage-music button {min-height:44px; min-width:44px; max-width:100%}
+.manage-music input {display:block; background:var(--color-raised);color:var(--color-fg);border:1px solid var(--color-line-strong)}
+.manage-music [role=alert]{color:var(--color-heart-fg)}

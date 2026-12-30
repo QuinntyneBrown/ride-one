@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
-import type { RideSound, Sound, SoundVideo } from '@telo/api';
+import { DEFAULT_ID, playlistEntry } from './playlist';
+import type { PlaylistVideo, RideSound, Sound, SoundVideo } from '@telo/api';
 
 /** Where the sound lives in localStorage. */
 export const RIDE_SOUND_KEY = 'telo-ride.sound';
@@ -9,10 +10,14 @@ export const RIDE_SOUND_VIDEO_KEY = 'telo-ride.sound-video';
 export const RIDE_MUSIC_OFF_KEY = 'telo-ride.music';
 
 const SOUNDS: readonly Sound[] = ['music', 'none', 'youtube-video', 'youtube-audio'];
-const VIDEOS: readonly SoundVideo[] = ['default', 'class'];
+export const PLAYLIST_KEY = 'telo-ride.playlist';
+const INITIAL: readonly PlaylistVideo[] = [
+  { key: 'default', videoId: DEFAULT_ID, title: 'Default video' },
+  { key: 'youtube:uxzgYztkaB4', videoId: 'uxzgYztkaB4', title: 'Video 2' },
+];
 
 /**
- * The rider's sound for a ride in Ibiza as two values in localStorage (L2-185 AC3), read synchronously so the ride
+ * Course sound, selection and playlist in localStorage (L2-185 AC3, L2-194), read synchronously so the ride
  * opens on it. Nothing kept is Music with the default video; the music kept "off" by the Music toggle reads as No music
  * (AC4). A value it does not know, or storage the browser refuses, counts as never kept (L2-129).
  */
@@ -20,8 +25,12 @@ const VIDEOS: readonly SoundVideo[] = ['default', 'class'];
 export class RideSoundStore implements RideSound {
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly chosen = signal<Sound>(this.readSound());
+  private readonly entries = signal(this.readPlaylist());
+  readonly playlist = this.entries.asReadonly();
   private readonly chosenVideo = signal<SoundVideo>(
-    this.read(RIDE_SOUND_VIDEO_KEY, VIDEOS) ?? 'default',
+    this.read(RIDE_SOUND_VIDEO_KEY, ['class', ...this.playlist().map((v) => v.key)] as const) ??
+      this.playlist()[0]?.key ??
+      'class',
   );
 
   readonly sound = this.chosen.asReadonly();
@@ -35,6 +44,40 @@ export class RideSoundStore implements RideSound {
   chooseVideo(video: SoundVideo): void {
     this.chosenVideo.set(video);
     this.keep(RIDE_SOUND_VIDEO_KEY, video);
+  }
+
+  savePlaylist(entries: readonly PlaylistVideo[]): boolean {
+    const list = entries
+      .map(({ videoId, title }) => playlistEntry(videoId, title))
+      .filter((entry) => entry !== null);
+    this.entries.set(list);
+    const saved = this.keep(
+      PLAYLIST_KEY,
+      JSON.stringify(list.map(({ title, videoId }) => ({ title, videoId }))),
+    );
+    if (this.video() !== 'class' && !list.some((entry) => entry.key === this.video())) {
+      this.chosenVideo.set(list[0]?.key ?? 'class');
+      return saved && this.keep(RIDE_SOUND_VIDEO_KEY, this.video());
+    }
+    return saved;
+  }
+
+  private readPlaylist(): readonly PlaylistVideo[] {
+    try {
+      const raw = this.window?.localStorage.getItem(PLAYLIST_KEY);
+      if (!raw) return INITIAL;
+      const data: unknown = JSON.parse(raw);
+      if (!Array.isArray(data)) return INITIAL;
+      const entries = new Map<string, PlaylistVideo>();
+      for (const item of data) {
+        const entry = playlistEntry(item?.videoId, item?.title);
+        if (!entry || entries.has(entry.videoId)) return INITIAL;
+        entries.set(entry.videoId, entry);
+      }
+      return [...entries.values()];
+    } catch {
+      return INITIAL;
+    }
   }
 
   private readSound(): Sound {
@@ -56,11 +99,14 @@ export class RideSoundStore implements RideSound {
     }
   }
 
-  private keep(key: string, value: string): void {
+  private keep(key: string, value: string): boolean {
     try {
-      this.window?.localStorage.setItem(key, value);
+      if (!this.window) return false;
+      this.window.localStorage.setItem(key, value);
+      return true;
     } catch {
       // Storage refused (private mode, quota): the choice lasts for this ride.
+      return false;
     }
   }
 }

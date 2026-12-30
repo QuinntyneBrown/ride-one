@@ -46,9 +46,10 @@ Telo Ride 1's journeys, ordered by value added to the product, scaffolding first
 | 40  | Ride it your way                          | Intensity from 0 to 10 on every ride, kept as the default when the rider says so on Class Done; in Ibiza a choice of sound: the music, no music, a YouTube video over the course (the default video or the class video, in time) or its audio alone (ADR 0050).| 14   | 100%       |
 | 41 | Fix a connection | When the bike is not in the list or does not answer (ADR 0051): giving up on it and letting it go, then Fix Connection's steps on a tablet or a laptop: the light, freeing the bike, restarting it, checking this device, and a report when nothing helps. | 12 | 100% |
 | 42 | Caribana Parade laps | Repeat 15-minute laps, finish at will and compare completed laps. | 3 | 100% |
+| 43 | YouTube playlist | Choose, repeat and manage music during a course ride. | 3 | 100% |
 | 38  | Diagnose a bike that misbehaves           | A diagnostic recording, off unless the app is opened with `?diagnose`: every byte both ways with what the app decoded, the link's events, the readouts shown, notes and screen captures, saved as files.                              | 11   | 100%       |
 
-**Total:** 175 days. **Complete:** 175 days (100%), 27 of them carried over. **To build:** none.
+**Total:** 178 days. **Complete:** 178 days (100%), 27 of them carried over. **To build:** none.
 Journey 37 was added by slice 30.2 and is built after journey 31, so its number is out of order.
 Journey 38 was added for L2-178 (ADR 0048). It is not a journey of the rider's: the person
 diagnosing takes it, with the app opened at `/?diagnose`.

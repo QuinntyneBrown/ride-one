@@ -38,6 +38,8 @@ const FAKE_API = `(() => {
       players.push(this);
       setTimeout(() => options.events?.onReady?.({ target: this }));
     }
+    getDuration() { return this.duration ?? 0; }
+    end(duration) { this.duration=duration;this.base=duration;this.since=null;this.emit(0); }
     getIframe() { return this.frame; }
     getCurrentTime() { return this.since === null ? this.base : this.base + (performance.now() - this.since) / 1000; }
     playVideo() { if (this.stalled) return; if (this.since === null) { this.since = performance.now(); this.emit(1); } }
@@ -64,6 +66,7 @@ interface FakeWindow {
   __fakeYouTube?: {
     record(): FakePlayer;
     getCurrentTime(): number;
+    end(duration: number): void;
     jump(seconds: number): void;
     fail(code: number): void;
     stall(): void;
@@ -150,6 +153,13 @@ export class YouTubeFixture {
     return this.page.evaluate(
       (error) => (window as FakeWindow).__fakeYouTube!.at(-1)!.fail(error),
       code,
+    );
+  }
+
+  end(seconds: number): Promise<void> {
+    return this.page.evaluate(
+      (duration) => (window as FakeWindow).__fakeYouTube!.at(-1)!.end(duration),
+      seconds,
     );
   }
 

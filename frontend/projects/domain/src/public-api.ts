@@ -84,3 +84,4 @@ export { ConsoleAppLogger, redact } from './diagnostics/console-app-logger';
 export { type BrokenClassRule, ClassRule } from './engine/class-rule';
 export { INTERVALS_TO_THE_BEAT } from './engine/intervals-to-the-beat';
 export { shippedClass } from './engine/shipped-class';
+export { playlistLink } from './storage/playlist';

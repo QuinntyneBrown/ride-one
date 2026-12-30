@@ -29,3 +29,4 @@ Use the same number in the first heading and keep the metadata on one line.
 ## Issues
 
 - [001 — Caribana Parade laps](001-caribana-parade-laps.md)
+- [002 — Manage a YouTube playlist during a ride](002-youtube-playlist.md)

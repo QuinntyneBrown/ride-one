@@ -1,0 +1,73 @@
+<dialog #dialog class="manage-music" aria-labelledby="music-title" (close)="closed.emit()">
+  <h2 id="music-title">Manage music</h2>
+  @if (temporary()) {
+    <p role="alert">Couldn’t save on this device. Changes apply to this ride only.</p>
+    <button wz-button type="button" variant="primary" (click)="dialog.close()">Done</button>
+  } @else {
+    <p>Saved on this device. The selected video repeats.</p>
+    <ol>
+      @for (entry of draft(); track entry.key; let i = $index) {
+        <li class="manage-music__row">
+          <label class="manage-music__name"
+            ><span class="visually-hidden">Video {{ i + 1 }} name</span>
+            <input
+              #title
+              [attr.aria-label]="'Video ' + (i + 1) + ' name'"
+              maxlength="80"
+              [value]="entry.title"
+              (input)="rename(i, title.value)"
+            />
+            <small>{{ entry.videoId }}</small></label
+          >
+          <button
+            wz-button
+            variant="raised"
+            type="button"
+            [attr.aria-label]="'Move video ' + (i + 1) + ' up'"
+            [disabled]="$first"
+            (click)="move(i, -1)"
+          >
+            ↑
+          </button>
+          <button
+            wz-button
+            variant="raised"
+            type="button"
+            [attr.aria-label]="'Move video ' + (i + 1) + ' down'"
+            [disabled]="$last"
+            (click)="move(i, 1)"
+          >
+            ↓
+          </button>
+          <button
+            wz-button
+            variant="raised"
+            type="button"
+            [attr.aria-label]="'Remove video ' + (i + 1)"
+            (click)="remove(i)"
+          >
+            Remove
+          </button>
+        </li>
+      } @empty {
+        <li>No saved videos. The class video is still available.</li>
+      }
+    </ol>
+    <label
+      >YouTube link<input
+        #link
+        type="url"
+        placeholder="https://youtu.be/…"
+        (input)="warning.set('')"
+    /></label>
+    <label>Video name<input #name maxlength="80" placeholder="Optional" /></label>
+    @if (warning()) {
+      <p role="alert">{{ warning() }}</p>
+    }
+    <button wz-button variant="raised" type="button" (click)="add(link, name)">Add video</button>
+    <footer class="manage-music__actions">
+      <button wz-button type="button" variant="raised" (click)="dialog.close()">Cancel</button>
+      <button wz-button type="button" variant="primary" (click)="save(link, name)">Save</button>
+    </footer>
+  }
+</dialog>

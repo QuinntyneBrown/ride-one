@@ -55,3 +55,4 @@
 | [0051](0051-fix-connection-is-part-of-connect-bike.md) | When the bike will not connect, Connect Bike walks the rider through fixing it | Accepted |
 | [0052](0052-deploy-main-directly.md) | Deploy main directly to Azure | Accepted |
 | [0053](0053-caribana-parade-laps.md) | Caribana Parade laps alongside Class | Accepted |
+| [0054](0054-youtube-playlist.md) | Local YouTube playlist for courses | Accepted |

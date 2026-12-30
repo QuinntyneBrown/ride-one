@@ -13,6 +13,7 @@ export type PlayerState = 'loading' | 'playing' | 'paused' | 'buffering' | 'erro
  */
 export interface PlayerOptions {
   readonly startSeconds: number;
+  readonly repeat?: boolean;
   readonly controls: boolean;
   readonly autoplay: boolean;
   readonly title: string;
@@ -31,6 +32,7 @@ export interface VideoPlayer {
   load(host: HTMLElement, videoId: string, options: PlayerOptions): Promise<void>;
   /** The video's time, in seconds. */
   currentTime(): number;
+  duration(): number;
   play(): void;
   pause(): void;
   seekTo(seconds: number): void;

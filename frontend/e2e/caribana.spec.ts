@@ -42,6 +42,9 @@ test('L2-193 draws Caribana and repeats its plan while sound and pause remain av
   await expect(ride.parade).toBeVisible({ timeout: 45000 });
   await expect(ride.parade).toHaveJSProperty('tagName', 'CANVAS');
   await expect.poll(async () => (await music.tracks())[0]?.paused).toBe(false);
+  await ride.sound.click();
+  await expect(ride.manageMusic).toBeVisible();
+  await ride.sound.click();
   await ride.pause.click();
   await page.clock.fastForward(900000);
   await expect(ride.lapStatus).toContainText('Lap 1');

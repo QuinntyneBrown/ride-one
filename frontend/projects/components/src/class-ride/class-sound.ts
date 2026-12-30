@@ -8,7 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import type { Sound, SoundVideo } from '@telo/api';
+import type { PlaylistVideo, Sound, SoundVideo } from '@telo/api';
 import { Button } from '../button/button';
 
 /** What the Sound button reads for each sound (L2-185 AC1). */
@@ -41,11 +41,13 @@ const NAMES: Record<Sound, string> = {
 export class ClassSound {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly sound = input.required<Sound>();
+  readonly playlist = input.required<readonly PlaylistVideo[]>();
   readonly video = input<SoundVideo>('default');
   /** Whether the music can play (L2-176 AC7). */
   readonly musicAvailable = input(true);
   /** Whether the YouTube sounds are offered. */
   readonly youtube = input(true);
+  readonly manage = output<void>();
   readonly soundChange = output<Sound>();
   readonly videoChange = output<SoundVideo>();
 

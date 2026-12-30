@@ -89,7 +89,7 @@ the embed, the stall watch shows the notice and the ride carries on.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-185` | `L1-028` | A ride in Ibiza shall offer Music, No music, YouTube video and YouTube audio, and for a YouTube sound the default video or the class video, from a Sound button in the course box's top-left corner, each applied at once and kept on the device. |
+| `L2-185` | `L1-028` | A ride in Ibiza shall offer Music, No music, YouTube video and YouTube audio, and for a YouTube sound a saved video or the class video, from a Sound button in the course box's top-left corner, each applied at once and kept on the device. |
 | `L2-186` | `L1-028` | YouTube video shall play in a 16:9 inset in the box's top-right corner, YouTube audio the same player hidden, each on the ride clock (the class video plus its offset), fetched only when chosen, released when no longer needed, and the ride shall carry on, saying so, when YouTube cannot play. |
 | `L2-176` | `L1-028` | The music shall play only while the sound is Music. |
 
@@ -99,3 +99,11 @@ PlantUML sources are in `diagrams/`; they are not rendered to PNG yet (no PlantU
 that wrote them).
 
 - [Behaviour: choose a YouTube sound mid-ride](diagrams/sequence-choose-youtube.puml)
+
+## Journey 43 · Playlist in Ibiza and Caribana Parade
+
+[L2-194](../../../specs/L2.md#l2-194-youtube-playlist) · [ADR 0054](../../../adr/0054-youtube-playlist.md) · [Sound](../../../mocks/pages/class-ride/playlist.html) · [Manage music](../../../mocks/dialogs/manage-music/default.html)
+
+RideSoundStore owns ordered entries and selection. Keep the old default and class selection keys. Identify other entries by video ID, so moving or renaming leaves the player alone. The dialog edits a draft, validates YouTube hosts and video IDs without network requests, drops tracking and mix parameters and renders names as text. Save replaces the list. Cancel and Escape leave it intact.
+
+The ride store uses the existing inset player. Pass the selected ID only. Derive the expected position from active seconds modulo known duration, including on resume. Handle ended while the ride is active, ignore late callbacks after disposal and never advance to another video. The class player keeps its sync offset. Neither the lap clock nor track switching changes target resistance.

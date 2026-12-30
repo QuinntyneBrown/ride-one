@@ -167,6 +167,7 @@
       "title": "Class Ride",
       "route": "/ride",
       "requirements": [
+        "L2-194",
         "L2-193",
         "L2-014",
         "L2-023",
@@ -192,6 +193,7 @@
         "L2-186"
       ],
       "states": [
+        "playlist",
         "laps",
         "lap-complete",
         "default",
@@ -280,6 +282,16 @@
         "empty": "The page is itself the empty answer to an address with no screen.",
         "error": "The page is itself the error."
       }
+    },
+    {
+      "id": "manage-music",
+      "kind": "dialog",
+      "title": "Manage music",
+      "route": "/ride",
+      "opens_from": "class-ride",
+      "requirements": ["L2-194"],
+      "states": ["default", "invalid", "empty", "edited"],
+      "not_applicable": {"busy": "Edits are local and synchronous."}
     },
     {
       "id": "diagnostic-recording",

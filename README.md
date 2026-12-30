@@ -14,6 +14,8 @@ Ibiza Sunset Strip course to music if you choose it, and sets the bike's resista
 interval while you pedal. Connect the bike, take the class, see your
 number, and come back to beat it.
 
+On Ibiza Sunset Strip and Caribana Parade, open **Sound → Manage music** to add YouTube links, rename, reorder or remove videos and save the playlist on this device. Choose **YouTube video** or **YouTube audio** and pick a saved video. It repeats until you change it or end the ride. YouTube playback requires a connection.
+
 The frontend is the product: an Angular app that talks to the bike over Web Bluetooth in Chrome or
 Edge, and finishes a ride on the device without a network.
 

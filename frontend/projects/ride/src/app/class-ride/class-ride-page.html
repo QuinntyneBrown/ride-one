@@ -98,7 +98,9 @@
               slot="sound"
               [sound]="store.sound()"
               [video]="store.soundVideo()"
+              [playlist]="store.playlist()"
               [musicAvailable]="store.musicAvailable()"
+              (manage)="manageMusic()"
               (soundChange)="store.chooseSound($event)"
               (videoChange)="store.chooseVideo($event)"
             />

@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 43.1 · YouTube playlist (2026-12-30)
+
+A one-time restart still lets drift correction seek past the end. The existing fake player and paused clock let us test several repeats and a resume in seconds. Keep the full ride clock and wrap only the selected video's position. The editor test exposed a name that included the video ID because both were in one label. Give the input a stable accessible name and show the ID alongside it.
+
 ### 42 · Caribana Parade laps (2026-12-30)
 
 - **Applied from earlier.** Playwright’s paused clock made a four-hour ride reproducible in seconds. Lazy loading kept the street and both Blender files out of the home screen.

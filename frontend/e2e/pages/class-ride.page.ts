@@ -56,6 +56,7 @@ export class ClassRidePage {
   readonly pause: Locator;
   /** The Sound button in the course's top-left corner, in Ibiza only, named for the sound chosen (L2-185 AC1). */
   readonly sound: Locator;
+  readonly manageMusic: Locator;
   /** The Sound panel's radio group "Sound" (L2-185 AC2). */
   readonly soundGroup: Locator;
   /** The Sound panel's radio group "Video", while a YouTube sound is chosen (L2-185 AC2). */
@@ -168,6 +169,7 @@ export class ClassRidePage {
     this.profile = page.getByRole('img', { name: 'Resistance profile' });
     this.cover = page.locator('.class-video .photo');
     this.pause = page.getByRole('button', { name: 'Pause', exact: true });
+    this.manageMusic = page.getByRole('button', { name: 'Manage music' });
     this.sound = page.getByRole('button', { name: /^Sound: / });
     this.soundGroup = page.getByRole('group', { name: 'Sound', exact: true });
     this.videoGroup = page.getByRole('group', { name: 'Video', exact: true });
