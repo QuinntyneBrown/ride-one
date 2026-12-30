@@ -45,3 +45,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Amsterdam Canals](../../mocks/pages/courses/amsterdam.html) · Herengracht · 20:00 · Easy
 
 - [Els Àngels, Girona](../../mocks/pages/courses/angels.html) · Santuari dels Àngels · 40:00 · Hard
+
+- [Angkor Temples](../../mocks/pages/courses/angkor.html) · Temple Road · 59:00 · Moderate
