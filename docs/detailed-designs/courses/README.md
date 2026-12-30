@@ -15,3 +15,7 @@ Use each map’s name, route, place, thumbnail and rating from the Ride catalog.
 - [Cliffside Coast](../../mocks/pages/courses/coast.html) · Headland Road · 30:00 · Moderate
 
 - [Neon Docklands](../../mocks/pages/courses/docklands.html) · Harbour Bridges Loop · 30:00 · Moderate
+
+- [Dolomites](../../mocks/pages/courses/dolomites.html) · Val Gardena Valley Road · 30:00 · Hard
+
+Keep gallery state while viewing details. Remove the inactive landmark and its observer, then restore the scroll offset when remounting the filtered list.

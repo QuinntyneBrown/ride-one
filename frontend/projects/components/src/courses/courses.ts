@@ -3,7 +3,8 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  afterNextRender,
+  afterRenderEffect,
+  untracked,
   computed,
   inject,
   input,
@@ -88,8 +89,10 @@ export class Courses {
 
   constructor() {
     this.destroy.onDestroy(() => cancelAnimationFrame(this.frame));
-    afterNextRender(() => {
+    afterRenderEffect((cleanup) => {
+      if (!this.active()) return;
       const viewport = this.viewport();
+      viewport.scrollTop = untracked(this.top);
       const resize = new ResizeObserver(() => {
         if (!viewport.clientWidth) return;
         this.columns.set(Math.max(1, Math.floor((viewport.clientWidth + 8) / 286)));
@@ -97,7 +100,10 @@ export class Courses {
         this.top.set(viewport.scrollTop);
       });
       resize.observe(viewport);
-      this.destroy.onDestroy(() => resize.disconnect());
+      cleanup(() => {
+        resize.disconnect();
+        cancelAnimationFrame(this.frame);
+      });
     });
   }
   private viewport() {

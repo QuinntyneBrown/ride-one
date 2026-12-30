@@ -133,7 +133,11 @@ export class TheClassPage {
     await this.page.goto(options.diagnose ? '/?diagnose' : '/');
     await this.page.getByRole('main').waitFor({ state: 'visible' });
     const classic = this.page.getByRole('button', { name: 'Intervals to the Beat', exact: true });
-    if (await classic.isVisible()) await classic.click();
+    if (await classic.isVisible()) {
+      await classic.click();
+      // The gallery and details both have an h1. Wait for the navigation before tabbing.
+      await classic.waitFor({ state: 'hidden' });
+    }
   }
 
   /** The value of one figure of the record, by its label. */

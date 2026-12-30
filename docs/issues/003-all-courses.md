@@ -14,7 +14,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [007 — Old Town Criterium in Class and Laps](007-old-town-criterium.md)
 - [x] [008 — Cliffside Coast in Class and Laps](008-cliffside-coast.md)
 - [x] [009 — Neon Docklands in Class and Laps](009-neon-docklands.md)
-- [ ] [010 — Dolomites in Class and Laps](010-dolomites.md)
+- [x] [010 — Dolomites in Class and Laps](010-dolomites.md)
 - [ ] [011 — Vice City in Class and Laps](011-vice-city.md)
 - [ ] [012 — Col du Granit in Class and Laps](012-col-du-granit.md)
 - [ ] [013 — Sella Ronda in Class and Laps](013-sella-ronda.md)
