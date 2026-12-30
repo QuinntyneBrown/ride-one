@@ -210,3 +210,5 @@ The home screen uses two pressed buttons above the ride details with a 44 px min
 ## Courses
 
 Use photo cards on panel surfaces, duration and difficulty labels and 44 px filters. The gallery scrolls independently of its controls. Reuse the class detail layout, mode buttons and profile.
+
+Caribana uses the same Class and Laps controls as Ibiza. Show 15:00 and the Toronto course profile in both modes.

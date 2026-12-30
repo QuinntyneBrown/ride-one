@@ -25,3 +25,7 @@ The street uses the source tablet renderer, moving mas bands, road bend shader a
 ## Records
 
 `telo-ride.mode` selects Class or Laps. Class retains its previous presentation. At each crossing, `telo-ride.caribana` saves the completed count and best and last whole-kJ lap outputs. Only the summary of the current session travels to Class Done. The class record remains at `telo-ride.record`.
+
+## Journey 44.2
+
+Use [course details](../../../mocks/pages/courses/caribana-details.html) for Class or Laps on the same street. Class ends at 900 seconds. Share Ibiza’s 66° lens, raised horizon and eased approach. Add 1.45 m to the chase distance for the street’s bent geometry and use 14 m look-ahead. Keep the street deck, rider scale and cadence unchanged.

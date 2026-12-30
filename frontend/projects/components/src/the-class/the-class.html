@@ -22,7 +22,6 @@
             type="button"
             [variant]="laps() ? 'raised' : 'primary'"
             [attr.aria-pressed]="!laps()"
-            [disabled]="view().title === 'Caribana Parade' && !view().options.length"
             (click)="mode.emit(false)"
           >
             Class

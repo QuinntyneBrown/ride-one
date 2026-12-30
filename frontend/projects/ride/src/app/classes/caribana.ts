@@ -13,7 +13,7 @@ export function caribana(video: ClassDefinition['video']): ClassDefinition {
     channel: 'Toronto',
     focus: 'Lake Shore Boulevard',
     lengthSeconds: CARIBANA.duration,
-    summary: '6.555 km · 151 m of climbing. Ride as many laps as you like.',
+    summary: '6.555 km · 151 m of climbing.',
     video,
     plan: {
       segments: [

@@ -23,6 +23,7 @@ export class ClassCourse {
   /** The course's still and what it shows, which stands in the box until the course is drawn. */
   readonly still = input.required<{ readonly url: string; readonly alt: string }>();
   /** Whether the course's first frame is still to be drawn: the still and "Loading …" show. */
+  readonly laps = input(false);
   readonly loading = input(true);
   /** Draws "Paused" over the course, as the class video does (L2-091 AC1); the page announces the pause itself. */
   readonly paused = input(false);

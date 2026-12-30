@@ -1,5 +1,6 @@
 // Acceptance test
 // Traces to: L2-193 AC1–4. The active clock drives the plan and finish line even across delayed ticks.
+import { CoursesPage } from './pages/courses.page';
 import { RideMusicProbe } from './fixtures/ride-music';
 import { test, expect } from './fixtures/test';
 import { echelonBike, targetResistanceWrite } from './fixtures/echelon';
@@ -11,7 +12,9 @@ import { ClassDonePage } from './pages/class-done.page';
 test('L2-193 remembers Laps independently from Class', async ({ page, bluetooth }) => {
   await bluetooth.remember(echelonBike);
   const home = new TheClassPage(page);
-  await home.open();
+  const courses = new CoursesPage(page);
+  await courses.open();
+  await courses.course('Caribana Parade').click();
   await expect(home.laps).toBeVisible();
   await home.laps.click();
   await expect(home.title).toHaveText('Caribana Parade');
@@ -19,6 +22,9 @@ test('L2-193 remembers Laps independently from Class', async ({ page, bluetooth 
   await page.reload();
   await expect(home.laps).toHaveAttribute('aria-pressed', 'true');
   await home.classMode.click();
+  await expect(home.title).toHaveText('Caribana Parade');
+  await courses.back.click();
+  await home.chooseVideoClass();
   await expect(home.title).toHaveText('Intervals to the Beat');
 });
 
@@ -32,7 +38,9 @@ test('L2-193 draws Caribana and repeats its plan while sound and pause remain av
   await page.clock.install({ time: RIDE_START });
   await bluetooth.remember(echelonBike);
   const home = new TheClassPage(page);
-  await home.open();
+  const courses = new CoursesPage(page);
+  await courses.open();
+  await courses.course('Caribana Parade').click();
   await connectBike(bluetooth);
   await home.laps.click();
   await home.start.click();
@@ -72,7 +80,9 @@ test('L2-193 Finish after four hours includes partial time and keeps only comple
   await page.clock.install({ time: RIDE_START });
   await bluetooth.remember(echelonBike);
   const home = new TheClassPage(page);
-  await home.open();
+  const courses = new CoursesPage(page);
+  await courses.open();
+  await courses.course('Caribana Parade').click();
   await connectBike(bluetooth);
   await home.laps.click();
   await page.clock.pauseAt(RIDE_START + 60000);
@@ -111,5 +121,33 @@ test('L2-193 Finish after four hours includes partial time and keeps only comple
   await expect(home.stats).toContainText('17');
   await home.classMode.click();
   await page.clock.runFor(50);
+  await expect(home.stats).toHaveCount(0);
+});
+
+test('Caribana Class completes once at the fifteen-minute line', async ({ page, bluetooth }) => {
+  await page.clock.install({ time: RIDE_START });
+  await bluetooth.remember(echelonBike);
+  const gallery = new CoursesPage(page);
+  await gallery.open();
+  await gallery.course('Caribana Parade').click();
+  const home = new TheClassPage(page);
+  await expect(home.classMode).toBeEnabled();
+  await home.classMode.click();
+  await expect(home.title).toHaveText('Caribana Parade');
+  await expect(home.duration).toHaveText('15:00');
+  await connectBike(bluetooth);
+  await home.start.click();
+  const ride = new ClassRidePage(page);
+  await expect(ride.parade).toBeVisible({ timeout: 15000 });
+  await expect(ride.pause).toBeVisible({ timeout: 9000 });
+  await page.clock.fastForward(900000);
+  await expect(ride.finishBanner).toBeVisible();
+  await page.clock.runFor(10000);
+  const done = new ClassDonePage(page);
+  await expect(done.time).toHaveText('15:00');
+  await expect(done.title).toContainText('Caribana Parade');
+  await done.done.click();
+  await expect(home.stats).toBeVisible();
+  await home.laps.click();
   await expect(home.stats).toHaveCount(0);
 });

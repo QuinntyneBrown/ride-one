@@ -19,6 +19,7 @@ import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
 import { loadTabletCaribana } from './world-caribana-tablet';
 import { RoadBend } from './world-bend';
 import { bendAhead, bendPoint, lean, BEND_SAMPLES } from './scene-bend';
+import { chaseCamera } from './chase-camera';
 import { CourseCyclistKit, type RiderModel } from './course-cyclist';
 import { RiderBody } from './rider-body';
 import { vertexFinish } from './rider-finish';
@@ -64,9 +65,10 @@ export class CaribanaRenderer implements CourseRenderer {
   backend: Backend = 'webgl2';
   private renderer?: WebGPURenderer;
   private readonly scene = new Scene();
-  private readonly camera = new PerspectiveCamera(60, 1, 0.1, 6000);
+  private readonly camera = new PerspectiveCamera(66, 1, 0.1, 6000);
   private readonly owned: { dispose(): void }[] = [];
   private readonly bend = new RoadBend();
+  private readonly chase = chaseCamera(0, LENGTH);
   private readonly eye = { x: 0, z: 0 };
   private readonly look = { x: 0, z: 0 };
   private readonly samples = new Float32Array(BEND_SAMPLES * 4);
@@ -135,7 +137,7 @@ export class CaribanaRenderer implements CourseRenderer {
     this.size = [width, height, pixelRatio];
     this.renderer.setPixelRatio(Math.min(pixelRatio, [0.75, 1, 1.5][this.budget.tier]));
     this.renderer.setSize(width, height, false);
-    this.camera.setViewOffset(width, height, 0, height * 0.105, width, height);
+    this.camera.setViewOffset(width, height, 0, height * 0.19, width, height);
   }
   draw(frame: CourseFrame, intervalMs: number) {
     const { street, rider, renderer, line } = this;
@@ -152,7 +154,7 @@ export class CaribanaRenderer implements CourseRenderer {
     this.kit?.roll(s);
     rider.pose(frame.reducedMotion ? 0 : frame.crank, outOfTheSaddle(Math.tan(pitch) * 100));
     const ahead = Math.round(s / LENGTH) * LENGTH - s;
-    line.visible = ahead >= -8 && ahead < 155;
+    line.visible = s + ahead > 0 && ahead >= -8 && ahead < 155;
     if (line.visible) {
       // Match the same 24 m asphalt chord as the rider's wheels.
       const start = Math.floor((s + ahead) / 24) * 24 - s;
@@ -160,10 +162,12 @@ export class CaribanaRenderer implements CourseRenderer {
       line.position.set(0, this.height(start) + ((ahead - start) * rise) / 24 + 0.055, -ahead);
       line.rotation.x = -Math.PI / 2 + Math.atan(rise / 24);
     }
-    const eye = bendPoint(this.samples, 0, 5.5, this.eye);
-    const look = bendPoint(this.samples, 0, -24, this.look);
-    this.camera.position.set(eye.x, this.height(-5.5) + 2.1, eye.z);
-    this.camera.lookAt(look.x, this.height(24) + 1.2, look.z);
+    const { behind, above } = chaseCamera(s % LENGTH, LENGTH, this.chase);
+    const follow = behind + 1.45;
+    const eye = bendPoint(this.samples, 0, follow, this.eye);
+    const look = bendPoint(this.samples, 0, -14, this.look);
+    this.camera.position.set(eye.x, this.height(-follow) + above, eye.z);
+    this.camera.lookAt(look.x, this.height(14) + 1.35, look.z);
     renderer.render(this.scene, this.camera);
     if (this.period && intervalMs && this.budget.frame(intervalMs, this.period))
       this.resize(this.size[0], this.size[1], this.size[2]);

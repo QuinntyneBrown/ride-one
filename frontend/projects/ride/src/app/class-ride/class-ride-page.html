@@ -75,6 +75,7 @@
         @if (store.way !== 'video') {
           <wz-class-course
             [name]="course.name"
+            [laps]="store.laps"
             [still]="course.still"
             [loading]="!store.courseDrawn()"
             [unavailable]="store.courseUnavailable()"

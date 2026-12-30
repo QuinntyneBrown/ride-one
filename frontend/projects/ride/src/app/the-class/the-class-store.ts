@@ -70,11 +70,15 @@ export class TheClassStore {
   open(world: string): void {
     this.howToRide.selectCourse(world);
     this.selection.set(world);
-    this.select(world === 'caribana' || (world !== 'classic' && this.howToRide.laps()));
+    this.select(world !== 'classic' && this.howToRide.laps());
   }
 
   select(laps: boolean): void {
     if (laps === this.laps()) return;
+    if (laps && this.classic()) {
+      this.howToRide.selectCourse('ibiza');
+      this.selection.set('ibiza');
+    }
     this.howToRide.chooseLaps(laps);
     this.laps.set(laps);
     if (laps) this.unpark();

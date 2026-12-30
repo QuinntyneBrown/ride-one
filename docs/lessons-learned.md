@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.2 · Caribana Parade
+
+Opening the course from the gallery exposed the old mode restriction. The shared page object and accelerated clock let us compare a single class with a four-hour session. The line must be ahead of the start, even when the street repeats. Keep the chase distance relative to the track geometry and preserve the cyclist scale.
+
 ### 44.1 · Courses and Ibiza laps
 
 The old home combined the mode and world. Testing the named canvas caught a 20-minute selection rendering the 15-minute street. Resolve the world independently of mode and wrap only the scenery clock. The paused clock lesson let us check two boundaries quickly. Keep gallery tests independent of the number of released cards. Checking the production bundle caught Angular template helpers introduced by the gallery.
