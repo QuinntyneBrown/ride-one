@@ -33,3 +33,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Cinque Terre](../../mocks/pages/courses/cinqueterre.html) · 3 Mins On, 2 Mins Off · 40:00 · Hard
 
 - [Haleakalā](../../mocks/pages/courses/haleakala.html) · Maximum Intensity Hill Climb Efforts · 35:00 · Brutal
+
+- [Adelaide Hills](../../mocks/pages/courses/adelaide.html) · The Willunga road · 30:00 · Moderate

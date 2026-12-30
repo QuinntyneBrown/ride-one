@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.13 · Adelaide Hills
+
+The shared test checked the 30:00 boundary in both modes. Matching the 2 course files for adelaide against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.12 · Haleakalā
 
 The shared test checked the 35:00 boundary in both modes. Matching the 5 course files for haleakala against Ride before release kept the scenery check independent of the clock test.
