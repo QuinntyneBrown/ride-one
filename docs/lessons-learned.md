@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.22 · Arenberg Forest
+
+The shared test checked the 25:00 boundary in both modes. Matching the 3 course files for arenberg against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.21 · Antwerp Port Sprint
 
 The shared test checked the 50:00 boundary in both modes. Matching the 2 course files for antwerp against Ride before release kept the scenery check independent of the clock test.

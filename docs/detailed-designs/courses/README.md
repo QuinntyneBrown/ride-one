@@ -51,3 +51,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Angliru](../../mocks/pages/courses/angliru.html) · Cueña les Cabres · 40:00 · Brutal
 
 - [Antwerp Port Sprint](../../mocks/pages/courses/antwerp.html) · Scheldt Quays · 50:00 · Hard
+
+- [Arenberg Forest](../../mocks/pages/courses/arenberg.html) · Trouée d’Arenberg · 25:00 · Hard
