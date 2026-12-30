@@ -75,3 +75,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Big Sur](../../mocks/pages/courses/bigsur.html) · Pacific Coast Highway · 30:00 · Moderate
 
 - [Blackpool Illuminations](../../mocks/pages/courses/blackpool.html) · The Promenade · 14:00 · Moderate
+
+- [Blue Mountains, Jamaica](../../mocks/pages/courses/bluemountains.html) · The coffee road · 35:00 · Hard

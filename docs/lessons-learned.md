@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.34 · Blue Mountains, Jamaica
+
+The shared test checked the 35:00 boundary in both modes. Matching the 2 course files for bluemountains against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.33 · Blackpool Illuminations
 
 The shared test checked the 14:00 boundary in both modes. Matching the 2 course files for blackpool against Ride before release kept the scenery check independent of the clock test.

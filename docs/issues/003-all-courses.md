@@ -41,7 +41,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [034 — Bealach na Bà in Class and Laps](034-bealach-na-ba.md)
 - [x] [035 — Big Sur in Class and Laps](035-big-sur.md)
 - [x] [036 — Blackpool Illuminations in Class and Laps](036-blackpool-illuminations.md)
-- [ ] [037 — Blue Mountains, Jamaica in Class and Laps](037-blue-mountains-jamaica.md)
+- [x] [037 — Blue Mountains, Jamaica in Class and Laps](037-blue-mountains-jamaica.md)
 - [ ] [038 — Blue Ridge Parkway in Class and Laps](038-blue-ridge-parkway.md)
 - [ ] [039 — Bondi to Bronte in Class and Laps](039-bondi-to-bronte.md)
 - [ ] [040 — Bonneville Salt Flats in Class and Laps](040-bonneville-salt-flats.md)
