@@ -124,3 +124,9 @@ cd frontend
 npm run build
 node scripts/serve-dist.mjs 4300          # http://localhost:4300, as staticwebapp.config.json says
 ```
+
+## Course storage
+
+Issue 197 uses the dedicated StorageV2 account `telorideonecourses` in `rg-ride-one` (East US 2, Standard LRS, HTTPS only, minimum TLS 1.2). Allow anonymous blob reads for the `courses` container only. Listing and writes require authorization. Blob CORS allows GET, HEAD and OPTIONS from https://ambitious-cliff-0f0fed30f.8.azurestaticapps.net with any request headers. Update CORS when adding a hostname. Verify an asset response with that Origin header and compare the body to the release file.
+
+Run `node scripts/stage-courses.mjs` in the workflow's fresh frontend checkout before the build. It moves ported course assets into the runner's temporary directory. The Azure login must permit the workflow to list and upload blobs (the deployment identity can obtain the account key through Azure CLI). Publish missing files under the pinned Ride revision, keep existing files immutable and retain prior revisions for existing clients. Change the prefix when replacing assets. Storage and traffic are metered. Local builds need no credentials and skip staging.

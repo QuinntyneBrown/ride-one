@@ -1,3 +1,4 @@
+import { courseAsset } from './course-asset';
 import {
   BufferGeometry,
   DoubleSide,
@@ -13,7 +14,7 @@ type Tree = readonly [x: number, y: number, z: number, height: number, tile: num
 
 /** Two crossed portraits per tree share one material. Each spatial cell is a single draw. */
 export async function gardenaForest() {
-  const response = await fetch('courses/dolomites-trees.json');
+  const response = await fetch(courseAsset('courses/dolomites-trees.json'));
   if (!response.ok) throw new Error('course-assets');
   const trees = (await response.json()) as Tree[];
   const map = await new TextureLoader().loadAsync('courses/dolomites-conifers.webp');

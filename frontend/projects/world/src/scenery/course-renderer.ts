@@ -1,3 +1,4 @@
+import { courseAsset } from './course-asset';
 import type { Landscape } from './landscape';
 import { roadView } from './road-view';
 import type { cornwallVisitors } from './cornwall-visitors';
@@ -1108,7 +1109,7 @@ export class CourseRenderer implements Renderer {
       renderer.toneMappingExposure = 1.15;
 
       const [file, gltf, body, clinker, fronts, foliage] = await Promise.all([
-        fetch(`${this.path}.course.json`).then((response) => {
+        fetch(courseAsset(`${this.path}.course.json`)).then((response) => {
           if (!response.ok) throw new Error(`The course file answered ${response.status}.`);
           return response.json() as Promise<unknown>;
         }),

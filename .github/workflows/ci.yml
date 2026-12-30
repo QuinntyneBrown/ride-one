@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 24
       - name: Build the app
-        run: npm ci --no-audit --no-fund && npm run build
+        run: npm ci --no-audit --no-fund && node scripts/stage-courses.mjs && npm run build
         working-directory: frontend
       # A browser installs a service worker again only when its bytes change, so the commit is appended:
       # a change to the worker's headers then reaches a worker already installed (ADR 0043).
@@ -39,6 +39,9 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Publish course scenery
+        working-directory: frontend
+        run: node scripts/stage-courses.mjs publish
       - id: token
         name: Read the deployment token
         env:

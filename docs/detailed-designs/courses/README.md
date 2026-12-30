@@ -19,3 +19,7 @@ Use each map’s name, route, place, thumbnail and rating from the Ride catalog.
 - [Dolomites](../../mocks/pages/courses/dolomites.html) · Val Gardena Valley Road · 30:00 · Hard
 
 Keep gallery state while viewing details. Remove the inactive landmark and its observer, then restore the scroll offset when remounting the filtered list.
+
+### Scenery delivery
+
+On production builds, stage the ported files outside the app before building. Configure a versioned URL in the document and use it for the renderer’s course fetches and Three.js loads. Keep the logical course path for scenery selection. Cache requested files on demand. Local builds resolve the same paths locally. Use the existing still fallback on load failure. Test both paths using a local fixture.
