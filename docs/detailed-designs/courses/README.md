@@ -35,3 +35,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Haleakalā](../../mocks/pages/courses/haleakala.html) · Maximum Intensity Hill Climb Efforts · 35:00 · Brutal
 
 - [Adelaide Hills](../../mocks/pages/courses/adelaide.html) · The Willunga road · 30:00 · Moderate
+
+- [Aguascalientes Velodrome](../../mocks/pages/courses/aguascalientes.html) · The pursuit line · 30:00 · Hard
