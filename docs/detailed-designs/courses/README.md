@@ -11,3 +11,5 @@ Class uses one original plan, Laps uses the same plan modulo its duration. The a
 Use each map’s name, route, place, thumbnail and rating from the Ride catalog. Validate its stages against the file. Keep the gallery index separate from plan data. Use catalog IDs to retain separate results. The public asset path is courses/<world> with its original extension. Preserve the scene life cycle, camera framing and first-frame fallback. [Prairie Paceline](../../mocks/pages/courses/prairie.html) is the first port.
 
 - [Old Town Criterium](../../mocks/pages/courses/oldtown.html) · Cathedral Circuit · 30:00 · Easy
+
+- [Cliffside Coast](../../mocks/pages/courses/coast.html) · Headland Road · 30:00 · Moderate
