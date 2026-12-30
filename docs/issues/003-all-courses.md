@@ -22,7 +22,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [015 — Haleakalā in Class and Laps](015-haleakala.md)
 - [x] [016 — Adelaide Hills in Class and Laps](016-adelaide-hills.md)
 - [x] [017 — Aguascalientes Velodrome in Class and Laps](017-aguascalientes.md)
-- [ ] [018 — Algarve Cliffs in Class and Laps](018-algarve-cliffs.md)
+- [x] [018 — Algarve Cliffs in Class and Laps](018-algarve-cliffs.md)
 - [ ] [019 — Alpe d'Huez in Class and Laps](019-alpe-dhuez.md)
 - [ ] [020 — Amsterdam Canals in Class and Laps](020-amsterdam-canals.md)
 - [ ] [021 — Els Àngels, Girona in Class and Laps](021-els-angels.md)

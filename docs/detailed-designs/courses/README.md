@@ -37,3 +37,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Adelaide Hills](../../mocks/pages/courses/adelaide.html) · The Willunga road · 30:00 · Moderate
 
 - [Aguascalientes Velodrome](../../mocks/pages/courses/aguascalientes.html) · The pursuit line · 30:00 · Hard
+
+- [Algarve Cliffs](../../mocks/pages/courses/algarve.html) · The clifftop road · 40:00 · Hard
