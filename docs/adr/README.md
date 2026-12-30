@@ -56,3 +56,4 @@
 | [0052](0052-deploy-main-directly.md) | Deploy main directly to Azure | Accepted |
 | [0053](0053-caribana-parade-laps.md) | Caribana Parade laps alongside Class | Accepted |
 | [0054](0054-youtube-playlist.md) | Local YouTube playlist for courses | Accepted |
+- [0055. Courses for Class and Laps](0055-courses.md)

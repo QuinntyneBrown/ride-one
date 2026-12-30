@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.1 · Courses and Ibiza laps
+
+The old home combined the mode and world. Testing the named canvas caught a 20-minute selection rendering the 15-minute street. Resolve the world independently of mode and wrap only the scenery clock. The paused clock lesson let us check two boundaries quickly. Keep gallery tests independent of the number of released cards. Checking the production bundle caught Angular template helpers introduced by the gallery.
+
 ### 43.1 · YouTube playlist (2026-12-30)
 
 A one-time restart still lets drift correction seek past the end. The existing fake player and paused clock let us test several repeats and a resume in seconds. Keep the full ride clock and wrap only the selected video's position. The editor test exposed a name that included the video ID because both were in one label. Give the input a stable accessible name and show the ID alongside it.

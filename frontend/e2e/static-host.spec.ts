@@ -32,6 +32,8 @@ test.describe('Static host', () => {
       expect(ride.headers['content-security-policy']).toContain("frame-ancestors 'none'");
       expect(ride.headers['x-content-type-options']).toBe('nosniff');
       expect(ride.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+      await expect(new TheClassPage(page).title).toHaveText('Courses');
+      await new TheClassPage(page).chooseVideoClass();
       await expect(new TheClassPage(page).title).toHaveText('Intervals to the Beat');
 
       const unknown = await host.open('/no-such-screen/at-all');

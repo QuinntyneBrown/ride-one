@@ -12,7 +12,7 @@ export class NotFoundPage {
     this.header = new ClassHeader(page);
     this.heading = page.getByRole('heading', { level: 1 });
     this.lead = page.locator('.not-found .page__lead');
-    this.backToClass = page.getByRole('link', { name: 'Back to the class' });
+    this.backToClass = page.getByRole('link', { name: 'Back to courses' });
   }
 
   async open(path: string): Promise<void> {

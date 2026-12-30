@@ -1,0 +1,96 @@
+<main class="courses" [attr.id]="active() ? 'main' : null" tabindex="-1">
+  <header class="courses__heading">
+    <h1>Courses</h1>
+    <button wz-button type="button" variant="raised" size="sm" (click)="selected.emit('classic')">
+      Intervals to the Beat
+    </button>
+  </header>
+  <div class="courses__filters">
+    <input
+      type="search"
+      aria-label="Search courses"
+      placeholder="Search courses or places"
+      #query
+      [value]="search()"
+      (input)="search.set(query.value); reset()"
+    />
+    <select
+      aria-label="Difficulty"
+      #difficulty
+      [value]="rating()"
+      (change)="rating.set(difficulty.value); reset()"
+    >
+      <option value="">Difficulty</option>
+      @for (level of ratings(); track level) {
+        <option>{{ level }}</option>
+      }
+    </select>
+    <select
+      aria-label="Duration"
+      #time
+      [value]="duration()"
+      (change)="duration.set(time.value); reset()"
+    >
+      <option value="">Duration</option>
+      <option value="short">Up to 20 min</option>
+      <option value="medium">Over 20 to 30 min</option>
+      <option value="long">Over 30 min</option>
+    </select>
+    <select
+      aria-label="Climbing"
+      #hills
+      [value]="climb()"
+      (change)="climb.set(hills.value); reset()"
+    >
+      <option value="">Climbing</option>
+      <option value="low">Under 200 m</option>
+      <option value="medium">200–499 m</option>
+      <option value="high">500 m or more</option>
+    </select>
+    <select aria-label="Sort by" #order (change)="sort.set(order.value); reset()">
+      <option value="recent">Recent first</option>
+      <option value="name">Name</option>
+      <option value="duration">Duration</option>
+      <option value="distance">Distance</option>
+      <option value="climbing">Climbing</option>
+    </select>
+    <button wz-button type="button" size="sm" variant="raised" (click)="clear()">
+      Clear filters
+    </button>
+  </div>
+  <p class="courses__count" role="status">
+    {{
+      matches().length === 0
+        ? 'No matching courses. Try clearing the filters.'
+        : matches().length + (matches().length === 1 ? ' course' : ' courses')
+    }}
+  </p>
+  <div class="courses__viewport" #viewport (scroll)="top.set(viewport.scrollTop)">
+    <div class="courses__space">
+      <div class="courses__grid">
+        @for (course of visible(); track course.world) {
+          <button
+            class="courses__card"
+            type="button"
+            [attr.aria-label]="course.name"
+            [attr.aria-describedby]="'facts-' + course.world"
+            [attr.data-index]="first() * columns() + $index"
+            (keydown)="navigate($event, first() * columns() + $index)"
+            (click)="selected.emit(course.world)"
+          >
+            <img [src]="course.thumbnail" alt="" loading="lazy" />
+            <span class="courses__time">{{ clock(course.duration) }}</span>
+            <strong>{{ course.name }}</strong>
+            <span class="courses__facts" [id]="'facts-' + course.world">{{
+              course.rating + ' · ' + course.distanceKm + ' km · ↑ ' + course.climbingM + ' m'
+            }}</span>
+            <span class="courses__place"
+              >{{ recent().includes(course.world) ? 'Recently ridden · ' : ''
+              }}{{ course.place }}</span
+            >
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</main>

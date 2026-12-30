@@ -154,6 +154,7 @@ test.describe('The Class in a blocked browser', () => {
 
     expect(await theClass.tabStops()).toEqual([
       'Skip to content',
+      'Courses',
       'No bike · Connect',
       'Full screen',
       'Copy link',
@@ -287,7 +288,7 @@ test.describe('The Class in a blocked browser', () => {
       const theClass = new TheClassPage(page);
 
       await theClass.openRide();
-
+      await theClass.chooseVideoClass();
       await expect(theClass.title).toHaveText('Intervals to the Beat');
       await expect(theClass.noticeTitle).toHaveText(alert.title);
       await expect(theClass.start).toBeDisabled();
@@ -297,7 +298,7 @@ test.describe('The Class in a blocked browser', () => {
       expect(bluetooth.log()).toEqual([]);
     });
 
-    test(`${name}: page not found works as it does anywhere, and "Back to the class" opens The Class (L2-010 AC3)`, async ({
+    test(`${name}: page not found works as it does anywhere, and "Back to courses" opens The Class (L2-010 AC3)`, async ({
       page,
       bluetooth,
     }) => {
@@ -309,6 +310,7 @@ test.describe('The Class in a blocked browser', () => {
       await notFound.backToClass.click();
 
       const theClass = new TheClassPage(page);
+      await theClass.chooseVideoClass();
       await expect(theClass.title).toHaveText('Intervals to the Beat');
       await expect(theClass.noticeTitle).toHaveText(alert.title);
     });

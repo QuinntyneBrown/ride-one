@@ -6,7 +6,7 @@ import type { Page } from '@playwright/test';
  */
 export async function openClassDone(page: Page, state: object): Promise<void> {
   await page.goto('/');
-  await page.locator('main').waitFor({ state: 'attached' });
+  await page.getByRole('main').waitFor({ state: 'attached' });
   await page.evaluate((s) => history.replaceState(s, '', '/done'), state);
   await page.reload();
 }

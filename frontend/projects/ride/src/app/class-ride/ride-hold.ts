@@ -63,7 +63,7 @@ export function rideHeader(phase: RidePhase): RideHeader {
  * (L2-092 AC1), or, in the countdown, that the class has not started (L2-180 AC7).
  */
 export function lostBikeMessage(
-  ridingIn: 'video' | 'ibiza' | 'caribana',
+  ridingIn: 'video' | 'ibiza' | 'course',
   phase: RidePhase = 'riding',
 ): string {
   if (phase === 'countdown')
@@ -74,7 +74,7 @@ export function lostBikeMessage(
 }
 
 /** The roll-out card's title: the promenade in Ibiza, plain "Rolling on" with the class video (L2-182 AC4). */
-export function rollOutTitle(ridingIn: 'video' | 'ibiza' | 'caribana'): string {
+export function rollOutTitle(ridingIn: 'video' | 'ibiza' | 'course'): string {
   return ridingIn === 'ibiza' ? 'Rolling on down the promenade' : 'Rolling on';
 }
 

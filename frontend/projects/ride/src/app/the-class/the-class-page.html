@@ -1,5 +1,17 @@
 <div class="the-class-page">
   <wz-screen-header>
+    @if (!store.browsing()) {
+      <button
+        slot="back"
+        type="button"
+        wz-button
+        size="sm"
+        variant="raised"
+        (click)="store.browse()"
+      >
+        Courses
+      </button>
+    }
     <a wz-the-class-bike slot="end" routerLink="/connect" [connected]="store.bikeName() !== null">{{
       store.bikeName() ?? 'No bike'
     }}</a>
@@ -16,24 +28,33 @@
       (act)="link.copy()"
     />
   }
-  @if (store.view(); as view) {
-    <wz-the-class
-      [view]="view"
-      [laps]="store.laps()"
-      (mode)="store.select($event)"
-      (start)="start(view.start.opens)"
-      (choose)="store.choose($event)"
-      (videoFrame)="store.parkVideo($event)"
-    />
-  } @else {
-    <div class="the-class-page__scroll">
-      <main id="main" class="container the-class__unavailable" tabindex="-1">
-        <h1 class="visually-hidden">The class</h1>
-        <wz-inline-message tone="warn" role="alert"
-          >The class can’t be loaded. Reload Telo Ride 1 to try again.</wz-inline-message
-        >
-        <button wz-button variant="raised" type="button" (click)="reload()">Reload</button>
-      </main>
-    </div>
+  <wz-courses
+    [active]="store.browsing()"
+    [hidden]="!store.browsing()"
+    [courses]="store.courses"
+    [recent]="store.recent"
+    (selected)="store.open($event)"
+  />
+  @if (!store.browsing()) {
+    @if (store.view(); as view) {
+      <wz-the-class
+        [view]="view"
+        [laps]="store.laps()"
+        (mode)="store.select($event)"
+        (start)="start(view.start.opens)"
+        (choose)="store.choose($event)"
+        (videoFrame)="store.parkVideo($event)"
+      />
+    } @else {
+      <div class="the-class-page__scroll">
+        <main id="main" class="container the-class__unavailable" tabindex="-1">
+          <h1 class="visually-hidden">The class</h1>
+          <wz-inline-message tone="warn" role="alert"
+            >The class can’t be loaded. Reload Telo Ride 1 to try again.</wz-inline-message
+          >
+          <button wz-button variant="raised" type="button" (click)="reload()">Reload</button>
+        </main>
+      </div>
+    }
   }
 </div>

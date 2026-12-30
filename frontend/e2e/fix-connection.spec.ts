@@ -74,6 +74,7 @@ test.describe('Fix Connection', () => {
 
       await fix.main.click();
       await expect(page).toHaveURL('/');
+      await new TheClassPage(page).chooseVideoClass();
       await expect(new TheClassPage(page).start).toBeVisible();
     },
   );

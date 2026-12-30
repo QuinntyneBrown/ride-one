@@ -45,3 +45,4 @@ export { type IntensityAnswer, IntensityQuestion } from './class-done/intensity-
 export { Toast, type ToastTone } from './toast/toast';
 export { ToastRegion } from './toast/toast-region';
 export { RIDE_KINDS } from './class-ride/ride-kind';
+export { Courses } from './courses/courses';

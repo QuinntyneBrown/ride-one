@@ -355,3 +355,7 @@ At the top of the stroke the shoe travels towards the front wheel.
 **Class Ride · Ibiza at lower resolution.** Given the course in `pages/class-ride/ibiza-view.svg`, when the display misses frames, then the same view fills the box at a lower resolution. The rider keeps the same stroke, the effort gates stay in place and the readouts stay sharp. A pause holds the picture at its current resolution.
 
 **Class Ride · Bloom.** Given the same Ibiza view, when the rider's device can add bloom, then the sun and effort gates soften at the edges while the pedal stroke and road keep moving continuously.
+
+## Courses
+
+[Virtual gallery](pages/courses/default.html), [filtered](pages/courses/filtered.html), [no matches](pages/courses/empty.html), [class](pages/courses/details.html) and [laps](pages/courses/laps.html) supersede the earlier single-course home.

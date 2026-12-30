@@ -41,7 +41,7 @@ export class SceneDriver {
     // The ride clock counts whole seconds; the scene's time runs on between them, never more than a second ahead of
     // the clock and never behind it. The first frame is at the clock's second, wherever the ride has got to
     // (L2-175 AC3).
-    if (this.time === null) this.time = input.elapsed;
+    if (this.time === null || this.time > input.elapsed + 1) this.time = input.elapsed;
     else if (input.running) this.time += dt;
     this.time = Math.min(Math.max(this.time, input.elapsed), input.elapsed + 1);
     this.renderer.draw(

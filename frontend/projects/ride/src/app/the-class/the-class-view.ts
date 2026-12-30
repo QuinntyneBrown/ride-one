@@ -1,5 +1,6 @@
 import type {
   ClassDefinition,
+  CourseCard,
   RideRecordSnapshot,
   RideWith,
   RideWithOption,
@@ -16,6 +17,7 @@ import { IBIZA_SUNSET_STRIP as IBIZA } from '../classes/ibiza-sunset-strip';
 /** What The Class is drawn from. */
 export interface TheClassState {
   readonly laps?: boolean;
+  readonly course?: CourseCard;
   readonly definition: ClassDefinition;
   /** The bike is connected (`ble` is `connected`). */
   readonly connected: boolean;
@@ -114,10 +116,12 @@ export function theClassView(state: TheClassState): TheClassView {
       url: `https://i.ytimg.com/vi/${encodeURIComponent(definition.video.videoId)}/hqdefault.jpg`,
       alt: `Video: ${definition.title}, ${definition.channel}`,
     },
-    still: state.laps ? CARIBANA.still : state.rideWith === 'ibiza' ? IBIZA.still : null,
+    still:
+      state.course?.still ??
+      (state.laps ? CARIBANA.still : state.rideWith === 'ibiza' ? IBIZA.still : null),
     videoUnavailable: state.videoUnavailable,
     rideWith: state.rideWith,
-    options: rideWithOptions(state.drawable),
+    options: state.course ? [] : rideWithOptions(state.drawable),
     start: state.laps
       ? {
           ...startAction(state.connected, state.blocked, false),

@@ -31,8 +31,8 @@ test.describe('App shell', () => {
     page,
   }) => {
     const start = new TheClassPage(page);
-    await start.open();
-    // The class's chunk loads after the shell; under load the first Tab can come before its main exists.
+    await page.goto('/');
+    // The gallery's chunk loads after the shell; under load the first Tab can come before its main exists.
     await expect(start.main).toBeAttached();
 
     await page.keyboard.press('Tab');

@@ -9,12 +9,11 @@
 ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
 
-Telo Ride 1, from the Telo family, is the focused edition of Telo Ride: **one class and unlimited Caribana Parade laps.** It pairs with a smart bike at home over Bluetooth, plays the class video, or draws the
-Ibiza Sunset Strip course to music if you choose it, and sets the bike's resistance for every
-interval while you pedal. Connect the bike, take the class, see your
-number, and come back to beat it.
+**Choose a course and ride it once or keep going.** Connect a smart bike, then search Courses by name, route or place. Filter by difficulty, duration and climbing. Sort by recent rides, name, time, distance or elevation. The gallery renders a few rows at a time and retains your place when you return from the preview.
 
-On Ibiza Sunset Strip and Caribana Parade, open **Sound → Manage music** to add YouTube links, rename, reorder or remove videos and save the playlist on this device. Choose **YouTube video** or **YouTube audio** and pick a saved video. It repeats until you change it or end the ride. YouTube playback requires a connection.
+**Class** follows one complete resistance plan. **Laps** repeats at the line until you choose Finish. The 20-minute Intervals to the Beat video remains available from the gallery. Follow [the course rollout](docs/issues/003-all-courses.md) for release status.
+
+On any course, open **Sound → Manage music** to add YouTube links, rename, reorder or remove videos and save the playlist on this device. Choose **YouTube video** or **YouTube audio** and pick a saved video. It repeats until you change it or end the ride. YouTube playback requires a connection.
 
 The frontend is the product: an Angular app that talks to the bike over Web Bluetooth in Chrome or
 Edge, and finishes a ride on the device without a network.
@@ -50,15 +49,9 @@ Edge, and finishes a ride on the device without a network.
 The ride follows these steps.
 
 1. **Connect Bike.** A new rider pairs the bike through the browser's chooser. Telo Ride 1
-   remembers it and opens on The Class next time. Bluetooth turned off and an unsupported browser
+   remembers it and opens Courses next time. Bluetooth turned off and an unsupported browser
    each say what is wrong and how to fix it.
-2. **The Class.** The home screen, and the only class: **Intervals to the Beat** (GCN Training,
-   20:00). It shows the class video, its title and length, a chart of what the bike will do, and
-   the choice to ride with the class video or in Ibiza, on the Ibiza Sunset Strip course. One
-   button starts it, or says "Connect your bike" when no bike is connected. The header shows the
-   connected bike and lets the rider change it. A returning rider also sees how many times they
-   have ridden it, and their best and last output.
-   Choose **Laps** for Caribana Parade on Lake Shore Boulevard in Toronto. A lap is 15 minutes, 6.555 km and 151 m of climbing. The bike repeats the original 19 intervals at your chosen intensity. The checkered line starts another lap automatically. Use **Finish** at any time. The summary includes all your work, and only full laps count toward your best lap and lifetime laps.
+2. **Courses.** Choose a card to see the workout chart and personal records. Choose Class for one ride or Laps to repeat. Use Courses to return to the same search results. The video button opens Intervals to the Beat (GCN Training, 20:00).
 3. **Class Ride.** The video plays in sync, or the course is drawn as the rider rides, while the
    class's plan sets the target resistance; the rider just pedals. In Ibiza, *Beautiful Boom Bap*
    plays in the background. Power, cadence and the interval countdown sit under the video. It is always
@@ -69,7 +62,7 @@ The ride follows these steps.
 
 ## What Telo Ride 1 leaves out
 
-The class library, races, every map and world except Ibiza Sunset Strip and Caribana Parade, group classes and live races, XP, rider levels, stars and unlocks, sign-in, and the custom
+The class library, races, group classes and live races, XP, rider levels, stars and unlocks, sign-in, and the custom
 workout. There are no menus. One thing is not part of the rider's app at all: a diagnostic
 recording for a bike that misbehaves, on only when the app is opened with `?diagnose`.
 
@@ -102,7 +95,7 @@ being cut down to Telo Ride 1. What the one class needs is already built there a
 - **A solo class.** The video in sync, the plan driving resistance, the clock, pause, leave and
   finish.
 
-- **Two courses.** Ibiza Sunset Strip has a flyover before the class. Caribana Parade starts with the countdown. Both use the same solo cyclist, sound choices and intensity controls. The rider’s choice and records stay on the device.
+- **Courses.** Ibiza Sunset Strip has a flyover before the class. Caribana Parade starts with the countdown. Both use the same solo cyclist, sound choices and intensity controls. The rider’s choice and records stay on the device.
 
 [`docs/journeys.md`](docs/journeys.md) lists what is carried over and what is left to build.
 

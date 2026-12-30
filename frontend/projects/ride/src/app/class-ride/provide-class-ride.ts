@@ -17,6 +17,7 @@ import {
 } from '@telo/domain';
 import { provideClassVideo } from '../classes/provide-class-video';
 
+import { selectedCourse } from '../classes/catalog';
 import { provideTheClass } from '../classes/provide-the-class';
 
 /**
@@ -41,7 +42,9 @@ export function provideClassRide(): (Provider | EnvironmentProviders)[] {
       provide: COURSE_RENDERER,
       deps: [HOW_TO_RIDE],
       useFactory: (choice: HowToRide) => () =>
-        import('@telo/world').then((world) => world.loadCourseRenderer(choice.laps())),
+        import('@telo/world').then((world) =>
+          world.loadCourseRenderer(selectedCourse(choice.selection(), choice.laps()).world),
+        ),
     },
   ];
 }

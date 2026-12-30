@@ -42,6 +42,7 @@ test.describe('Always solo', () => {
     const ride = new ClassRidePage(page);
     await ride.openWithSession('intervals-to-the-beat-1939');
     const home = new TheClassPage(page);
+    await home.chooseVideoClass();
     await connectBike(bluetooth);
     await expect(home.start).toHaveText('Start class');
     await home.start.click();

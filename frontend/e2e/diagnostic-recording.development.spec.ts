@@ -19,6 +19,7 @@ test('the simulated bike is recorded as a real one is (L2-178 AC18)', async ({ p
   await expect(diagnostics.mark).toBeVisible();
   await connect.pair();
   const home = new TheClassPage(page);
+  await home.chooseVideoClass();
   await expect(home.start).toHaveText(/^\s*(Start class|Ride it again)\s*$/);
   await home.start.click();
   const ride = new ClassRidePage(page);

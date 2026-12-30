@@ -77,6 +77,8 @@ test.describe('Class Done', () => {
 
     await done.done.click();
     await expect(page).toHaveURL('/');
+    await expect(new TheClassPage(page).title).toHaveText('Courses');
+    await new TheClassPage(page).chooseVideoClass();
     await expect(new TheClassPage(page).title).toHaveText('Intervals to the Beat');
   });
 

@@ -24,8 +24,6 @@ import {
   ClassVideo,
   InlineMessage,
 } from '@telo/components';
-import { CARIBANA } from '../classes/caribana';
-import { IBIZA_SUNSET_STRIP } from '../classes/ibiza-sunset-strip';
 import { FullscreenButton } from '../fullscreen/fullscreen-button';
 import { ClassRideStore } from './class-ride-store';
 import { CourseSceneHost } from './course-scene-host';
@@ -70,7 +68,7 @@ import { CourseSceneHost } from './course-scene-host';
 export default class ClassRidePage {
   protected readonly store = inject(ClassRideStore);
   /** The selected course and loading still. */
-  protected readonly course = this.store.laps ? CARIBANA : IBIZA_SUNSET_STRIP;
+  protected readonly course = this.store.course;
 
   private readonly container = inject(ViewContainerRef);
   private readonly destroyRef = inject(DestroyRef);

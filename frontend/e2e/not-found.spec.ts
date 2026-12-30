@@ -25,7 +25,7 @@ test.describe('Page not found', () => {
     await expect(notFound.backToClass).toBeVisible();
   });
 
-  test('“Back to the class” opens the class at `/` (L2-145 AC2)', async ({ page, bluetooth }) => {
+  test('“Back to courses” opens the class at `/` (L2-145 AC2)', async ({ page, bluetooth }) => {
     await bluetooth.remember(echelonBike);
     const notFound = new NotFoundPage(page);
     await notFound.open('/no-such-screen');
@@ -36,7 +36,7 @@ test.describe('Page not found', () => {
     await expect(start.title).toBeVisible();
   });
 
-  test('“Back to the class” with no bike remembered opens Connect Bike, as the app does (L2-145 AC2, L2-167)', async ({
+  test('“Back to courses” with no bike remembered opens Connect Bike, as the app does (L2-145 AC2, L2-167)', async ({
     page,
   }) => {
     const notFound = new NotFoundPage(page);

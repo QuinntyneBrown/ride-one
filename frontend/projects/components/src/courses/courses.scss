@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+:host([hidden]) {
+  display: none;
+}
+.courses {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 96rem;
+  margin: auto;
+  padding: var(--space-4);
+  gap: var(--space-3);
+  overflow: auto;
+}
+.courses__heading,
+.courses__filters {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+h1,
+.courses__card strong {
+  font-family: var(--font-family-display);
+  font-style: italic;
+  font-weight: var(--font-weight-black);
+}
+h1 {
+  font-size: var(--font-size-4xl);
+  text-transform: uppercase;
+}
+.courses__filters :is(input, select) {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--space-2);
+  color: var(--color-fg);
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  font: inherit;
+  min-width: 0;
+  flex: 1 1 7rem;
+}
+.courses__filters input {
+  flex: 2 1 15rem;
+}
+.courses__filters button,
+.courses__heading button {
+  min-height: 44px;
+}
+.courses__count,
+.courses__place {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+.courses__viewport {
+  flex: 1;
+  min-height: 248px;
+  overflow: auto;
+  overflow-anchor: none;
+  padding-inline: 4px;
+  scrollbar-gutter: stable;
+}
+.courses__space {
+  height: var(--courses-height);
+}
+.courses__grid {
+  grid-template-columns: repeat(var(--courses-columns), minmax(0, 1fr));
+  transform: translateY(var(--courses-start));
+  display: grid;
+  gap: 16px;
+}
+.courses__card {
+  height: 248px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: stretch;
+  background: var(--color-panel);
+  color: var(--color-fg);
+  text-align: left;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-line-strong);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+}
+.courses__card:hover,
+.courses__card:focus-visible {
+  border-color: var(--color-volt);
+  outline: 2px solid var(--color-volt);
+  outline-offset: -3px;
+}
+.courses__card img {
+  height: 140px;
+  width: 100%;
+  object-fit: cover;
+}
+.courses__card strong,
+.courses__facts,
+.courses__place {
+  margin: var(--space-1) var(--space-3) 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.courses__card strong {
+  font-size: var(--font-size-xl);
+}
+.courses__time {
+  position: absolute;
+  right: var(--space-3);
+  top: var(--space-3);
+  background: var(--color-ink);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--space-2);
+  font-weight: bold;
+}

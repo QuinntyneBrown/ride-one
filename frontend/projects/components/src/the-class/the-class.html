@@ -22,6 +22,7 @@
             type="button"
             [variant]="laps() ? 'raised' : 'primary'"
             [attr.aria-pressed]="!laps()"
+            [disabled]="view().title === 'Caribana Parade' && !view().options.length"
             (click)="mode.emit(false)"
           >
             Class
@@ -40,7 +41,7 @@
         <p class="the-class__meta">{{ view().meta }}</p>
         <h1 class="the-class__title" id="class-title">{{ view().title }}</h1>
         <p class="the-class__summary">{{ view().summary }}</p>
-        @if (!laps()) {
+        @if (!laps() && view().options.length) {
           <wz-ride-with
             class="the-class__ride-with"
             [options]="view().options"

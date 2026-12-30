@@ -125,9 +125,15 @@ export class TheClassPage {
     this.join = page.getByRole('button', { name: /^Join/ });
   }
 
+  async chooseVideoClass(): Promise<void> {
+    await this.page.getByRole('button', { name: 'Intervals to the Beat', exact: true }).click();
+  }
   /** Opens The Class; `diagnose` adds `?diagnose`, which switches the diagnostic recording on (L2-178 AC2). */
   async open(options: { diagnose?: boolean } = {}): Promise<void> {
     await this.page.goto(options.diagnose ? '/?diagnose' : '/');
+    await this.page.getByRole('main').waitFor({ state: 'visible' });
+    const classic = this.page.getByRole('button', { name: 'Intervals to the Beat', exact: true });
+    if (await classic.isVisible()) await classic.click();
   }
 
   /** The value of one figure of the record, by its label. */
@@ -259,6 +265,8 @@ export class TheClassPage {
    * round again. A control that is not displayed is never among them.
    */
   async tabStops(): Promise<string[]> {
+    await this.skipLink.focus();
+    await this.page.keyboard.press('Shift+Tab');
     const stops: string[] = [];
     const seen = new Set<string>();
     for (let press = 0; press < 30; press++) {

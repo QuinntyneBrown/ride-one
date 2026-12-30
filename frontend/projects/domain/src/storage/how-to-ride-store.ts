@@ -12,6 +12,46 @@ export const HOW_TO_RIDE_KEY = 'telo-ride.ride-with';
 export class HowToRideStore implements HowToRide {
   private readonly window = inject(DOCUMENT).defaultView;
 
+  private selected: string | null | undefined;
+  selection(): string | null {
+    if (this.selected !== undefined) return this.selected;
+    try {
+      return this.window?.sessionStorage.getItem('telo-ride.detail') ?? null;
+    } catch {
+      return null;
+    }
+  }
+  selectCourse(world: string | null): void {
+    this.selected = world;
+    try {
+      if (world) this.window?.sessionStorage.setItem('telo-ride.detail', world);
+      else this.window?.sessionStorage.removeItem('telo-ride.detail');
+    } catch {
+      /* The open tab keeps the choice. */
+    }
+  }
+  recent(): readonly string[] {
+    try {
+      const list: unknown = JSON.parse(
+        this.window?.localStorage.getItem('telo-ride.recent') ?? '[]',
+      );
+      return Array.isArray(list)
+        ? list.filter((id): id is string => typeof id === 'string').slice(0, 8)
+        : [];
+    } catch {
+      return [];
+    }
+  }
+  started(world: string): void {
+    try {
+      this.window?.localStorage.setItem(
+        'telo-ride.recent',
+        JSON.stringify([world, ...this.recent().filter((id) => id !== world)].slice(0, 8)),
+      );
+    } catch {
+      /* Riding works without history. */
+    }
+  }
   private mode: boolean | undefined;
   laps(): boolean {
     if (this.mode !== undefined) return this.mode;

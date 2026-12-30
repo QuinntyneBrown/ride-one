@@ -97,3 +97,4 @@ export {
   type CourseRenderer,
   type CourseRendererLoader,
 } from './course/course-renderer';
+export type { CourseCard } from './classes/how-to-ride';

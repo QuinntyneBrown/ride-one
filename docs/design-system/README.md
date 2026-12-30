@@ -206,3 +206,7 @@ The home screen uses two pressed buttons above the ride details with a 44 px min
 ## Manage music
 
 [Sound](../mocks/pages/class-ride/playlist.html) lists the saved videos above the class video. [Manage music](../mocks/dialogs/manage-music/default.html) uses a scrollable panel, editable names, move and remove controls, a link and name field, and Cancel and Save. Targets are at least 44 px. Validation messages appear beside the fields.
+
+## Courses
+
+Use photo cards on panel surfaces, duration and difficulty labels and 44 px filters. The gallery scrolls independently of its controls. Reuse the class detail layout, mode buttons and profile.

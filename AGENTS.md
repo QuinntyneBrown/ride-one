@@ -1,36 +1,25 @@
 ## Purpose
 
-> Telo Ride 1, from the Telo family, is the focused edition of Telo Ride: one class and unlimited Caribana Parade laps. It pairs with a smart bike at home over Bluetooth, plays the class video, or draws the
-> Ibiza Sunset Strip course to music if the rider chooses it, and sets the bike's resistance for
-> every interval while the rider pedals. Connect the bike, take the class,
-> see your number, and come back to beat it.
-
-**Direction.** Telo Ride 1 is Telo Ride with one class and unlimited solo laps. It has five
-screens and no menus:
+Telo Ride 1 pairs a smart bike and rides the courses from Telo Ride with the Ride 1 cyclist. Each released course uses its original workout in Class or repeats it indefinitely in Laps. The standalone Intervals to the Beat video remains available. ADR 0055 and journey 44 govern this rollout.
 
 1. **Connect Bike**: pair the bike once; it is remembered. A new rider starts here. When the bike
    is not in the list or does not answer, its second part, **Fix Connection**, walks the rider
    through it one step at a time: the bike's light, freeing it from another device, restarting it,
    checking this device (ADR 0051).
-2. **The Class**: the home screen and the only class, **Intervals to the Beat** (GCN Training,
-   `intervals-to-the-beat`, 20:00): its video, title, length, a chart of what the bike will do,
-   the choice to ride with the class video or in Ibiza (**Ibiza Sunset Strip**, the Class course,
-   built in Blender from the class's plan), and one start button ("Connect your bike" when no
-   bike is connected). A returning rider also sees their ride count, best output and last output.
-   **Laps** on the same home screen selects Caribana Parade in Toronto. Each 15-minute lap covers 6.555 km with 151 m of climbing. Cross the line to continue automatically or choose Finish at any time. Laps uses the Ride One cyclist and Ibiza sound controls. Completed laps and best lap output stay separate from class records (ADR 0053).
+2. **Courses** opens after bike setup. Search and filter the virtual gallery, open a course and select Class or Laps. The selected detail shows the plan, records and start action. Release each course independently. Keep existing rider data and never prefetch the entire scenery library.
 3. **Ibiza Flyover**: before a ride in Ibiza only, the course seen from above, start to finish,
    while it loads; the camera lands on the grid. The rider can skip it or cancel. It never holds
    the ride: it gives way if the course cannot be drawn, and is not shown with reduced motion.
 4. **Class Ride**: a countdown ("3, 2, 1, Go!"), then the video in sync, or the course drawn as
    the rider rides, while the class's plan sets target resistance; the rider just pedals. An
    intensity control from 0 to 10, like a volume control, makes every interval from then on
-   harder or easier (5 is the class as it is). On both courses the rider chooses the sound: one track,
+   harder or easier (5 is the class as it is). On every course the rider chooses the sound: one track,
    *Beautiful Boom Bap* (Music_Unlimited, Pixabay), the marketing film's music, self-hosted; no
    music; a YouTube video in the course's top-right corner from a device-local playlist or the class video
    in time with the ride, or that video's audio alone (ADRs 0050 and 0054). Sound opens Manage music
    to add, name, reorder and remove videos. The selected playlist video repeats. Always solo, so the rider can
    pause, leave or finish.
-   At 20:00 a finish banner shows the output, the target resistance eases off, and the video or
+   At the course duration a lap continues or a class finish banner shows the output, the target resistance eases off, and the video or
    the course carries on for a few seconds (the roll-out) before Class Done opens on its own.
 5. **Class Done**: the ride's output in kJ (in gold for a new best), time, average watts, how much
    of the ride was on target, and the class's efforts. When the ride ended at an intensity other
@@ -40,8 +29,8 @@ screens and no menus:
 A ride borrows a race's shape and nothing else: the flyover, the countdown and the finish banner
 are for one rider alone, with no other riders, positions or places (ADR 0049).
 
-Telo Ride 1 has no class library, races, maps or worlds beyond Ibiza Sunset Strip and Caribana Parade, music beyond
-that one track and the YouTube video the rider chooses on either course, group classes or live races, XP, rider
+Telo Ride 1 has no class library, races, music beyond
+that one track and the YouTube video the rider chooses on any course, group classes or live races, XP, rider
 levels, stars or unlocks, sign-in, or custom workout. One thing sits behind configuration and is
 no part of the rider's app: the diagnostic recording (L2-178, ADR 0048), on only when the app is
 opened with `?diagnose`, for finding why a bike will not connect, report pedalling or take a
@@ -61,7 +50,7 @@ and the code follow the mocks. When a mock changes, the requirement, the ADR it 
 detailed design are brought in line with it in that order, before any code.
 
 The mocks copy the **Telo Ride 1** prototype in Magic Patterns (the *Echelon Bike Telemetry
-Dashboard* OS): the frames Connect Bike, The Class, Ibiza Flyover, Class Ride and Class Done, and
+Dashboard* OS): the frames Connect Bike, Courses, The Class, Ibiza Flyover, Class Ride and Class Done, and
 the canvas *The Class · Form Factors*. Its own design threads hold the decisions behind it.
 `docs/mocks/README.md` says where the mocks depart from the prototype, and why.
 
@@ -128,11 +117,11 @@ rewritten for Telo Ride 1.
 
 Use the words the specs use in code, docs and UI; no synonyms. The bike's reported level is
 "resistance", the requested one "target resistance"; the Bluetooth link state is `ble`. The
-screens are Connect Bike, The Class, Ibiza Flyover, Class Ride and Class Done; the ride's setting from 0 to 10 is
+screens are Connect Bike, Courses, The Class, Ibiza Flyover, Class Ride and Class Done; the ride's setting from 0 to 10 is
 its "intensity", and what plays on a course its "sound"; a ride's result
 is its "output" in kJ, and the class's hard intervals are its "efforts". The course seen from
 above is the "flyover", the three seconds before the clock starts the "countdown", the banner
-at 20:00 the "finish banner", and the seconds after it the "roll-out".
+at the class finish the "finish banner", and the seconds after it the "roll-out".
 
 ## Issue tracking
 

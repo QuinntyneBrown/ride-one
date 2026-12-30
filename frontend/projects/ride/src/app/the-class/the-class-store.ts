@@ -15,7 +15,7 @@ import {
   RIDE_RECORD,
 } from '@telo/api';
 import { isBlocked, rideWith } from '@telo/domain';
-import { caribana } from '../classes/caribana';
+import { COURSES, selectedCourse, workout } from '../classes/catalog';
 import { theClassView } from './the-class-view';
 
 /** The class, or `null` for one that is refused because it breaks a rule (L2-080 AC3). */
@@ -54,7 +54,25 @@ export class TheClassStore {
   private destroyed = false;
 
   /** How the class will be ridden: as kept, and with the video where the course cannot be drawn (L2-173 AC1, AC6). */
+  readonly courses = COURSES;
+  readonly recent = this.howToRide.recent();
+  readonly selection = signal(this.howToRide.selection());
+  readonly browsing = computed(() => !!this.loaded && !this.selection());
   readonly laps = signal(this.howToRide.laps());
+  readonly course = computed(() => selectedCourse(this.selection(), this.laps()));
+  private readonly classic = computed(() => this.selection() === 'classic');
+  browse(): void {
+    this.unpark();
+    this.videoHost = null;
+    this.howToRide.selectCourse(null);
+    this.selection.set(null);
+  }
+  open(world: string): void {
+    this.howToRide.selectCourse(world);
+    this.selection.set(world);
+    this.select(world === 'caribana' || (world !== 'classic' && this.howToRide.laps()));
+  }
+
   select(laps: boolean): void {
     if (laps === this.laps()) return;
     this.howToRide.chooseLaps(laps);
@@ -62,7 +80,9 @@ export class TheClassStore {
     if (laps) this.unpark();
     else this.park();
   }
-  readonly rideWith = computed(() => rideWith(this.kept(), this.drawable));
+  readonly rideWith = computed(() =>
+    this.classic() ? rideWith(this.kept(), this.drawable) : 'ibiza',
+  );
 
   /** The connected bike's name for the header's link, or `null` with no connected bike (L2-019 AC1, AC2). */
   readonly bikeName = computed(() =>
@@ -75,14 +95,18 @@ export class TheClassStore {
   readonly view = computed<TheClassView | null>(() =>
     this.loaded
       ? theClassView({
-          definition: this.laps() ? caribana(this.loaded.video) : this.loaded,
+          definition:
+            this.classic() && !this.laps() ? this.loaded : workout(this.course(), this.loaded),
+          course: this.classic() ? undefined : this.course(),
           laps: this.laps(),
           connected: this.connection.ble() === 'connected',
           blocked: isBlocked(this.support.state()),
           rideWith: this.rideWith(),
           drawable: this.drawable,
           videoUnavailable: this.playerMissing() || this.player()?.state() === 'error',
-          record: this.laps() ? this.record.readLaps() : this.record.read(),
+          record: this.laps()
+            ? this.record.readLaps(this.course().world)
+            : this.record.read(this.course().world),
         })
       : null,
   );

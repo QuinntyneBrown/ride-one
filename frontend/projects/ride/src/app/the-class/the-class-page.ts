@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject } from '
 import { Router, RouterLink } from '@angular/router';
 import { BLUETOOTH_SUPPORT, type StartAction } from '@telo/api';
 import {
+  Courses,
   BrowserNotice,
   Button,
   InlineMessage,
@@ -26,6 +27,7 @@ import { TheClassStore } from './the-class-store';
 @Component({
   selector: 'wz-the-class-page',
   imports: [
+    Courses,
     BrowserNotice,
     Button,
     FullscreenButton,
@@ -61,6 +63,7 @@ export default class TheClassPage {
 
   /** Reload: the app is read again, from the device or the network, and the class with it (L2-080 AC3). */
   protected reload(): void {
+    if (!this.store.selection()) this.store.open('classic');
     this.window?.location.reload();
   }
 }

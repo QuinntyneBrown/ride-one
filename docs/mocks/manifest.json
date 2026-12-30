@@ -102,6 +102,11 @@
       }
     },
     {
+      "id": "courses", "kind": "page", "title": "Courses", "route": "/",
+      "requirements": ["L2-195"], "states": ["default", "filtered", "empty", "details", "laps"],
+      "not_applicable": {"loading": "Local catalog", "error": "Local catalog"}
+    },
+    {
       "id": "the-class",
       "kind": "page",
       "title": "The Class",

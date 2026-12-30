@@ -340,6 +340,7 @@ test.describe('The Class by form factor', () => {
       // The start button comes after the choice of how to ride, which comes after the header's controls.
       expect(stops).toEqual([
         'Skip to content',
+        'Courses',
         'Echelon EX-5s connected · Change',
         'Full screen',
         'Class',

@@ -17,11 +17,11 @@ const NONE: RideRecordSnapshot = { rides: 0, bestKj: null, lastKj: null };
 export class RideRecordStore implements RideRecord, FinishedRides {
   private readonly window = inject(DOCUMENT).defaultView;
 
-  read(): RideRecordSnapshot {
-    return this.snapshot(RIDE_RECORD_KEY);
+  read(world = 'ibiza'): RideRecordSnapshot {
+    return this.snapshot(world === 'ibiza' ? RIDE_RECORD_KEY : RIDE_RECORD_KEY + '.' + world);
   }
-  readLaps(): RideRecordSnapshot {
-    return this.snapshot(LAP_KEY);
+  readLaps(world = 'caribana'): RideRecordSnapshot {
+    return this.snapshot(world === 'caribana' ? LAP_KEY : 'telo-ride.laps.' + world);
   }
   private snapshot(key: string): RideRecordSnapshot {
     try {
@@ -33,14 +33,23 @@ export class RideRecordStore implements RideRecord, FinishedRides {
   }
 
   any(): boolean {
-    return this.read().rides > 0 || this.readLaps().rides > 0;
+    if (this.read().rides || this.readLaps().rides) return true;
+    try {
+      return Object.keys(this.window?.localStorage ?? {}).some(
+        (k) =>
+          (k.startsWith('telo-ride.laps.') || k.startsWith(RIDE_RECORD_KEY + '.')) &&
+          this.snapshot(k).rides > 0,
+      );
+    } catch {
+      return false;
+    }
   }
 
-  add(outputKj: number): boolean {
-    return this.save(RIDE_RECORD_KEY, outputKj);
+  add(outputKj: number, world = 'ibiza'): boolean {
+    return this.save(world === 'ibiza' ? RIDE_RECORD_KEY : RIDE_RECORD_KEY + '.' + world, outputKj);
   }
-  addLap(outputKj: number): boolean {
-    return this.save(LAP_KEY, outputKj);
+  addLap(outputKj: number, world = 'caribana'): boolean {
+    return this.save(world === 'caribana' ? LAP_KEY : 'telo-ride.laps.' + world, outputKj);
   }
   private save(key: string, outputKj: number): boolean {
     const before = this.snapshot(key);

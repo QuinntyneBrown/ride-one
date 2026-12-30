@@ -1669,3 +1669,6 @@ a.fix-card:hover, button.fix-card:hover, label.fix-card:hover { background: var(
 .manage-music input,.manage-music button {min-height:44px; min-width:44px; max-width:100%}
 .manage-music input {display:block; background:var(--color-raised);color:var(--color-fg);border:1px solid var(--color-line-strong)}
 .manage-music [role=alert]{color:var(--color-heart-fg)}
+.courses {padding:var(--space-5);color:var(--color-fg);background:var(--color-ink)}
+.courses section {display:flex;gap:var(--space-4);flex-wrap:wrap}
+.courses article,.courses button,.courses input {background:var(--color-panel);color:inherit;padding:var(--space-3);border-radius:var(--radius-xl);min-height:44px}

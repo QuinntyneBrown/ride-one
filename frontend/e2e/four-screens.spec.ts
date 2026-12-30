@@ -37,7 +37,7 @@ test.describe('Four screens and no menus', () => {
     '/settings',
     '/settings/world',
   ]) {
-    test(`${address} is page not found, and "Back to the class" leads to \`/\` (L2-145)`, async ({
+    test(`${address} is page not found, and "Back to courses" leads to \`/\` (L2-145)`, async ({
       page,
     }) => {
       const notFound = new NotFoundPage(page);
@@ -49,6 +49,8 @@ test.describe('Four screens and no menus', () => {
 
       const start = new TheClassPage(page);
       await expect.poll(() => start.url()).toBe('/');
+      await expect(start.title).toHaveText('Courses');
+      await start.chooseVideoClass();
       await expect(start.title).toHaveText('Intervals to the Beat');
     });
   }

@@ -6,6 +6,10 @@ export type RideWith = 'video' | 'ibiza';
 /** The rider's choice of how to ride, kept on this device and sent nowhere (L2-173 AC2, L2-132 AC2). */
 export interface HowToRide {
   /** The way the rider last chose, or `null` for a rider who has never chosen or a record that cannot be read. */
+  selection(): string | null;
+  selectCourse(world: string | null): void;
+  recent(): readonly string[];
+  started(world: string): void;
   laps(): boolean;
   chooseLaps(value: boolean): void;
   kept(): RideWith | null;
@@ -20,3 +24,16 @@ export interface CourseGraphics {
 }
 
 export const COURSE_GRAPHICS = new InjectionToken<CourseGraphics>('COURSE_GRAPHICS');
+
+export interface CourseCard {
+  readonly world: string;
+  readonly thumbnail: string;
+  readonly name: string;
+  readonly routeName: string;
+  readonly place: string;
+  readonly distanceKm: number;
+  readonly climbingM: number;
+  readonly duration: number;
+  readonly rating: string;
+  readonly still: { url: string; alt: string };
+}

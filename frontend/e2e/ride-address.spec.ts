@@ -67,6 +67,8 @@ test.describe('The ride’s address', () => {
     await ride.open();
 
     const home = new TheClassPage(page);
+    await expect(home.title).toHaveText('Courses');
+    await home.chooseVideoClass();
     await expect(home.title).toHaveText('Intervals to the Beat');
     expect(home.url()).toBe('/');
     await expect(ride.clock).toHaveCount(0);

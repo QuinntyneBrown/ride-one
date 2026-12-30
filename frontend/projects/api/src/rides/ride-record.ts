@@ -15,11 +15,11 @@ export interface RideRecordSnapshot {
  */
 export interface RideRecord {
   /** Read synchronously from the device's storage; a value it cannot read counts as no rides. */
-  read(): RideRecordSnapshot;
-  readLaps(): RideRecordSnapshot;
-  addLap(outputKj: number): boolean;
+  read(world?: string): RideRecordSnapshot;
+  readLaps(world?: string): RideRecordSnapshot;
+  addLap(outputKj: number, world?: string): boolean;
   /** Counts a finished ride of `outputKj`; returns `false` when the device would not keep it (L2-168 AC4). */
-  add(outputKj: number): boolean;
+  add(outputKj: number, world?: string): boolean;
 }
 
 export const RIDE_RECORD = new InjectionToken<RideRecord>('RIDE_RECORD');

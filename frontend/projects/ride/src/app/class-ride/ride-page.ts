@@ -50,7 +50,8 @@ export default class RidePage {
   private readonly store = inject(ClassRideStore);
   /** Whether Ibiza Flyover shows: chosen once, as the ride opens. */
   protected readonly flying = signal(
-    this.store.way !== 'caribana' &&
+    this.store.course.world === 'ibiza' &&
+      this.store.way !== 'course' &&
       opensOnFlyover(this.store.way, inject(DISPLAY_PREFERENCES).reducedMotion()),
   );
 

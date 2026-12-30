@@ -84,7 +84,7 @@ test.describe('Where the app opens: a new rider', () => {
     expect(await screens.drawn()).toEqual(['Connect Bike']);
   });
 
-  test('“Back to the class” on page not found opens Connect Bike too (L2-145 AC2)', async ({
+  test('“Back to courses” on page not found opens Connect Bike too (L2-145 AC2)', async ({
     page,
   }) => {
     const notFound = new NotFoundPage(page);
