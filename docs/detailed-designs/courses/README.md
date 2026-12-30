@@ -73,3 +73,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Bealach na Bà](../../mocks/pages/courses/bealach.html) · Applecross pass · 22:00 · Hard
 
 - [Big Sur](../../mocks/pages/courses/bigsur.html) · Pacific Coast Highway · 30:00 · Moderate
+
+- [Blackpool Illuminations](../../mocks/pages/courses/blackpool.html) · The Promenade · 14:00 · Moderate

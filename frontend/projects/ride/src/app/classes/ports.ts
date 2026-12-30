@@ -1161,4 +1161,33 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'blackpool',
+    name: 'Blackpool Illuminations',
+    routeName: 'The Promenade',
+    place: 'Lancashire, England',
+    distanceKm: 5.63,
+    climbingM: 3,
+    rating: 'Moderate',
+    id: 'blackpool-illuminations',
+    thumbnail: 'maps/blackpool-illuminations.jpg',
+    still: {
+      url: 'maps/blackpool-illuminations-photo.jpg',
+      alt: 'Blackpool Illuminations · Lancashire, England',
+    },
+    duration: 840,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 60, level: 11, cadenceAim: 75 },
+        { kind: 'work', duration: 60, level: 14, cadenceAim: 80 },
+        { kind: 'recover', duration: 60, level: 19, cadenceAim: 85 },
+        { kind: 'work', duration: 30, level: 22, cadenceAim: 90 },
+        { kind: 'recover', duration: 30, level: 11, cadenceAim: 80 },
+        { kind: 'work', duration: 420, level: 19, cadenceAim: 78 },
+        { kind: 'recover', duration: 30, level: 10, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 24, cadenceAim: 95 },
+        { kind: 'cool-down', duration: 90, level: 10, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];
