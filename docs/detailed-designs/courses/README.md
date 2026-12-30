@@ -43,3 +43,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Alpe d'Huez](../../mocks/pages/courses/alpe.html) · The 21 hairpins · 20:00 · Hard
 
 - [Amsterdam Canals](../../mocks/pages/courses/amsterdam.html) · Herengracht · 20:00 · Easy
+
+- [Els Àngels, Girona](../../mocks/pages/courses/angels.html) · Santuari dels Àngels · 40:00 · Hard

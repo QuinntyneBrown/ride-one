@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.18 · Els Àngels, Girona
+
+The shared test checked the 40:00 boundary in both modes. Matching the 2 course files for angels against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.17 · Amsterdam Canals
 
 The shared test checked the 20:00 boundary in both modes. Matching the 5 course files for amsterdam against Ride before release kept the scenery check independent of the clock test.
