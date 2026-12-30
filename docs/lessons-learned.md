@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.10 · Sella Ronda
+
+The shared test checked the 28:00 boundary in both modes. Matching the 7 course files for sellaronda against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.9 · Col du Granit
 
 The shared test checked the 30:00 boundary in both modes. Matching the 5 course files for granite against Ride before release kept the scenery check independent of the clock test.

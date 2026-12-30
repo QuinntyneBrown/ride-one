@@ -27,3 +27,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Vice City](../../mocks/pages/courses/vicecity.html) · Ocean Drive to the Causeway · 30:00 · Moderate
 
 - [Col du Granit](../../mocks/pages/courses/granite.html) · Col du Granit (no separate route name) · 30:00 · Brutal
+
+- [Sella Ronda](../../mocks/pages/courses/sellaronda.html) · Over/Under Intervals on the Passo Sella · 28:00 · Hard
