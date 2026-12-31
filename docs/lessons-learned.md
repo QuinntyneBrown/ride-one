@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.115 · Mulholland Drive
+
+The shared test checked the 40:00 boundary in both modes. Matching the 8 course files for mulholland against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.114 · Día de Muertos Parade
 
 The shared test checked the 20:00 boundary in both modes. Matching the 6 course files for muertos against Ride before release kept the scenery check independent of the clock test.

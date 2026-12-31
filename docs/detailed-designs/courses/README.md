@@ -237,3 +237,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mount Washington Auto Road](../../mocks/pages/courses/mountwashington.html) · the Auto Road · 30:00 · Hard
 
 - [Día de Muertos Parade](../../mocks/pages/courses/muertos.html) · Paseo de la Reforma · 20:00 · Easy
+
+- [Mulholland Drive](../../mocks/pages/courses/mulholland.html) · Mulholland Drive · 40:00 · Moderate
