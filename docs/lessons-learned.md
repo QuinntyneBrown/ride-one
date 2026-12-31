@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.45 · Central Park Loop
+
+The shared test checked the 15:00 boundary in both modes. Matching the 3 course files for centralpark against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.44 · Cabot Trail
 
 The shared test checked the 60:00 boundary in both modes. Matching the 2 course files for cabot against Ride before release kept the scenery check independent of the clock test.

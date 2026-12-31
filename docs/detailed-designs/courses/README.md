@@ -97,3 +97,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Passo Campolongo](../../mocks/pages/courses/campolongo.html) · The road from Corvara · 21:50 · Hard
 
 - [Cabot Trail](../../mocks/pages/courses/cabot.html) · The Cabot Trail · 60:00 · Hard
+
+- [Central Park Loop](../../mocks/pages/courses/centralpark.html) · Park Drive · 15:00 · Moderate
