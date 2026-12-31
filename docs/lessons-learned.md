@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.74 · Glastonbury Fields
+
+The shared test checked the 25:00 boundary in both modes. Matching the 6 course files for glastonbury against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.73 · Glasgow World Championships
 
 The shared test checked the 30:00 boundary in both modes. Matching the 5 course files for glasgow against Ride before release kept the scenery check independent of the clock test.

@@ -155,3 +155,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Giza Plateau](../../mocks/pages/courses/giza.html) · Plateau Road · 23:00 · Moderate
 
 - [Glasgow World Championships](../../mocks/pages/courses/glasgow.html) · George Square circuit · 30:00 · Hard
+
+- [Glastonbury Fields](../../mocks/pages/courses/glastonbury.html) · The trackway · 25:00 · Moderate
