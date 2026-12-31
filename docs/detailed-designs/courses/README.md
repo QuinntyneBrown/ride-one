@@ -181,3 +181,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Iten, Kenya](../../mocks/pages/courses/iten.html) · The red-dirt road · 40:00 · Hard
 
 - [Holi in Jaipur](../../mocks/pages/courses/jaipur.html) · Johari Bazaar · 20:00 · Hard
+
+- [Trinidad J'Ouvert](../../mocks/pages/courses/jouvert.html) · Frederick Street · 15:00 · Hard
