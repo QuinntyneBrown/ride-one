@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.180 · Las Vegas Strip
+
+The shared test checked the 20:00 boundary in both modes. Matching the 13 course files for vegas against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.179 · Valparaíso Stairways
 
 The shared test checked the 60:00 boundary in both modes. Matching the 11 course files for valparaiso against Ride before release kept the scenery check independent of the clock test.

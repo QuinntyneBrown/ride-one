@@ -367,3 +367,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Valais Ski Stations](../../mocks/pages/courses/valais.html) · The station road · 30:00 · Moderate
 
 - [Valparaíso Stairways](../../mocks/pages/courses/valparaiso.html) · The hillside stairways · 60:00 · Hard
+
+- [Las Vegas Strip](../../mocks/pages/courses/vegas.html) · Las Vegas Boulevard · 20:00 · Hard

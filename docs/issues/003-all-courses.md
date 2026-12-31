@@ -187,7 +187,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [180 — Utrecht Bike City in Class and Laps](180-utrecht-bike-city.md)
 - [x] [181 — Valais Ski Stations in Class and Laps](181-valais-ski-stations.md)
 - [x] [182 — Valparaíso Stairways in Class and Laps](182-valparaiso-stairways.md)
-- [ ] [183 — Las Vegas Strip in Class and Laps](183-las-vegas-strip.md)
+- [x] [183 — Las Vegas Strip in Class and Laps](183-las-vegas-strip.md)
 - [ ] [184 — Pico Veleta in Class and Laps](184-pico-veleta.md)
 - [ ] [185 — Lee Valley Velodrome in Class and Laps](185-lee-valley-velodrome.md)
 - [ ] [186 — Venice Beach Boardwalk in Class and Laps](186-venice-beach-boardwalk.md)
