@@ -153,3 +153,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Ghent Six-Day](../../mocks/pages/courses/ghent.html) · The Kuipke · 10:00 · Moderate
 
 - [Giza Plateau](../../mocks/pages/courses/giza.html) · Plateau Road · 23:00 · Moderate
+
+- [Glasgow World Championships](../../mocks/pages/courses/glasgow.html) · George Square circuit · 30:00 · Hard
