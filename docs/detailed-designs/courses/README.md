@@ -341,3 +341,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mount Teide](../../mocks/pages/courses/teide.html) · The caldera road · 30:00 · Hard
 
 - [Mount Tamalpais](../../mocks/pages/courses/tamalpais.html) · The Panoramic Highway · 30:13 · Hard
+
+- [Lake Tahoe](../../mocks/pages/courses/tahoe.html) · The shore road · 45:00 · Moderate

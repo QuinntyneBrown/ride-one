@@ -174,7 +174,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [167 — Sydney Harbour Fireworks in Class and Laps](167-sydney-harbour-fireworks.md)
 - [x] [168 — Mount Teide in Class and Laps](168-mount-teide.md)
 - [x] [169 — Mount Tamalpais in Class and Laps](169-mount-tamalpais.md)
-- [ ] [170 — Lake Tahoe in Class and Laps](170-lake-tahoe.md)
+- [x] [170 — Lake Tahoe in Class and Laps](170-lake-tahoe.md)
 - [ ] [171 — Tel Aviv Promenade in Class and Laps](171-tel-aviv-promenade.md)
 - [ ] [172 — Tempelhof Field in Class and Laps](172-tempelhof-field.md)
 - [ ] [173 — Teotihuacán in Class and Laps](173-teotihuacan.md)

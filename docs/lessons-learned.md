@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.167 · Lake Tahoe
+
+The shared test checked the 45:00 boundary in both modes. Matching the 9 course files for tahoe against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.166 · Mount Tamalpais
 
 The shared test checked the 30:13 boundary in both modes. Matching the 10 course files for tamalpais against Ride before release kept the scenery check independent of the clock test.
