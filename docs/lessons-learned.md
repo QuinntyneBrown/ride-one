@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.105 · Mauna Kea
+
+The shared test checked the 60:00 boundary in both modes. Matching the 12 course files for maunakea against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.104 · Mardi Gras, New Orleans
 
 The shared test checked the 20:00 boundary in both modes. Matching the 5 course files for mardigras against Ride before release kept the scenery check independent of the clock test.

@@ -112,7 +112,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [105 — Marina Bay Night in Class and Laps](105-marina-bay-night.md)
 - [x] [106 — Marrakech Medina in Class and Laps](106-marrakech-medina.md)
 - [x] [107 — Mardi Gras, New Orleans in Class and Laps](107-mardi-gras-new-orleans.md)
-- [ ] [108 — Mauna Kea in Class and Laps](108-mauna-kea.md)
+- [x] [108 — Mauna Kea in Class and Laps](108-mauna-kea.md)
 - [ ] [109 — La Mercè, Barcelona in Class and Laps](109-la-merce-barcelona.md)
 - [ ] [110 — Miami Neon Nights in Class and Laps](110-miami-neon-nights.md)
 - [ ] [111 — Moab Slickrock in Class and Laps](111-moab-slickrock.md)
