@@ -151,7 +151,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [144 — Saguaro Desert in Class and Laps](144-saguaro-desert.md)
 - [x] [145 — Rio Sambadrome in Class and Laps](145-rio-sambadrome.md)
 - [x] [146 — Santa Monica Pier in Class and Laps](146-santa-monica-pier.md)
-- [ ] [147 — Sea Point, Cape Town in Class and Laps](147-sea-point-cape-town.md)
+- [x] [147 — Sea Point, Cape Town in Class and Laps](147-sea-point-cape-town.md)
 - [ ] [148 — Passo Sella in Class and Laps](148-passo-sella.md)
 - [ ] [149 — Serpentine, Hyde Park in Class and Laps](149-serpentine-hyde-park.md)
 - [ ] [150 — Seven Sisters Cliffs in Class and Laps](150-seven-sisters-cliffs.md)

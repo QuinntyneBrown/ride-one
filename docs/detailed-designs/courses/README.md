@@ -295,3 +295,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Rio Sambadrome](../../mocks/pages/courses/sambadrome.html) · the Sambadrome runway · 15:00 · Easy
 
 - [Santa Monica Pier](../../mocks/pages/courses/santamonica.html) · the beach path · 20:00 · Easy
+
+- [Sea Point, Cape Town](../../mocks/pages/courses/seapoint.html) · Sea Point Promenade · 20:00 · Easy
