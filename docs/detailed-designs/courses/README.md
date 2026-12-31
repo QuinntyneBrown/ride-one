@@ -301,3 +301,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Passo Sella](../../mocks/pages/courses/sella.html) · The Passo Sella road · 26:00 · Hard
 
 - [Serpentine, Hyde Park](../../mocks/pages/courses/serpentine.html) · Serpentine Road · 15:00 · Easy
+
+- [Seven Sisters Cliffs](../../mocks/pages/courses/sevensisters.html) · The South Downs road · 29:20 · Hard

@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.147 · Seven Sisters Cliffs
+
+The shared test checked the 29:20 boundary in both modes. Matching the 12 course files for sevensisters against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.146 · Serpentine, Hyde Park
 
 The shared test checked the 15:00 boundary in both modes. Matching the 12 course files for serpentine against Ride before release kept the scenery check independent of the clock test.
