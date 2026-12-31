@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.142 · Rio Sambadrome
+
+The shared test checked the 15:00 boundary in both modes. Matching the 6 course files for sambadrome against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.141 · Saguaro Desert
 
 The shared test checked the 24:40 boundary in both modes. Matching the 8 course files for saguaro against Ride before release kept the scenery check independent of the clock test.
