@@ -307,3 +307,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [San Francisco Hills](../../mocks/pages/courses/sfhills.html) · Filbert Street · 20:00 · Hard
 
 - [Shibuya Crossing](../../mocks/pages/courses/shibuya.html) · Dogenzaka · 20:00 · Hard
+
+- [Silverstone Track Day](../../mocks/pages/courses/silverstone.html) · The Hangar Straight · 25:30 · Hard
