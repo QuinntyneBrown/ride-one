@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.96 · Chicago Lakefront Trail
+
+The shared test checked the 25:30 boundary in both modes. Matching the 5 course files for lakefront against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.95 · Kyoto Hanami
 
 The shared test checked the 25:00 boundary in both modes. Matching the 8 course files for kyoto against Ride before release kept the scenery check independent of the clock test.

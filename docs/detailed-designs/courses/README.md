@@ -199,3 +199,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Oude Kwaremont](../../mocks/pages/courses/kwaremont.html) · the Kwaremont cobbles · 40:00 · Hard
 
 - [Kyoto Hanami](../../mocks/pages/courses/kyoto.html) · the Philosopher's Path · 25:00 · Moderate
+
+- [Chicago Lakefront Trail](../../mocks/pages/courses/lakefront.html) · the Lakefront Trail · 25:30 · Moderate
