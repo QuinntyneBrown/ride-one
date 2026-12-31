@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.190 · Wicklow Gap
+
+The shared test checked the 35:00 boundary in both modes. Matching the 8 course files for wicklow against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.189 · Winnats Pass
 
 The shared test checked the 35:28 boundary in both modes. Matching the 6 course files for winnats against Ride before release kept the scenery check independent of the clock test.

@@ -197,7 +197,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [190 — Vienna Ringstrasse in Class and Laps](190-vienna-ringstrasse.md)
 - [x] [191 — Westminster Rush Hour in Class and Laps](191-westminster-rush-hour.md)
 - [x] [192 — Winnats Pass in Class and Laps](192-winnats-pass.md)
-- [ ] [193 — Wicklow Gap in Class and Laps](193-wicklow-gap.md)
+- [x] [193 — Wicklow Gap in Class and Laps](193-wicklow-gap.md)
 - [ ] [194 — Monte Zoncolan in Class and Laps](194-monte-zoncolan.md)
 - [ ] [195 — Yosemite Valley in Class and Laps](195-yosemite-valley.md)
 - [ ] [196 — Winterlude, Ottawa in Class and Laps](196-winterlude-ottawa.md)

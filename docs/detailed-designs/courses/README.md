@@ -387,3 +387,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Westminster Rush Hour](../../mocks/pages/courses/westminster.html) · Westminster Bridge · 15:00 · Hard
 
 - [Winnats Pass](../../mocks/pages/courses/winnats.html) · The Winnats road · 35:28 · Hard
+
+- [Wicklow Gap](../../mocks/pages/courses/wicklow.html) · The Wicklow Gap road · 35:00 · Hard
