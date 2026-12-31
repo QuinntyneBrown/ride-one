@@ -3343,4 +3343,31 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'kona',
+    name: 'Kona Ironman',
+    routeName: 'the Queen K',
+    place: 'Kailua-Kona and the Kohala Coast, Hawaiʻi',
+    distanceKm: 9.868,
+    climbingM: 97,
+    rating: 'Hard',
+    id: 'kona-ironman',
+    thumbnail: 'maps/kona-ironman.jpg',
+    still: {
+      url: 'maps/kona-ironman-photo.jpg',
+      alt: 'Kona Ironman · Kailua-Kona and the Kohala Coast, Hawaiʻi',
+    },
+    duration: 1505,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 240, level: 14, cadenceAim: 87 },
+        { kind: 'work', duration: 300, level: 21, cadenceAim: 75 },
+        { kind: 'work', duration: 495, level: 22, cadenceAim: 72 },
+        { kind: 'recover', duration: 15, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 300, level: 22, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 24, cadenceAim: 110 },
+        { kind: 'cool-down', duration: 95, level: 11, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];

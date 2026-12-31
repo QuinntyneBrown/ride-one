@@ -191,3 +191,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Kīlauea Lava Road](../../mocks/pages/courses/kilauea.html) · Crater Rim Drive · 18:22 · Hard
 
 - [Knicks Championship Parade](../../mocks/pages/courses/knicks.html) · Canyon of Heroes · 17:00 · Hard
+
+- [Kona Ironman](../../mocks/pages/courses/kona.html) · the Queen K · 25:05 · Hard
