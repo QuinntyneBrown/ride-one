@@ -54,7 +54,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [047 — Cabot Trail in Class and Laps](047-cabot-trail.md)
 - [x] [048 — Central Park Loop in Class and Laps](048-central-park-loop.md)
 - [x] [049 — Cherry Blossom Festival, D.C. in Class and Laps](049-cherry-blossom-festival-dc.md)
-- [ ] [050 — Champs-Élysées Finale in Class and Laps](050-champs-elysees-finale.md)
+- [x] [050 — Champs-Élysées Finale in Class and Laps](050-champs-elysees-finale.md)
 - [ ] [051 — Chicago Loop Crit in Class and Laps](051-chicago-loop-crit.md)
 - [ ] [052 — Chichén Itzá in Class and Laps](052-chichen-itza.md)
 - [ ] [053 — Lake Como in Class and Laps](053-lake-como.md)

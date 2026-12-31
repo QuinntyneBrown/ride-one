@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.47 · Champs-Élysées Finale
+
+The shared test checked the 25:00 boundary in both modes. Matching the 3 course files for champs against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.46 · Cherry Blossom Festival, D.C.
 
 The shared test checked the 40:00 boundary in both modes. Matching the 3 course files for cherryblossom against Ride before release kept the scenery check independent of the clock test.

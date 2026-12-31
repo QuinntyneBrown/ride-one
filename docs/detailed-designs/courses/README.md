@@ -101,3 +101,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Central Park Loop](../../mocks/pages/courses/centralpark.html) · Park Drive · 15:00 · Moderate
 
 - [Cherry Blossom Festival, D.C.](../../mocks/pages/courses/cherryblossom.html) · The Tidal Basin loop · 40:00 · Easy
+
+- [Champs-Élysées Finale](../../mocks/pages/courses/champs.html) · The Champs-Élysées · 25:00 · Moderate
