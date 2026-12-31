@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.178 · Valais Ski Stations
+
+The shared test checked the 30:00 boundary in both modes. Matching the 15 course files for valais against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.177 · Utrecht Bike City
 
 The shared test checked the 60:00 boundary in both modes. Matching the 11 course files for utrecht against Ride before release kept the scenery check independent of the clock test.

@@ -363,3 +363,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Dutch Tulip Fields](../../mocks/pages/courses/tulips.html) · The bulb fields · 25:00 · Easy
 
 - [Utrecht Bike City](../../mocks/pages/courses/utrecht.html) · The canal wharves · 60:00 · Moderate
+
+- [Valais Ski Stations](../../mocks/pages/courses/valais.html) · The station road · 30:00 · Moderate
