@@ -92,7 +92,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [085 — Iceland Ring Road in Class and Laps](085-iceland-ring-road.md)
 - [x] [086 — Independence Pass in Class and Laps](086-independence-pass.md)
 - [x] [087 — Isle of Man Mountain Course in Class and Laps](087-isle-of-man-mountain-course.md)
-- [ ] [088 — Iten, Kenya in Class and Laps](088-iten-kenya.md)
+- [x] [088 — Iten, Kenya in Class and Laps](088-iten-kenya.md)
 - [ ] [089 — Holi in Jaipur in Class and Laps](089-holi-in-jaipur.md)
 - [ ] [090 — Trinidad J'Ouvert in Class and Laps](090-trinidad-jouvert.md)
 - [ ] [091 — Joshua Tree in Class and Laps](091-joshua-tree.md)

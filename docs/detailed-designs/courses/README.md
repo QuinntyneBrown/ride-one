@@ -177,3 +177,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Independence Pass](../../mocks/pages/courses/independence.html) · Highway 82 · 35:00 · Brutal
 
 - [Isle of Man Mountain Course](../../mocks/pages/courses/isleofman.html) · The Mountain Course · 20:00 · Hard
+
+- [Iten, Kenya](../../mocks/pages/courses/iten.html) · The red-dirt road · 40:00 · Hard

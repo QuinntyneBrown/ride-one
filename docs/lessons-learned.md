@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.85 · Iten, Kenya
+
+The shared test checked the 40:00 boundary in both modes. Matching the 5 course files for iten against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.84 · Isle of Man Mountain Course
 
 The shared test checked the 20:00 boundary in both modes. Matching the 3 course files for isleofman against Ride before release kept the scenery check independent of the clock test.
