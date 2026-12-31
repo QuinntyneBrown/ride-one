@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.101 · Machu Picchu Road
+
+The shared test checked the 25:07 boundary in both modes. Matching the 8 course files for machupicchu against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.100 · Loire Châteaux
 
 The shared test checked the 30:00 boundary in both modes. Matching the 5 course files for loire against Ride before release kept the scenery check independent of the clock test.

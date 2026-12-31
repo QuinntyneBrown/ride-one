@@ -209,3 +209,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Lisbon Tram Hills](../../mocks/pages/courses/lisbon.html) · the Alfama lanes · 15:00 · Hard
 
 - [Loire Châteaux](../../mocks/pages/courses/loire.html) · the Loire river lanes · 30:00 · Easy
+
+- [Machu Picchu Road](../../mocks/pages/courses/machupicchu.html) · the Hiram Bingham road · 25:07 · Hard
