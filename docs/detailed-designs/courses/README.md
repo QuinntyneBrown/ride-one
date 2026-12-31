@@ -195,3 +195,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Kona Ironman](../../mocks/pages/courses/kona.html) · the Queen K · 25:05 · Hard
 
 - [Koppenberg Cobbles](../../mocks/pages/courses/koppenberg.html) · the Koppenberg · 16:00 · Hard
+
+- [Oude Kwaremont](../../mocks/pages/courses/kwaremont.html) · the Kwaremont cobbles · 40:00 · Hard
