@@ -57,7 +57,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [050 — Champs-Élysées Finale in Class and Laps](050-champs-elysees-finale.md)
 - [x] [051 — Chicago Loop Crit in Class and Laps](051-chicago-loop-crit.md)
 - [x] [052 — Chichén Itzá in Class and Laps](052-chichen-itza.md)
-- [ ] [053 — Lake Como in Class and Laps](053-lake-como.md)
+- [x] [053 — Lake Como in Class and Laps](053-lake-como.md)
 - [ ] [054 — Comuna 13, Medellín in Class and Laps](054-comuna-13-medellin.md)
 - [ ] [055 — Coney Island Boardwalk in Class and Laps](055-coney-island-boardwalk.md)
 - [ ] [056 — Copacabana Promenade in Class and Laps](056-copacabana-promenade.md)
