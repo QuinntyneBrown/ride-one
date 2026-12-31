@@ -118,7 +118,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [111 — Moab Slickrock in Class and Laps](111-moab-slickrock.md)
 - [x] [112 — Monaco Street Circuit in Class and Laps](112-monaco-street-circuit.md)
 - [x] [113 — Montmartre in Class and Laps](113-montmartre.md)
-- [ ] [114 — Montreal Jazz Fest in Class and Laps](114-montreal-jazz-fest.md)
+- [x] [114 — Montreal Jazz Fest in Class and Laps](114-montreal-jazz-fest.md)
 - [ ] [115 — Mont Royal in Class and Laps](115-mont-royal.md)
 - [ ] [116 — Mount Washington Auto Road in Class and Laps](116-mount-washington-auto-road.md)
 - [ ] [117 — Día de Muertos Parade in Class and Laps](117-dia-de-muertos-parade.md)

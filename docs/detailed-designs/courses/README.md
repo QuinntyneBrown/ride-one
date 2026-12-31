@@ -229,3 +229,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Monaco Street Circuit](../../mocks/pages/courses/monaco.html) · the harbour straight · 22:15 · Moderate
 
 - [Montmartre](../../mocks/pages/courses/montmartre.html) · the lanes of the butte · 20:00 · Moderate
+
+- [Montreal Jazz Fest](../../mocks/pages/courses/montreal.html) · Rue Sainte-Catherine · 22:03 · Easy
