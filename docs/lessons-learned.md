@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.37 · Bonneville Salt Flats
+
+The shared test checked the 20:00 boundary in both modes. Matching the 2 course files for bonneville against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.36 · Bondi to Bronte
 
 The shared test checked the 13:30 boundary in both modes. Matching the 2 course files for bondi against Ride before release kept the scenery check independent of the clock test.

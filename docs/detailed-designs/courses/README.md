@@ -81,3 +81,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Blue Ridge Parkway](../../mocks/pages/courses/blueridge.html) · The Parkway · 55:00 · Hard
 
 - [Bondi to Bronte](../../mocks/pages/courses/bondi.html) · The coast walk · 13:30 · Moderate
+
+- [Bonneville Salt Flats](../../mocks/pages/courses/bonneville.html) · Speed Week · 20:00 · Moderate
