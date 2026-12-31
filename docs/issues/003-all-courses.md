@@ -176,7 +176,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [169 — Mount Tamalpais in Class and Laps](169-mount-tamalpais.md)
 - [x] [170 — Lake Tahoe in Class and Laps](170-lake-tahoe.md)
 - [x] [171 — Tel Aviv Promenade in Class and Laps](171-tel-aviv-promenade.md)
-- [ ] [172 — Tempelhof Field in Class and Laps](172-tempelhof-field.md)
+- [x] [172 — Tempelhof Field in Class and Laps](172-tempelhof-field.md)
 - [ ] [173 — Teotihuacán in Class and Laps](173-teotihuacan.md)
 - [ ] [174 — Times Square New Year's Eve in Class and Laps](174-times-square-new-years-eve.md)
 - [ ] [175 — Toronto Waterfront Trail in Class and Laps](175-toronto-waterfront-trail.md)

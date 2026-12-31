@@ -345,3 +345,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Lake Tahoe](../../mocks/pages/courses/tahoe.html) · The shore road · 45:00 · Moderate
 
 - [Tel Aviv Promenade](../../mocks/pages/courses/telaviv.html) · The Tayelet · 24:00 · Easy
+
+- [Tempelhof Field](../../mocks/pages/courses/tempelhof.html) · The runway · 28:45 · Moderate

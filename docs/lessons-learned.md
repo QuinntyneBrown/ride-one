@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.169 · Tempelhof Field
+
+The shared test checked the 28:45 boundary in both modes. Matching the 10 course files for tempelhof against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.168 · Tel Aviv Promenade
 
 The shared test checked the 24:00 boundary in both modes. Matching the 9 course files for telaviv against Ride before release kept the scenery check independent of the clock test.
