@@ -329,3 +329,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [St. Patrick's Day, Dublin](../../mocks/pages/courses/stpatricks.html) · O’Connell Street · 30:01 · Moderate
 
 - [Strade Bianche](../../mocks/pages/courses/strade.html) · The white roads · 20:00 · Hard
+
+- [Strasbourg Christmas Market](../../mocks/pages/courses/strasbourg.html) · The Grande Île · 25:00 · Moderate
