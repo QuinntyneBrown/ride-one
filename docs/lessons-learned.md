@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.155 · Stanley Park Seawall
+
+The shared test checked the 15:00 boundary in both modes. Matching the 7 course files for stanleypark against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.154 · Calgary Stampede
 
 The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for stampede against Ride before release kept the scenery check independent of the clock test.

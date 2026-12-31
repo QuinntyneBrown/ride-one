@@ -317,3 +317,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [South Beach Sunrise](../../mocks/pages/courses/southbeach.html) · Ocean Drive · 16:00 · Moderate
 
 - [Calgary Stampede](../../mocks/pages/courses/stampede.html) · Stampede Parade · 30:00 · Hard
+
+- [Stanley Park Seawall](../../mocks/pages/courses/stanleypark.html) · Stanley Park Seawall · 15:00 · Easy
