@@ -231,3 +231,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Montmartre](../../mocks/pages/courses/montmartre.html) · the lanes of the butte · 20:00 · Moderate
 
 - [Montreal Jazz Fest](../../mocks/pages/courses/montreal.html) · Rue Sainte-Catherine · 22:03 · Easy
+
+- [Mont Royal](../../mocks/pages/courses/montroyal.html) · the Camillien-Houde climb · 60:00 · Hard

@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.112 · Mont Royal
+
+The shared test checked the 60:00 boundary in both modes. Matching the 5 course files for montroyal against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.111 · Montreal Jazz Fest
 
 The shared test checked the 22:03 boundary in both modes. Matching the 8 course files for montreal against Ride before release kept the scenery check independent of the clock test.
