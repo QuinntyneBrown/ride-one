@@ -323,3 +323,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Great St Bernard Pass](../../mocks/pages/courses/stbernard.html) · The hospice road · 40:00 · Brutal
 
 - [Stelvio Pass](../../mocks/pages/courses/stelvio.html) · Passo dello Stelvio · 20:00 · Brutal
+
+- [Mongolian Steppe](../../mocks/pages/courses/steppe.html) · The steppe track · 45:00 · Moderate
