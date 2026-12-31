@@ -185,3 +185,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Trinidad J'Ouvert](../../mocks/pages/courses/jouvert.html) · Frederick Street · 15:00 · Hard
 
 - [Joshua Tree](../../mocks/pages/courses/joshuatree.html) · Park Boulevard · 55:00 · Hard
+
+- [Junkanoo, Nassau](../../mocks/pages/courses/junkanoo.html) · Bay Street · 30:00 · Hard

@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.89 · Junkanoo, Nassau
+
+The shared test checked the 30:00 boundary in both modes. Matching the 5 course files for junkanoo against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.88 · Joshua Tree
 
 The shared test checked the 55:00 boundary in both modes. Matching the 5 course files for joshuatree against Ride before release kept the scenery check independent of the clock test.
