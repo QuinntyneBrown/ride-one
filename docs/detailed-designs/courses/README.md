@@ -189,3 +189,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Junkanoo, Nassau](../../mocks/pages/courses/junkanoo.html) · Bay Street · 30:00 · Hard
 
 - [Kīlauea Lava Road](../../mocks/pages/courses/kilauea.html) · Crater Rim Drive · 18:22 · Hard
+
+- [Knicks Championship Parade](../../mocks/pages/courses/knicks.html) · Canyon of Heroes · 17:00 · Hard

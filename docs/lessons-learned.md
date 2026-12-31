@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.91 · Knicks Championship Parade
+
+The shared test checked the 17:00 boundary in both modes. Matching the 4 course files for knicks against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.90 · Kīlauea Lava Road
 
 The shared test checked the 18:22 boundary in both modes. Matching the 5 course files for kilauea against Ride before release kept the scenery check independent of the clock test.
