@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.182 · Lee Valley Velodrome
+
+The shared test checked the 20:00 boundary in both modes. Matching the 6 course files for velodrome against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.181 · Pico Veleta
 
 The shared test checked the 56:00 boundary in both modes. Matching the 8 course files for veleta against Ride before release kept the scenery check independent of the clock test.

@@ -189,7 +189,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [182 — Valparaíso Stairways in Class and Laps](182-valparaiso-stairways.md)
 - [x] [183 — Las Vegas Strip in Class and Laps](183-las-vegas-strip.md)
 - [x] [184 — Pico Veleta in Class and Laps](184-pico-veleta.md)
-- [ ] [185 — Lee Valley Velodrome in Class and Laps](185-lee-valley-velodrome.md)
+- [x] [185 — Lee Valley Velodrome in Class and Laps](185-lee-valley-velodrome.md)
 - [ ] [186 — Venice Beach Boardwalk in Class and Laps](186-venice-beach-boardwalk.md)
 - [ ] [187 — Mont Ventoux in Class and Laps](187-mont-ventoux.md)
 - [ ] [188 — Verona Arena Finale in Class and Laps](188-verona-arena-finale.md)

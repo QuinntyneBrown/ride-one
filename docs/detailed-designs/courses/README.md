@@ -371,3 +371,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Las Vegas Strip](../../mocks/pages/courses/vegas.html) · Las Vegas Boulevard · 20:00 · Hard
 
 - [Pico Veleta](../../mocks/pages/courses/veleta.html) · The Sierra Nevada road · 56:00 · Brutal
+
+- [Lee Valley Velodrome](../../mocks/pages/courses/velodrome.html) · The boards · 20:00 · Hard
