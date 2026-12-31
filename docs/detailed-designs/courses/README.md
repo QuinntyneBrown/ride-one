@@ -207,3 +207,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Alto de Letras](../../mocks/pages/courses/letras.html) · the Alto de Letras climb · 48:30 · Hard
 
 - [Lisbon Tram Hills](../../mocks/pages/courses/lisbon.html) · the Alfama lanes · 15:00 · Hard
+
+- [Loire Châteaux](../../mocks/pages/courses/loire.html) · the Loire river lanes · 30:00 · Easy

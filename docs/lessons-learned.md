@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.100 · Loire Châteaux
+
+The shared test checked the 30:00 boundary in both modes. Matching the 5 course files for loire against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.99 · Lisbon Tram Hills
 
 The shared test checked the 15:00 boundary in both modes. Matching the 9 course files for lisbon against Ride before release kept the scenery check independent of the clock test.
