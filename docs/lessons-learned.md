@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.165 · Mount Teide
+
+The shared test checked the 30:00 boundary in both modes. Matching the 8 course files for teide against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.164 · Sydney Harbour Fireworks
 
 The shared test checked the 30:00 boundary in both modes. Matching the 6 course files for sydneyharbour against Ride before release kept the scenery check independent of the clock test.
