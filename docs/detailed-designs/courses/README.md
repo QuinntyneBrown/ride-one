@@ -193,3 +193,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Knicks Championship Parade](../../mocks/pages/courses/knicks.html) · Canyon of Heroes · 17:00 · Hard
 
 - [Kona Ironman](../../mocks/pages/courses/kona.html) · the Queen K · 25:05 · Hard
+
+- [Koppenberg Cobbles](../../mocks/pages/courses/koppenberg.html) · the Koppenberg · 16:00 · Hard

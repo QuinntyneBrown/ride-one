@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.93 · Koppenberg Cobbles
+
+The shared test checked the 16:00 boundary in both modes. Matching the 7 course files for koppenberg against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.92 · Kona Ironman
 
 The shared test checked the 25:05 boundary in both modes. Matching the 5 course files for kona against Ride before release kept the scenery check independent of the clock test.

@@ -100,7 +100,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [093 — Kīlauea Lava Road in Class and Laps](093-kilauea-lava-road.md)
 - [x] [094 — Knicks Championship Parade in Class and Laps](094-knicks-championship-parade.md)
 - [x] [095 — Kona Ironman in Class and Laps](095-kona-ironman.md)
-- [ ] [096 — Koppenberg Cobbles in Class and Laps](096-koppenberg-cobbles.md)
+- [x] [096 — Koppenberg Cobbles in Class and Laps](096-koppenberg-cobbles.md)
 - [ ] [097 — Oude Kwaremont in Class and Laps](097-oude-kwaremont.md)
 - [ ] [098 — Kyoto Hanami in Class and Laps](098-kyoto-hanami.md)
 - [ ] [099 — Chicago Lakefront Trail in Class and Laps](099-chicago-lakefront-trail.md)
