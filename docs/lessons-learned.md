@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.84 · Isle of Man Mountain Course
+
+The shared test checked the 20:00 boundary in both modes. Matching the 3 course files for isleofman against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.83 · Independence Pass
 
 The shared test checked the 35:00 boundary in both modes. Matching the 4 course files for independence against Ride before release kept the scenery check independent of the clock test.
