@@ -105,3 +105,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Champs-Élysées Finale](../../mocks/pages/courses/champs.html) · The Champs-Élysées · 25:00 · Moderate
 
 - [Chicago Loop Crit](../../mocks/pages/courses/chicago.html) · Wabash Avenue · 20:00 · Moderate
+
+- [Chichén Itzá](../../mocks/pages/courses/chichen.html) · The sacbé · 30:00 · Moderate

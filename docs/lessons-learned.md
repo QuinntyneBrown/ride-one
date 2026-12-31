@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.49 · Chichén Itzá
+
+The shared test checked the 30:00 boundary in both modes. Matching the 3 course files for chichen against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.48 · Chicago Loop Crit
 
 The shared test checked the 20:00 boundary in both modes. Matching the 3 course files for chicago against Ride before release kept the scenery check independent of the clock test.
