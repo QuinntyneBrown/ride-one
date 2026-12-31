@@ -163,3 +163,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Grand Canyon South Rim](../../mocks/pages/courses/grandcanyon.html) · Desert View Drive · 30:00 · Hard
 
 - [Great Ocean Road](../../mocks/pages/courses/greatocean.html) · The Great Ocean Road · 20:00 · Moderate
+
+- [Han River Parks, Seoul](../../mocks/pages/courses/hanriver.html) · The riverside path · 20:40 · Easy
