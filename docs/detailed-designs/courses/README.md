@@ -215,3 +215,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Marina Bay Night](../../mocks/pages/courses/marinabay.html) · the bayfront · 25:00 · Easy
 
 - [Marrakech Medina](../../mocks/pages/courses/marrakech.html) · Jemaa el-Fnaa · 29:50 · Easy
+
+- [Mardi Gras, New Orleans](../../mocks/pages/courses/mardigras.html) · St. Charles Avenue · 20:00 · Easy

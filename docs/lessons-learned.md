@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.104 · Mardi Gras, New Orleans
+
+The shared test checked the 20:00 boundary in both modes. Matching the 5 course files for mardigras against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.103 · Marrakech Medina
 
 The shared test checked the 29:50 boundary in both modes. Matching the 5 course files for marrakech against Ride before release kept the scenery check independent of the clock test.
