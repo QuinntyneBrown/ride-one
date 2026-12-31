@@ -373,3 +373,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Pico Veleta](../../mocks/pages/courses/veleta.html) · The Sierra Nevada road · 56:00 · Brutal
 
 - [Lee Valley Velodrome](../../mocks/pages/courses/velodrome.html) · The boards · 20:00 · Hard
+
+- [Venice Beach Boardwalk](../../mocks/pages/courses/venice.html) · Ocean Front Walk · 17:00 · Hard

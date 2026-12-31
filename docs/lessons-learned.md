@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.183 · Venice Beach Boardwalk
+
+The shared test checked the 17:00 boundary in both modes. Matching the 12 course files for venice against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.182 · Lee Valley Velodrome
 
 The shared test checked the 20:00 boundary in both modes. Matching the 6 course files for velodrome against Ride before release kept the scenery check independent of the clock test.
