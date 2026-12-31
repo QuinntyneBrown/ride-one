@@ -161,3 +161,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Golden Gate Park](../../mocks/pages/courses/goldengate.html) · JFK Drive · 15:00 · Moderate
 
 - [Grand Canyon South Rim](../../mocks/pages/courses/grandcanyon.html) · Desert View Drive · 30:00 · Hard
+
+- [Great Ocean Road](../../mocks/pages/courses/greatocean.html) · The Great Ocean Road · 20:00 · Moderate
