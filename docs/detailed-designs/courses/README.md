@@ -377,3 +377,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Venice Beach Boardwalk](../../mocks/pages/courses/venice.html) · Ocean Front Walk · 17:00 · Hard
 
 - [Mont Ventoux](../../mocks/pages/courses/ventoux.html) · Chalet Reynard · 20:00 · Brutal
+
+- [Verona Arena Finale](../../mocks/pages/courses/verona.html) · The arena finale · 60:00 · Hard

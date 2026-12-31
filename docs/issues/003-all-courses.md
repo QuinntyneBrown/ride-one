@@ -192,7 +192,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [185 — Lee Valley Velodrome in Class and Laps](185-lee-valley-velodrome.md)
 - [x] [186 — Venice Beach Boardwalk in Class and Laps](186-venice-beach-boardwalk.md)
 - [x] [187 — Mont Ventoux in Class and Laps](187-mont-ventoux.md)
-- [ ] [188 — Verona Arena Finale in Class and Laps](188-verona-arena-finale.md)
+- [x] [188 — Verona Arena Finale in Class and Laps](188-verona-arena-finale.md)
 - [ ] [189 — Victoria Harbour in Class and Laps](189-victoria-harbour.md)
 - [ ] [190 — Vienna Ringstrasse in Class and Laps](190-vienna-ringstrasse.md)
 - [ ] [191 — Westminster Rush Hour in Class and Laps](191-westminster-rush-hour.md)

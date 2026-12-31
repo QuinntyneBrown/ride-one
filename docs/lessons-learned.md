@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.185 · Verona Arena Finale
+
+The shared test checked the 60:00 boundary in both modes. Matching the 7 course files for verona against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.184 · Mont Ventoux
 
 The shared test checked the 20:00 boundary in both modes. Matching the 9 course files for ventoux against Ride before release kept the scenery check independent of the clock test.
