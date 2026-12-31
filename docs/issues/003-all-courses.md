@@ -130,7 +130,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [123 — Avenida 9 de Julio in Class and Laps](123-avenida-9-de-julio.md)
 - [x] [124 — Okinawa Coast Road in Class and Laps](124-okinawa-coast-road.md)
 - [x] [125 — Oktoberfest, Munich in Class and Laps](125-oktoberfest-munich.md)
-- [ ] [126 — Oregon Coast in Class and Laps](126-oregon-coast.md)
+- [x] [126 — Oregon Coast in Class and Laps](126-oregon-coast.md)
 - [ ] [127 — Outback Highway in Class and Laps](127-outback-highway.md)
 - [ ] [128 — Overseas Highway in Class and Laps](128-overseas-highway.md)
 - [ ] [129 — Torres del Paine in Class and Laps](129-torres-del-paine.md)

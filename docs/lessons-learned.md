@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.123 · Oregon Coast
+
+The shared test checked the 42:00 boundary in both modes. Matching the 7 course files for oregon against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.122 · Oktoberfest, Munich
 
 The shared test checked the 24:48 boundary in both modes. Matching the 9 course files for oktoberfest against Ride before release kept the scenery check independent of the clock test.
