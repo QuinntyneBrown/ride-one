@@ -173,3 +173,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Hoover Dam](../../mocks/pages/courses/hoover.html) · The dam road · 30:00 · Moderate
 
 - [Iceland Ring Road](../../mocks/pages/courses/iceland.html) · Route 1 · 30:00 · Moderate
+
+- [Independence Pass](../../mocks/pages/courses/independence.html) · Highway 82 · 35:00 · Brutal

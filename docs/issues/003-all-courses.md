@@ -90,7 +90,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [083 — Havana Malecón in Class and Laps](083-havana-malecon.md)
 - [x] [084 — Hoover Dam in Class and Laps](084-hoover-dam.md)
 - [x] [085 — Iceland Ring Road in Class and Laps](085-iceland-ring-road.md)
-- [ ] [086 — Independence Pass in Class and Laps](086-independence-pass.md)
+- [x] [086 — Independence Pass in Class and Laps](086-independence-pass.md)
 - [ ] [087 — Isle of Man Mountain Course in Class and Laps](087-isle-of-man-mountain-course.md)
 - [ ] [088 — Iten, Kenya in Class and Laps](088-iten-kenya.md)
 - [ ] [089 — Holi in Jaipur in Class and Laps](089-holi-in-jaipur.md)

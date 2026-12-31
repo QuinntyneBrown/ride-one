@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.83 · Independence Pass
+
+The shared test checked the 35:00 boundary in both modes. Matching the 4 course files for independence against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.82 · Iceland Ring Road
 
 The shared test checked the 30:00 boundary in both modes. Matching the 4 course files for iceland against Ride before release kept the scenery check independent of the clock test.
