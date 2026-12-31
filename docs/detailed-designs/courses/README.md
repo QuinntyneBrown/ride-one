@@ -257,3 +257,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Oregon Coast](../../mocks/pages/courses/oregon.html) · Highway 101 · 42:00 · Moderate
 
 - [Outback Highway](../../mocks/pages/courses/outback.html) · The Lasseter Highway · 25:00 · Easy
+
+- [Overseas Highway](../../mocks/pages/courses/overseas.html) · Seven Mile Bridge · 20:00 · Easy

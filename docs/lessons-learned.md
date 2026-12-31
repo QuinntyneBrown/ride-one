@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.125 · Overseas Highway
+
+The shared test checked the 20:00 boundary in both modes. Matching the 7 course files for overseas against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.124 · Outback Highway
 
 The shared test checked the 25:00 boundary in both modes. Matching the 10 course files for outback against Ride before release kept the scenery check independent of the clock test.
