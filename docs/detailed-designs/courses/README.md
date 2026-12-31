@@ -293,3 +293,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Saguaro Desert](../../mocks/pages/courses/saguaro.html) · the cactus forest loop · 24:40 · Moderate
 
 - [Rio Sambadrome](../../mocks/pages/courses/sambadrome.html) · the Sambadrome runway · 15:00 · Easy
+
+- [Santa Monica Pier](../../mocks/pages/courses/santamonica.html) · the beach path · 20:00 · Easy

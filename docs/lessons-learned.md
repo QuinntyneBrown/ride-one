@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.143 · Santa Monica Pier
+
+The shared test checked the 20:00 boundary in both modes. Matching the 14 course files for santamonica against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.142 · Rio Sambadrome
 
 The shared test checked the 15:00 boundary in both modes. Matching the 6 course files for sambadrome against Ride before release kept the scenery check independent of the clock test.
