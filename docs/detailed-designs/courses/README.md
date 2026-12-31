@@ -219,3 +219,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mardi Gras, New Orleans](../../mocks/pages/courses/mardigras.html) · St. Charles Avenue · 20:00 · Easy
 
 - [Mauna Kea](../../mocks/pages/courses/maunakea.html) · the summit road · 60:00 · Hard
+
+- [La Mercè, Barcelona](../../mocks/pages/courses/merce.html) · Via Laietana · 29:55 · Moderate
