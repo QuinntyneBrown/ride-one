@@ -109,3 +109,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Chichén Itzá](../../mocks/pages/courses/chichen.html) · The sacbé · 30:00 · Moderate
 
 - [Lake Como](../../mocks/pages/courses/como.html) · The shore road · 30:00 · Moderate
+
+- [Comuna 13, Medellín](../../mocks/pages/courses/comuna13.html) · The escalator streets · 30:50 · Hard
