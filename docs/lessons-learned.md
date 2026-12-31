@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.157 · Stelvio Pass
+
+The shared test checked the 20:00 boundary in both modes. Matching the 7 course files for stelvio against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.156 · Great St Bernard Pass
 
 The shared test checked the 40:00 boundary in both modes. Matching the 6 course files for stbernard against Ride before release kept the scenery check independent of the clock test.

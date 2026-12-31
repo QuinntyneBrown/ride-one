@@ -321,3 +321,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Stanley Park Seawall](../../mocks/pages/courses/stanleypark.html) · Stanley Park Seawall · 15:00 · Easy
 
 - [Great St Bernard Pass](../../mocks/pages/courses/stbernard.html) · The hospice road · 40:00 · Brutal
+
+- [Stelvio Pass](../../mocks/pages/courses/stelvio.html) · Passo dello Stelvio · 20:00 · Brutal
