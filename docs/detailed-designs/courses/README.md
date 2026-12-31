@@ -265,3 +265,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [The Palouse](../../mocks/pages/courses/palouse.html) · The wheat-hill road · 45:00 · Moderate
 
 - [San Fermín, Pamplona](../../mocks/pages/courses/pamplona.html) · Calle Estafeta · 22:00 · Hard
+
+- [Ffordd Pen Llech](../../mocks/pages/courses/penllech.html) · Ffordd Pen Llech · 45:40 · Hard

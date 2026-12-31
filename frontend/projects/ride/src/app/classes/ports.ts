@@ -4703,4 +4703,24 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'penllech',
+    name: 'Ffordd Pen Llech',
+    routeName: 'Ffordd Pen Llech',
+    place: 'Harlech, Wales',
+    distanceKm: 14.266666666666666,
+    climbingM: 180,
+    rating: 'Hard',
+    id: 'ffordd-pen-llech',
+    thumbnail: 'maps/ffordd-pen-llech.jpg',
+    still: { url: 'maps/ffordd-pen-llech-photo.jpg', alt: 'Ffordd Pen Llech · Harlech, Wales' },
+    duration: 2740,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 240, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 2400, level: 19, cadenceAim: 60 },
+        { kind: 'cool-down', duration: 100, level: 11, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];
