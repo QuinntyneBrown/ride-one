@@ -131,3 +131,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Diwali, Marine Drive](../../mocks/pages/courses/diwali.html) · Marine Drive · 25:05 · Easy
 
 - [Dubai Marina](../../mocks/pages/courses/dubai.html) · The marina walk · 20:00 · Moderate
+
+- [Edinburgh Fringe](../../mocks/pages/courses/edinburgh.html) · The Royal Mile · 20:00 · Moderate

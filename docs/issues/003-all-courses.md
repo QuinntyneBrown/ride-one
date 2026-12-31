@@ -69,7 +69,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [062 — Death Valley in Class and Laps](062-death-valley.md)
 - [x] [063 — Diwali, Marine Drive in Class and Laps](063-diwali-marine-drive.md)
 - [x] [064 — Dubai Marina in Class and Laps](064-dubai-marina.md)
-- [ ] [065 — Edinburgh Fringe in Class and Laps](065-edinburgh-fringe.md)
+- [x] [065 — Edinburgh Fringe in Class and Laps](065-edinburgh-fringe.md)
 - [ ] [066 — Engadin Lakes in Class and Laps](066-engadin-lakes.md)
 - [ ] [067 — Mount Etna in Class and Laps](067-mount-etna.md)
 - [ ] [068 — Fenland Time Trial in Class and Laps](068-fenland-time-trial.md)
