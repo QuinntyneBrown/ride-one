@@ -145,3 +145,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mount Fuji Road](../../mocks/pages/courses/fuji.html) · The Subaru Line · 30:00 · Hard
 
 - [Furka Pass](../../mocks/pages/courses/furka.html) · The Furka hairpins · 45:00 · Hard
+
+- [Col du Galibier](../../mocks/pages/courses/galibier.html) · The pass road · 60:00 · Hard
