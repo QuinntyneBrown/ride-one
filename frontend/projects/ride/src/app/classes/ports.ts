@@ -3279,4 +3279,30 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'kilauea',
+    name: 'Kīlauea Lava Road',
+    routeName: 'Crater Rim Drive',
+    place: 'Hawaiʻi Volcanoes National Park, Hawaiʻi',
+    distanceKm: 7.696,
+    climbingM: 89,
+    rating: 'Hard',
+    id: 'kilauea-lava-road',
+    thumbnail: 'maps/kilauea-lava-road.jpg',
+    still: {
+      url: 'maps/kilauea-lava-road-photo.jpg',
+      alt: 'Kīlauea Lava Road · Hawaiʻi Volcanoes National Park, Hawaiʻi',
+    },
+    duration: 1102,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 272, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 183, level: 16, cadenceAim: 85 },
+        { kind: 'recover', duration: 67, level: 11, cadenceAim: 80 },
+        { kind: 'work', duration: 356, level: 18, cadenceAim: 85 },
+        { kind: 'work', duration: 150, level: 20, cadenceAim: 90 },
+        { kind: 'cool-down', duration: 74, level: 11, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];

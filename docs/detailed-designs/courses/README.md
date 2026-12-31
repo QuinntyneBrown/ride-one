@@ -187,3 +187,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Joshua Tree](../../mocks/pages/courses/joshuatree.html) · Park Boulevard · 55:00 · Hard
 
 - [Junkanoo, Nassau](../../mocks/pages/courses/junkanoo.html) · Bay Street · 30:00 · Hard
+
+- [Kīlauea Lava Road](../../mocks/pages/courses/kilauea.html) · Crater Rim Drive · 18:22 · Hard
