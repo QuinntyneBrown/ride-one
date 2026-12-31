@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.170 · Teotihuacán
+
+The shared test checked the 50:00 boundary in both modes. Matching the 9 course files for teotihuacan against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.169 · Tempelhof Field
 
 The shared test checked the 28:45 boundary in both modes. Matching the 10 course files for tempelhof against Ride before release kept the scenery check independent of the clock test.

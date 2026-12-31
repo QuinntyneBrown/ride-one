@@ -347,3 +347,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Tel Aviv Promenade](../../mocks/pages/courses/telaviv.html) · The Tayelet · 24:00 · Easy
 
 - [Tempelhof Field](../../mocks/pages/courses/tempelhof.html) · The runway · 28:45 · Moderate
+
+- [Teotihuacán](../../mocks/pages/courses/teotihuacan.html) · The Avenue of the Dead · 50:00 · Hard
