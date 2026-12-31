@@ -139,7 +139,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [132 — Ffordd Pen Llech in Class and Laps](132-ffordd-pen-llech.md)
 - [x] [133 — Pike Place at Dawn in Class and Laps](133-pike-place-at-dawn.md)
 - [x] [134 — Playground Park Loop in Class and Laps](134-playground-park-loop.md)
-- [ ] [135 — Prague Old Town in Class and Laps](135-prague-old-town.md)
+- [x] [135 — Prague Old Town in Class and Laps](135-prague-old-town.md)
 - [ ] [136 — The Poggio in Class and Laps](136-the-poggio.md)
 - [ ] [137 — Prospect Park in Class and Laps](137-prospect-park.md)
 - [ ] [138 — Provence Lavender in Class and Laps](138-provence-lavender.md)

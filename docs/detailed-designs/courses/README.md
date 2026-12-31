@@ -271,3 +271,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Pike Place at Dawn](../../mocks/pages/courses/pikeplace.html) · The market street · 25:00 · Moderate
 
 - [Playground Park Loop](../../mocks/pages/courses/playground.html) · The park loop · 30:00 · Easy
+
+- [Prague Old Town](../../mocks/pages/courses/prague.html) · The Royal Way · 50:00 · Moderate
