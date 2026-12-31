@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.60 · Diwali, Marine Drive
+
+The shared test checked the 25:05 boundary in both modes. Matching the 5 course files for diwali against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.59 · Death Valley
 
 The shared test checked the 23:00 boundary in both modes. Matching the 5 course files for deathvalley against Ride before release kept the scenery check independent of the clock test.

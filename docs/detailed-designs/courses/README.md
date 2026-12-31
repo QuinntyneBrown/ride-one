@@ -127,3 +127,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Daytona Beach Sand](../../mocks/pages/courses/daytona.html) · Tide Line · 20:00 · Easy
 
 - [Death Valley](../../mocks/pages/courses/deathvalley.html) · Badwater Road · 23:00 · Easy
+
+- [Diwali, Marine Drive](../../mocks/pages/courses/diwali.html) · Marine Drive · 25:05 · Easy

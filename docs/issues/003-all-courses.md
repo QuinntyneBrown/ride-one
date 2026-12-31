@@ -67,7 +67,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [060 — Yorkshire Dales in Class and Laps](060-yorkshire-dales.md)
 - [x] [061 — Daytona Beach Sand in Class and Laps](061-daytona-beach-sand.md)
 - [x] [062 — Death Valley in Class and Laps](062-death-valley.md)
-- [ ] [063 — Diwali, Marine Drive in Class and Laps](063-diwali-marine-drive.md)
+- [x] [063 — Diwali, Marine Drive in Class and Laps](063-diwali-marine-drive.md)
 - [ ] [064 — Dubai Marina in Class and Laps](064-dubai-marina.md)
 - [ ] [065 — Edinburgh Fringe in Class and Laps](065-edinburgh-fringe.md)
 - [ ] [066 — Engadin Lakes in Class and Laps](066-engadin-lakes.md)
