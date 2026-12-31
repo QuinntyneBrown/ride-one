@@ -109,7 +109,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [102 — Lisbon Tram Hills in Class and Laps](102-lisbon-tram-hills.md)
 - [x] [103 — Loire Châteaux in Class and Laps](103-loire-chateaux.md)
 - [x] [104 — Machu Picchu Road in Class and Laps](104-machu-picchu-road.md)
-- [ ] [105 — Marina Bay Night in Class and Laps](105-marina-bay-night.md)
+- [x] [105 — Marina Bay Night in Class and Laps](105-marina-bay-night.md)
 - [ ] [106 — Marrakech Medina in Class and Laps](106-marrakech-medina.md)
 - [ ] [107 — Mardi Gras, New Orleans in Class and Laps](107-mardi-gras-new-orleans.md)
 - [ ] [108 — Mauna Kea in Class and Laps](108-mauna-kea.md)

@@ -3683,4 +3683,31 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'marinabay',
+    name: 'Marina Bay Night',
+    routeName: 'the bayfront',
+    place: 'Marina Bay, Singapore',
+    distanceKm: 10.665,
+    climbingM: 14,
+    rating: 'Easy',
+    id: 'marina-bay-night',
+    thumbnail: 'maps/marina-bay-night.jpg',
+    still: {
+      url: 'maps/marina-bay-night-photo.jpg',
+      alt: 'Marina Bay Night · Marina Bay, Singapore',
+    },
+    duration: 1500,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 180, level: 14, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 18, cadenceAim: 85 },
+        { kind: 'recover', duration: 60, level: 14, cadenceAim: 80 },
+        { kind: 'work', duration: 480, level: 18, cadenceAim: 88 },
+        { kind: 'recover', duration: 120, level: 11, cadenceAim: 80 },
+        { kind: 'work', duration: 480, level: 18, cadenceAim: 88 },
+        { kind: 'cool-down', duration: 120, level: 11, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];

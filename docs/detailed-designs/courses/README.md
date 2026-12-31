@@ -211,3 +211,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Loire Châteaux](../../mocks/pages/courses/loire.html) · the Loire river lanes · 30:00 · Easy
 
 - [Machu Picchu Road](../../mocks/pages/courses/machupicchu.html) · the Hiram Bingham road · 25:07 · Hard
+
+- [Marina Bay Night](../../mocks/pages/courses/marinabay.html) · the bayfront · 25:00 · Easy
