@@ -147,3 +147,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Furka Pass](../../mocks/pages/courses/furka.html) · The Furka hairpins · 45:00 · Hard
 
 - [Col du Galibier](../../mocks/pages/courses/galibier.html) · The pass road · 60:00 · Hard
+
+- [Passo Gardena](../../mocks/pages/courses/gardena.html) · The road from Selva · 20:00 · Hard

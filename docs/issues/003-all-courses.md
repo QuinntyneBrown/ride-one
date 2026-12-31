@@ -77,7 +77,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [070 — Mount Fuji Road in Class and Laps](070-mount-fuji-road.md)
 - [x] [071 — Furka Pass in Class and Laps](071-furka-pass.md)
 - [x] [072 — Col du Galibier in Class and Laps](072-col-du-galibier.md)
-- [ ] [073 — Passo Gardena in Class and Laps](073-passo-gardena.md)
+- [x] [073 — Passo Gardena in Class and Laps](073-passo-gardena.md)
 - [ ] [074 — Ghent Six-Day in Class and Laps](074-ghent-six-day.md)
 - [ ] [075 — Giza Plateau in Class and Laps](075-giza-plateau.md)
 - [ ] [076 — Glasgow World Championships in Class and Laps](076-glasgow-world-championships.md)
