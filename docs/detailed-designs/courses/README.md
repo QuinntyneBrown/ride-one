@@ -313,3 +313,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Isle of Skye Fog](../../mocks/pages/courses/skye.html) · The Glen Brittle road · 30:00 · Moderate
 
 - [Songkran, Bangkok](../../mocks/pages/courses/songkran.html) · Khao San Road · 27:30 · Hard
+
+- [South Beach Sunrise](../../mocks/pages/courses/southbeach.html) · Ocean Drive · 16:00 · Moderate

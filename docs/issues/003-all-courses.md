@@ -160,7 +160,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [153 — Silverstone Track Day in Class and Laps](153-silverstone-track-day.md)
 - [x] [154 — Isle of Skye Fog in Class and Laps](154-isle-of-skye-fog.md)
 - [x] [155 — Songkran, Bangkok in Class and Laps](155-songkran-bangkok.md)
-- [ ] [156 — South Beach Sunrise in Class and Laps](156-south-beach-sunrise.md)
+- [x] [156 — South Beach Sunrise in Class and Laps](156-south-beach-sunrise.md)
 - [ ] [157 — Calgary Stampede in Class and Laps](157-calgary-stampede.md)
 - [ ] [158 — Stanley Park Seawall in Class and Laps](158-stanley-park-seawall.md)
 - [ ] [159 — Great St Bernard Pass in Class and Laps](159-great-st-bernard-pass.md)
