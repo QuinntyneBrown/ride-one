@@ -245,3 +245,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Napa Vineyards](../../mocks/pages/courses/napa.html) · Napa Vineyards · 20:00 · Easy
 
 - [North Shore, Oahu](../../mocks/pages/courses/northshore.html) · North Shore, Oahu · 20:30 · Easy
+
+- [Notting Hill Carnival](../../mocks/pages/courses/nottinghill.html) · Notting Hill Carnival · 13:45 · Easy
