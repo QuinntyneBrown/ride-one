@@ -357,3 +357,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Tremola, Gotthard Pass](../../mocks/pages/courses/tremola.html) · The Tremola · 30:00 · Hard
 
 - [Col du Tourmalet](../../mocks/pages/courses/tourmalet.html) · The road to the col · 26:00 · Hard
+
+- [Trollstigen](../../mocks/pages/courses/trollstigen.html) · Trollstigen · 30:00 · Hard
