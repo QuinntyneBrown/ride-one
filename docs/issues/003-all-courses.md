@@ -73,7 +73,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [066 — Engadin Lakes in Class and Laps](066-engadin-lakes.md)
 - [x] [067 — Mount Etna in Class and Laps](067-mount-etna.md)
 - [x] [068 — Fenland Time Trial in Class and Laps](068-fenland-time-trial.md)
-- [ ] [069 — Fish Hill, Cotswolds in Class and Laps](069-fish-hill-cotswolds.md)
+- [x] [069 — Fish Hill, Cotswolds in Class and Laps](069-fish-hill-cotswolds.md)
 - [ ] [070 — Mount Fuji Road in Class and Laps](070-mount-fuji-road.md)
 - [ ] [071 — Furka Pass in Class and Laps](071-furka-pass.md)
 - [ ] [072 — Col du Galibier in Class and Laps](072-col-du-galibier.md)
