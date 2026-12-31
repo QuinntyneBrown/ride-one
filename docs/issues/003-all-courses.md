@@ -158,7 +158,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [151 — San Francisco Hills in Class and Laps](151-san-francisco-hills.md)
 - [x] [152 — Shibuya Crossing in Class and Laps](152-shibuya-crossing.md)
 - [x] [153 — Silverstone Track Day in Class and Laps](153-silverstone-track-day.md)
-- [ ] [154 — Isle of Skye Fog in Class and Laps](154-isle-of-skye-fog.md)
+- [x] [154 — Isle of Skye Fog in Class and Laps](154-isle-of-skye-fog.md)
 - [ ] [155 — Songkran, Bangkok in Class and Laps](155-songkran-bangkok.md)
 - [ ] [156 — South Beach Sunrise in Class and Laps](156-south-beach-sunrise.md)
 - [ ] [157 — Calgary Stampede in Class and Laps](157-calgary-stampede.md)

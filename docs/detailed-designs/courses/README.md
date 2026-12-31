@@ -309,3 +309,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Shibuya Crossing](../../mocks/pages/courses/shibuya.html) · Dogenzaka · 20:00 · Hard
 
 - [Silverstone Track Day](../../mocks/pages/courses/silverstone.html) · The Hangar Straight · 25:30 · Hard
+
+- [Isle of Skye Fog](../../mocks/pages/courses/skye.html) · The Glen Brittle road · 30:00 · Moderate
