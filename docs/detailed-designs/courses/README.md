@@ -91,3 +91,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Brooklyn Bridge Commute](../../mocks/pages/courses/brooklyn.html) · The Brooklyn Bridge · 25:00 · Moderate
 
 - [The Bund, Shanghai](../../mocks/pages/courses/bund.html) · The Bund promenade · 30:03 · Moderate
+
+- [Sa Calobra, Mallorca](../../mocks/pages/courses/calobra.html) · The Sa Calobra climb · 30:30 · Hard

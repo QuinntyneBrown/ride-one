@@ -1502,4 +1502,28 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'calobra',
+    name: 'Sa Calobra, Mallorca',
+    routeName: 'The Sa Calobra climb',
+    place: 'Mallorca, Spain',
+    distanceKm: 11.851,
+    climbingM: 671,
+    rating: 'Hard',
+    id: 'sa-calobra-mallorca',
+    thumbnail: 'maps/sa-calobra-mallorca.jpg',
+    still: {
+      url: 'maps/sa-calobra-mallorca-photo.jpg',
+      alt: 'Sa Calobra, Mallorca · Mallorca, Spain',
+    },
+    duration: 1830,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 300, level: 14, cadenceAim: 90 },
+        { kind: 'work', duration: 1180, level: 20, cadenceAim: 72 },
+        { kind: 'work', duration: 20, level: 24, cadenceAim: 110 },
+        { kind: 'cool-down', duration: 330, level: 11, cadenceAim: 85 },
+      ],
+    }),
+  },
 ];

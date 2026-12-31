@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.42 · Sa Calobra, Mallorca
+
+The shared test checked the 30:30 boundary in both modes. Matching the 2 course files for calobra against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.41 · The Bund, Shanghai
 
 The shared test checked the 30:03 boundary in both modes. Matching the 2 course files for bund against Ride before release kept the scenery check independent of the clock test.

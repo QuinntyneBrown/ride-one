@@ -49,7 +49,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [042 — Brighton Pride in Class and Laps](042-brighton-pride.md)
 - [x] [043 — Brooklyn Bridge Commute in Class and Laps](043-brooklyn-bridge-commute.md)
 - [x] [044 — The Bund, Shanghai in Class and Laps](044-the-bund-shanghai.md)
-- [ ] [045 — Sa Calobra, Mallorca in Class and Laps](045-sa-calobra-mallorca.md)
+- [x] [045 — Sa Calobra, Mallorca in Class and Laps](045-sa-calobra-mallorca.md)
 - [ ] [046 — Passo Campolongo in Class and Laps](046-passo-campolongo.md)
 - [ ] [047 — Cabot Trail in Class and Laps](047-cabot-trail.md)
 - [ ] [048 — Central Park Loop in Class and Laps](048-central-park-loop.md)
