@@ -273,3 +273,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Playground Park Loop](../../mocks/pages/courses/playground.html) · The park loop · 30:00 · Easy
 
 - [Prague Old Town](../../mocks/pages/courses/prague.html) · The Royal Way · 50:00 · Moderate
+
+- [The Poggio](../../mocks/pages/courses/poggio.html) · The coast road to San Remo · 28:30 · Hard

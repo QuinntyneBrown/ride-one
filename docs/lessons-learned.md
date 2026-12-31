@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.133 · The Poggio
+
+The shared test checked the 28:30 boundary in both modes. Matching the 14 course files for poggio against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.132 · Prague Old Town
 
 The shared test checked the 50:00 boundary in both modes. Matching the 13 course files for prague against Ride before release kept the scenery check independent of the clock test.

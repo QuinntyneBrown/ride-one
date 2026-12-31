@@ -140,7 +140,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [133 — Pike Place at Dawn in Class and Laps](133-pike-place-at-dawn.md)
 - [x] [134 — Playground Park Loop in Class and Laps](134-playground-park-loop.md)
 - [x] [135 — Prague Old Town in Class and Laps](135-prague-old-town.md)
-- [ ] [136 — The Poggio in Class and Laps](136-the-poggio.md)
+- [x] [136 — The Poggio in Class and Laps](136-the-poggio.md)
 - [ ] [137 — Prospect Park in Class and Laps](137-prospect-park.md)
 - [ ] [138 — Provence Lavender in Class and Laps](138-provence-lavender.md)
 - [ ] [139 — Andalusian White Villages in Class and Laps](139-andalusian-white-villages.md)
