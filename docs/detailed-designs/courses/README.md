@@ -297,3 +297,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Santa Monica Pier](../../mocks/pages/courses/santamonica.html) · the beach path · 20:00 · Easy
 
 - [Sea Point, Cape Town](../../mocks/pages/courses/seapoint.html) · Sea Point Promenade · 20:00 · Easy
+
+- [Passo Sella](../../mocks/pages/courses/sella.html) · The Passo Sella road · 26:00 · Hard
