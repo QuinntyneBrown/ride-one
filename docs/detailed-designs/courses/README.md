@@ -151,3 +151,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Passo Gardena](../../mocks/pages/courses/gardena.html) · The road from Selva · 20:00 · Hard
 
 - [Ghent Six-Day](../../mocks/pages/courses/ghent.html) · The Kuipke · 10:00 · Moderate
+
+- [Giza Plateau](../../mocks/pages/courses/giza.html) · Plateau Road · 23:00 · Moderate

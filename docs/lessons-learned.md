@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.72 · Giza Plateau
+
+The shared test checked the 23:00 boundary in both modes. Matching the 3 course files for giza against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.71 · Ghent Six-Day
 
 The shared test checked the 10:00 boundary in both modes. Matching the 3 course files for ghent against Ride before release kept the scenery check independent of the clock test.

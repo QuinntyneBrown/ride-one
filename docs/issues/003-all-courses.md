@@ -79,7 +79,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [072 — Col du Galibier in Class and Laps](072-col-du-galibier.md)
 - [x] [073 — Passo Gardena in Class and Laps](073-passo-gardena.md)
 - [x] [074 — Ghent Six-Day in Class and Laps](074-ghent-six-day.md)
-- [ ] [075 — Giza Plateau in Class and Laps](075-giza-plateau.md)
+- [x] [075 — Giza Plateau in Class and Laps](075-giza-plateau.md)
 - [ ] [076 — Glasgow World Championships in Class and Laps](076-glasgow-world-championships.md)
 - [ ] [077 — Glastonbury Fields in Class and Laps](077-glastonbury-fields.md)
 - [ ] [078 — Golden Gate Park in Class and Laps](078-golden-gate-park.md)
