@@ -46,7 +46,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [039 — Bondi to Bronte in Class and Laps](039-bondi-to-bronte.md)
 - [x] [040 — Bonneville Salt Flats in Class and Laps](040-bonneville-salt-flats.md)
 - [x] [041 — Indianapolis Brickyard in Class and Laps](041-indianapolis-brickyard.md)
-- [ ] [042 — Brighton Pride in Class and Laps](042-brighton-pride.md)
+- [x] [042 — Brighton Pride in Class and Laps](042-brighton-pride.md)
 - [ ] [043 — Brooklyn Bridge Commute in Class and Laps](043-brooklyn-bridge-commute.md)
 - [ ] [044 — The Bund, Shanghai in Class and Laps](044-the-bund-shanghai.md)
 - [ ] [045 — Sa Calobra, Mallorca in Class and Laps](045-sa-calobra-mallorca.md)
