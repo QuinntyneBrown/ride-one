@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.110 · Montmartre
+
+The shared test checked the 20:00 boundary in both modes. Matching the 8 course files for montmartre against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.109 · Monaco Street Circuit
 
 The shared test checked the 22:15 boundary in both modes. Matching the 8 course files for monaco against Ride before release kept the scenery check independent of the clock test.

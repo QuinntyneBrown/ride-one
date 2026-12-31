@@ -227,3 +227,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Moab Slickrock](../../mocks/pages/courses/moab.html) · the slickrock road · 30:00 · Hard
 
 - [Monaco Street Circuit](../../mocks/pages/courses/monaco.html) · the harbour straight · 22:15 · Moderate
+
+- [Montmartre](../../mocks/pages/courses/montmartre.html) · the lanes of the butte · 20:00 · Moderate
