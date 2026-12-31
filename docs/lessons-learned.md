@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.64 · Mount Etna
+
+The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for etna against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.63 · Engadin Lakes
 
 The shared test checked the 60:00 boundary in both modes. Matching the 8 course files for engadin against Ride before release kept the scenery check independent of the clock test.

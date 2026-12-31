@@ -135,3 +135,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Edinburgh Fringe](../../mocks/pages/courses/edinburgh.html) · The Royal Mile · 20:00 · Moderate
 
 - [Engadin Lakes](../../mocks/pages/courses/engadin.html) · The lakes road · 60:00 · Moderate
+
+- [Mount Etna](../../mocks/pages/courses/etna.html) · The Sapienza road · 30:00 · Hard
