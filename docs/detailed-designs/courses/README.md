@@ -263,3 +263,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Torres del Paine](../../mocks/pages/courses/paine.html) · The Pehoé gravel · 29:00 · Hard
 
 - [The Palouse](../../mocks/pages/courses/palouse.html) · The wheat-hill road · 45:00 · Moderate
+
+- [San Fermín, Pamplona](../../mocks/pages/courses/pamplona.html) · Calle Estafeta · 22:00 · Hard

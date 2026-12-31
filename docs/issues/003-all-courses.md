@@ -135,7 +135,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [128 — Overseas Highway in Class and Laps](128-overseas-highway.md)
 - [x] [129 — Torres del Paine in Class and Laps](129-torres-del-paine.md)
 - [x] [130 — The Palouse in Class and Laps](130-the-palouse.md)
-- [ ] [131 — San Fermín, Pamplona in Class and Laps](131-san-fermin-pamplona.md)
+- [x] [131 — San Fermín, Pamplona in Class and Laps](131-san-fermin-pamplona.md)
 - [ ] [132 — Ffordd Pen Llech in Class and Laps](132-ffordd-pen-llech.md)
 - [ ] [133 — Pike Place at Dawn in Class and Laps](133-pike-place-at-dawn.md)
 - [ ] [134 — Playground Park Loop in Class and Laps](134-playground-park-loop.md)
