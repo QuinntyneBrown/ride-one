@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.41 · The Bund, Shanghai
+
+The shared test checked the 30:03 boundary in both modes. Matching the 2 course files for bund against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.40 · Brooklyn Bridge Commute
 
 The shared test checked the 25:00 boundary in both modes. Matching the 3 course files for brooklyn against Ride before release kept the scenery check independent of the clock test.

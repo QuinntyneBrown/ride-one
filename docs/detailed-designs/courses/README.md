@@ -89,3 +89,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Brighton Pride](../../mocks/pages/courses/brighton.html) · Madeira Drive · 30:00 · Moderate
 
 - [Brooklyn Bridge Commute](../../mocks/pages/courses/brooklyn.html) · The Brooklyn Bridge · 25:00 · Moderate
+
+- [The Bund, Shanghai](../../mocks/pages/courses/bund.html) · The Bund promenade · 30:03 · Moderate
