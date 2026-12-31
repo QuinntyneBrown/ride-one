@@ -381,3 +381,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Verona Arena Finale](../../mocks/pages/courses/verona.html) · The arena finale · 60:00 · Hard
 
 - [Victoria Harbour](../../mocks/pages/courses/victoria.html) · The harbourfront · 22:00 · Hard
+
+- [Vienna Ringstrasse](../../mocks/pages/courses/vienna.html) · The Ringstrasse · 35:00 · Hard
