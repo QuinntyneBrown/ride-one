@@ -111,3 +111,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Lake Como](../../mocks/pages/courses/como.html) · The shore road · 30:00 · Moderate
 
 - [Comuna 13, Medellín](../../mocks/pages/courses/comuna13.html) · The escalator streets · 30:50 · Hard
+
+- [Coney Island Boardwalk](../../mocks/pages/courses/coney.html) · The boardwalk · 19:00 · Easy

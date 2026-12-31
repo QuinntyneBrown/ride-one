@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.52 · Coney Island Boardwalk
+
+The shared test checked the 19:00 boundary in both modes. Matching the 2 course files for coney against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.51 · Comuna 13, Medellín
 
 The shared test checked the 30:50 boundary in both modes. Matching the 4 course files for comuna13 against Ride before release kept the scenery check independent of the clock test.
