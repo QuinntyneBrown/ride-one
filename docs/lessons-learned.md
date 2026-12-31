@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.88 · Joshua Tree
+
+The shared test checked the 55:00 boundary in both modes. Matching the 5 course files for joshuatree against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.87 · Trinidad J'Ouvert
 
 The shared test checked the 15:00 boundary in both modes. Matching the 5 course files for jouvert against Ride before release kept the scenery check independent of the clock test.

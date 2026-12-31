@@ -183,3 +183,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Holi in Jaipur](../../mocks/pages/courses/jaipur.html) · Johari Bazaar · 20:00 · Hard
 
 - [Trinidad J'Ouvert](../../mocks/pages/courses/jouvert.html) · Frederick Street · 15:00 · Hard
+
+- [Joshua Tree](../../mocks/pages/courses/joshuatree.html) · Park Boulevard · 55:00 · Hard
