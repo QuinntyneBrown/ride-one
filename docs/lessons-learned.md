@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.58 · Daytona Beach Sand
+
+The shared test checked the 20:00 boundary in both modes. Matching the 2 course files for daytona against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.57 · Yorkshire Dales
 
 The shared test checked the 52:48 boundary in both modes. Matching the 5 course files for dales against Ride before release kept the scenery check independent of the clock test.
