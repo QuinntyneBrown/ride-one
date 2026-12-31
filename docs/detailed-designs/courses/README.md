@@ -259,3 +259,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Outback Highway](../../mocks/pages/courses/outback.html) · The Lasseter Highway · 25:00 · Easy
 
 - [Overseas Highway](../../mocks/pages/courses/overseas.html) · Seven Mile Bridge · 20:00 · Easy
+
+- [Torres del Paine](../../mocks/pages/courses/paine.html) · The Pehoé gravel · 29:00 · Hard

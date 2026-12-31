@@ -133,7 +133,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [126 — Oregon Coast in Class and Laps](126-oregon-coast.md)
 - [x] [127 — Outback Highway in Class and Laps](127-outback-highway.md)
 - [x] [128 — Overseas Highway in Class and Laps](128-overseas-highway.md)
-- [ ] [129 — Torres del Paine in Class and Laps](129-torres-del-paine.md)
+- [x] [129 — Torres del Paine in Class and Laps](129-torres-del-paine.md)
 - [ ] [130 — The Palouse in Class and Laps](130-the-palouse.md)
 - [ ] [131 — San Fermín, Pamplona in Class and Laps](131-san-fermin-pamplona.md)
 - [ ] [132 — Ffordd Pen Llech in Class and Laps](132-ffordd-pen-llech.md)
