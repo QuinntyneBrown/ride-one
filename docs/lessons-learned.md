@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.152 · Songkran, Bangkok
+
+The shared test checked the 27:30 boundary in both modes. Matching the 8 course files for songkran against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.151 · Isle of Skye Fog
 
 The shared test checked the 30:00 boundary in both modes. Matching the 10 course files for skye against Ride before release kept the scenery check independent of the clock test.

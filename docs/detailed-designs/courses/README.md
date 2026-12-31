@@ -311,3 +311,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Silverstone Track Day](../../mocks/pages/courses/silverstone.html) · The Hangar Straight · 25:30 · Hard
 
 - [Isle of Skye Fog](../../mocks/pages/courses/skye.html) · The Glen Brittle road · 30:00 · Moderate
+
+- [Songkran, Bangkok](../../mocks/pages/courses/songkran.html) · Khao San Road · 27:30 · Hard
