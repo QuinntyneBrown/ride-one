@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.118 · North Shore, Oahu
+
+The shared test checked the 20:30 boundary in both modes. Matching the 10 course files for northshore against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.117 · Napa Vineyards
 
 The shared test checked the 20:00 boundary in both modes. Matching the 9 course files for napa against Ride before release kept the scenery check independent of the clock test.

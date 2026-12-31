@@ -125,7 +125,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [118 — Mulholland Drive in Class and Laps](118-mulholland-drive.md)
 - [x] [119 — Mur de Huy in Class and Laps](119-mur-de-huy.md)
 - [x] [120 — Napa Vineyards in Class and Laps](120-napa-vineyards.md)
-- [ ] [121 — North Shore, Oahu in Class and Laps](121-north-shore-oahu.md)
+- [x] [121 — North Shore, Oahu in Class and Laps](121-north-shore-oahu.md)
 - [ ] [122 — Notting Hill Carnival in Class and Laps](122-notting-hill-carnival.md)
 - [ ] [123 — Avenida 9 de Julio in Class and Laps](123-avenida-9-de-julio.md)
 - [ ] [124 — Okinawa Coast Road in Class and Laps](124-okinawa-coast-road.md)
