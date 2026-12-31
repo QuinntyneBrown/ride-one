@@ -83,3 +83,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Bondi to Bronte](../../mocks/pages/courses/bondi.html) · The coast walk · 13:30 · Moderate
 
 - [Bonneville Salt Flats](../../mocks/pages/courses/bonneville.html) · Speed Week · 20:00 · Moderate
+
+- [Indianapolis Brickyard](../../mocks/pages/courses/brickyard.html) · The front straight · 30:00 · Moderate

@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.38 · Indianapolis Brickyard
+
+The shared test checked the 30:00 boundary in both modes. Matching the 3 course files for brickyard against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.37 · Bonneville Salt Flats
 
 The shared test checked the 20:00 boundary in both modes. Matching the 2 course files for bonneville against Ride before release kept the scenery check independent of the clock test.
