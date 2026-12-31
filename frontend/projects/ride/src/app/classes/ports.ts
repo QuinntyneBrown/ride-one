@@ -1554,4 +1554,28 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'cabot',
+    name: 'Cabot Trail',
+    routeName: 'The Cabot Trail',
+    place: 'Cape Breton, Nova Scotia',
+    distanceKm: 25.075,
+    climbingM: 584,
+    rating: 'Hard',
+    id: 'cabot-trail',
+    thumbnail: 'maps/cabot-trail.jpg',
+    still: { url: 'maps/cabot-trail-photo.jpg', alt: 'Cabot Trail · Cape Breton, Nova Scotia' },
+    duration: 3600,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 120, level: 13, cadenceAim: 80 },
+        { kind: 'work', duration: 180, level: 16, cadenceAim: 80 },
+        { kind: 'work', duration: 1260, level: 19, cadenceAim: 80 },
+        { kind: 'recover', duration: 240, level: 13, cadenceAim: 90 },
+        { kind: 'work', duration: 1440, level: 21, cadenceAim: 85 },
+        { kind: 'work', duration: 60, level: 24, cadenceAim: 110 },
+        { kind: 'cool-down', duration: 300, level: 11, cadenceAim: 85 },
+      ],
+    }),
+  },
 ];

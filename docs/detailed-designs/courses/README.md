@@ -95,3 +95,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Sa Calobra, Mallorca](../../mocks/pages/courses/calobra.html) · The Sa Calobra climb · 30:30 · Hard
 
 - [Passo Campolongo](../../mocks/pages/courses/campolongo.html) · The road from Corvara · 21:50 · Hard
+
+- [Cabot Trail](../../mocks/pages/courses/cabot.html) · The Cabot Trail · 60:00 · Hard

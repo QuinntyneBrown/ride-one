@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.44 · Cabot Trail
+
+The shared test checked the 60:00 boundary in both modes. Matching the 2 course files for cabot against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.43 · Passo Campolongo
 
 The shared test checked the 21:50 boundary in both modes. Matching the 2 course files for campolongo against Ride before release kept the scenery check independent of the clock test.
