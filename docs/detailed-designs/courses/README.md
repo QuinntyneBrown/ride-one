@@ -179,3 +179,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Isle of Man Mountain Course](../../mocks/pages/courses/isleofman.html) · The Mountain Course · 20:00 · Hard
 
 - [Iten, Kenya](../../mocks/pages/courses/iten.html) · The red-dirt road · 40:00 · Hard
+
+- [Holi in Jaipur](../../mocks/pages/courses/jaipur.html) · Johari Bazaar · 20:00 · Hard
