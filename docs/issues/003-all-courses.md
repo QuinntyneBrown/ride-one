@@ -64,7 +64,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [057 — Copenhagen Cycle Superhighway in Class and Laps](057-copenhagen-cycle-superhighway.md)
 - [x] [058 — Cornish Harbour in Class and Laps](058-cornish-harbour.md)
 - [x] [059 — Cypress Mountain in Class and Laps](059-cypress-mountain.md)
-- [ ] [060 — Yorkshire Dales in Class and Laps](060-yorkshire-dales.md)
+- [x] [060 — Yorkshire Dales in Class and Laps](060-yorkshire-dales.md)
 - [ ] [061 — Daytona Beach Sand in Class and Laps](061-daytona-beach-sand.md)
 - [ ] [062 — Death Valley in Class and Laps](062-death-valley.md)
 - [ ] [063 — Diwali, Marine Drive in Class and Laps](063-diwali-marine-drive.md)
