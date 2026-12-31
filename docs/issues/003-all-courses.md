@@ -153,7 +153,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [146 — Santa Monica Pier in Class and Laps](146-santa-monica-pier.md)
 - [x] [147 — Sea Point, Cape Town in Class and Laps](147-sea-point-cape-town.md)
 - [x] [148 — Passo Sella in Class and Laps](148-passo-sella.md)
-- [ ] [149 — Serpentine, Hyde Park in Class and Laps](149-serpentine-hyde-park.md)
+- [x] [149 — Serpentine, Hyde Park in Class and Laps](149-serpentine-hyde-park.md)
 - [ ] [150 — Seven Sisters Cliffs in Class and Laps](150-seven-sisters-cliffs.md)
 - [ ] [151 — San Francisco Hills in Class and Laps](151-san-francisco-hills.md)
 - [ ] [152 — Shibuya Crossing in Class and Laps](152-shibuya-crossing.md)

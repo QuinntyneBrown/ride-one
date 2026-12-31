@@ -299,3 +299,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Sea Point, Cape Town](../../mocks/pages/courses/seapoint.html) · Sea Point Promenade · 20:00 · Easy
 
 - [Passo Sella](../../mocks/pages/courses/sella.html) · The Passo Sella road · 26:00 · Hard
+
+- [Serpentine, Hyde Park](../../mocks/pages/courses/serpentine.html) · Serpentine Road · 15:00 · Easy

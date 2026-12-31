@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.146 · Serpentine, Hyde Park
+
+The shared test checked the 15:00 boundary in both modes. Matching the 12 course files for serpentine against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.145 · Passo Sella
 
 The shared test checked the 26:00 boundary in both modes. Matching the 3 course files for sella against Ride before release kept the scenery check independent of the clock test.
