@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.149 · Shibuya Crossing
+
+The shared test checked the 20:00 boundary in both modes. Matching the 6 course files for shibuya against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.148 · San Francisco Hills
 
 The shared test checked the 20:00 boundary in both modes. Matching the 9 course files for sfhills against Ride before release kept the scenery check independent of the clock test.

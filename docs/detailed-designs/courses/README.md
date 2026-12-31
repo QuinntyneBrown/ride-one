@@ -305,3 +305,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Seven Sisters Cliffs](../../mocks/pages/courses/sevensisters.html) · The South Downs road · 29:20 · Hard
 
 - [San Francisco Hills](../../mocks/pages/courses/sfhills.html) · Filbert Street · 20:00 · Hard
+
+- [Shibuya Crossing](../../mocks/pages/courses/shibuya.html) · Dogenzaka · 20:00 · Hard

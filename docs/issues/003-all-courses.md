@@ -156,7 +156,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [149 — Serpentine, Hyde Park in Class and Laps](149-serpentine-hyde-park.md)
 - [x] [150 — Seven Sisters Cliffs in Class and Laps](150-seven-sisters-cliffs.md)
 - [x] [151 — San Francisco Hills in Class and Laps](151-san-francisco-hills.md)
-- [ ] [152 — Shibuya Crossing in Class and Laps](152-shibuya-crossing.md)
+- [x] [152 — Shibuya Crossing in Class and Laps](152-shibuya-crossing.md)
 - [ ] [153 — Silverstone Track Day in Class and Laps](153-silverstone-track-day.md)
 - [ ] [154 — Isle of Skye Fog in Class and Laps](154-isle-of-skye-fog.md)
 - [ ] [155 — Songkran, Bangkok in Class and Laps](155-songkran-bangkok.md)
