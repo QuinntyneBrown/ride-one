@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.139 · Rome Colosseum Loop
+
+The shared test checked the 33:30 boundary in both modes. Matching the 12 course files for rome against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.138 · La Redoute
 
 The shared test checked the 40:00 boundary in both modes. Matching the 8 course files for redoute against Ride before release kept the scenery check independent of the clock test.
