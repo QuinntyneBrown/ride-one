@@ -391,3 +391,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Wicklow Gap](../../mocks/pages/courses/wicklow.html) · The Wicklow Gap road · 35:00 · Hard
 
 - [Monte Zoncolan](../../mocks/pages/courses/zoncolan.html) · The Ovaro road · 30:00 · Hard
+
+- [Yosemite Valley](../../mocks/pages/courses/yosemite.html) · Northside Drive · 30:00 · Hard
