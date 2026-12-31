@@ -103,7 +103,7 @@
     },
     {
       "id": "courses", "kind": "page", "title": "Courses", "route": "/",
-      "requirements": ["L2-195"], "states": ["default", "filtered", "empty", "details", "laps", "caribana-details", "caribana-laps", "prairie", "champs", "cherryblossom", "centralpark", "cabot", "campolongo", "calobra", "bund", "brooklyn", "brighton", "brickyard", "bonneville", "bondi", "blueridge", "bluemountains", "blackpool", "bigsur", "bealach", "beachroad", "bayofislands", "bathsheba", "austin", "aubisque", "atlanticroad", "atacama", "artmuseum", "arenberg", "antwerp", "angliru", "angkor", "angels", "amsterdam", "alpe", "algarve", "aguascalientes", "adelaide", "haleakala", "cinqueterre", "sellaronda", "granite", "vicecity", "dolomites", "docklands", "coast", "oldtown"],
+      "requirements": ["L2-195"], "states": ["default", "filtered", "empty", "details", "laps", "caribana-details", "caribana-laps", "prairie", "chicago", "champs", "cherryblossom", "centralpark", "cabot", "campolongo", "calobra", "bund", "brooklyn", "brighton", "brickyard", "bonneville", "bondi", "blueridge", "bluemountains", "blackpool", "bigsur", "bealach", "beachroad", "bayofislands", "bathsheba", "austin", "aubisque", "atlanticroad", "atacama", "artmuseum", "arenberg", "antwerp", "angliru", "angkor", "angels", "amsterdam", "alpe", "algarve", "aguascalientes", "adelaide", "haleakala", "cinqueterre", "sellaronda", "granite", "vicecity", "dolomites", "docklands", "coast", "oldtown"],
       "not_applicable": {"loading": "Local catalog", "error": "Local catalog"}
     },
     {

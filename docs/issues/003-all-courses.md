@@ -55,7 +55,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [048 — Central Park Loop in Class and Laps](048-central-park-loop.md)
 - [x] [049 — Cherry Blossom Festival, D.C. in Class and Laps](049-cherry-blossom-festival-dc.md)
 - [x] [050 — Champs-Élysées Finale in Class and Laps](050-champs-elysees-finale.md)
-- [ ] [051 — Chicago Loop Crit in Class and Laps](051-chicago-loop-crit.md)
+- [x] [051 — Chicago Loop Crit in Class and Laps](051-chicago-loop-crit.md)
 - [ ] [052 — Chichén Itzá in Class and Laps](052-chichen-itza.md)
 - [ ] [053 — Lake Como in Class and Laps](053-lake-como.md)
 - [ ] [054 — Comuna 13, Medellín in Class and Laps](054-comuna-13-medellin.md)
