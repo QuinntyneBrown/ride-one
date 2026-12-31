@@ -277,3 +277,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [The Poggio](../../mocks/pages/courses/poggio.html) · The coast road to San Remo · 28:30 · Hard
 
 - [Prospect Park](../../mocks/pages/courses/prospect.html) · The park drive · 30:00 · Moderate
+
+- [Provence Lavender](../../mocks/pages/courses/provence.html) · The Valensole road · 41:00 · Moderate

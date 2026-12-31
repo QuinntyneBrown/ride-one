@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.135 · Provence Lavender
+
+The shared test checked the 41:00 boundary in both modes. Matching the 9 course files for provence against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.134 · Prospect Park
 
 The shared test checked the 30:00 boundary in both modes. Matching the 6 course files for prospect against Ride before release kept the scenery check independent of the clock test.

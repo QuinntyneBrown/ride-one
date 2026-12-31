@@ -142,7 +142,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [135 — Prague Old Town in Class and Laps](135-prague-old-town.md)
 - [x] [136 — The Poggio in Class and Laps](136-the-poggio.md)
 - [x] [137 — Prospect Park in Class and Laps](137-prospect-park.md)
-- [ ] [138 — Provence Lavender in Class and Laps](138-provence-lavender.md)
+- [x] [138 — Provence Lavender in Class and Laps](138-provence-lavender.md)
 - [ ] [139 — Andalusian White Villages in Class and Laps](139-andalusian-white-villages.md)
 - [ ] [140 — Old Québec in Class and Laps](140-old-quebec.md)
 - [ ] [141 — La Redoute in Class and Laps](141-la-redoute.md)
