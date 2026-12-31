@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.186 · Victoria Harbour
+
+The shared test checked the 22:00 boundary in both modes. Matching the 9 course files for victoria against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.185 · Verona Arena Finale
 
 The shared test checked the 60:00 boundary in both modes. Matching the 7 course files for verona against Ride before release kept the scenery check independent of the clock test.
