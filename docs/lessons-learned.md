@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.136 · Andalusian White Villages
+
+The shared test checked the 50:04 boundary in both modes. Matching the 10 course files for pueblos against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.135 · Provence Lavender
 
 The shared test checked the 41:00 boundary in both modes. Matching the 9 course files for provence against Ride before release kept the scenery check independent of the clock test.
