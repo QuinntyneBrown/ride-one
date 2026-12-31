@@ -283,3 +283,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Andalusian White Villages](../../mocks/pages/courses/pueblos.html) · The white-village road · 50:04 · Moderate
 
 - [Old Québec](../../mocks/pages/courses/quebec.html) · The Côte de la Montagne · 30:00 · Moderate
+
+- [La Redoute](../../mocks/pages/courses/redoute.html) · The Redoute · 40:00 · Hard

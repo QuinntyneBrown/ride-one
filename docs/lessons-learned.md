@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.138 · La Redoute
+
+The shared test checked the 40:00 boundary in both modes. Matching the 8 course files for redoute against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.137 · Old Québec
 
 The shared test checked the 30:00 boundary in both modes. Matching the 11 course files for quebec against Ride before release kept the scenery check independent of the clock test.

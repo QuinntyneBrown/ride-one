@@ -145,7 +145,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [138 — Provence Lavender in Class and Laps](138-provence-lavender.md)
 - [x] [139 — Andalusian White Villages in Class and Laps](139-andalusian-white-villages.md)
 - [x] [140 — Old Québec in Class and Laps](140-old-quebec.md)
-- [ ] [141 — La Redoute in Class and Laps](141-la-redoute.md)
+- [x] [141 — La Redoute in Class and Laps](141-la-redoute.md)
 - [ ] [142 — Rome Colosseum Loop in Class and Laps](142-rome-colosseum-loop.md)
 - [ ] [143 — Route 66 Desert in Class and Laps](143-route-66-desert.md)
 - [ ] [144 — Saguaro Desert in Class and Laps](144-saguaro-desert.md)
