@@ -123,7 +123,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [116 — Mount Washington Auto Road in Class and Laps](116-mount-washington-auto-road.md)
 - [x] [117 — Día de Muertos Parade in Class and Laps](117-dia-de-muertos-parade.md)
 - [x] [118 — Mulholland Drive in Class and Laps](118-mulholland-drive.md)
-- [ ] [119 — Mur de Huy in Class and Laps](119-mur-de-huy.md)
+- [x] [119 — Mur de Huy in Class and Laps](119-mur-de-huy.md)
 - [ ] [120 — Napa Vineyards in Class and Laps](120-napa-vineyards.md)
 - [ ] [121 — North Shore, Oahu in Class and Laps](121-north-shore-oahu.md)
 - [ ] [122 — Notting Hill Carnival in Class and Laps](122-notting-hill-carnival.md)

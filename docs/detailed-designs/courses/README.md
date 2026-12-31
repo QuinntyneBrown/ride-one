@@ -239,3 +239,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Día de Muertos Parade](../../mocks/pages/courses/muertos.html) · Paseo de la Reforma · 20:00 · Easy
 
 - [Mulholland Drive](../../mocks/pages/courses/mulholland.html) · Mulholland Drive · 40:00 · Moderate
+
+- [Mur de Huy](../../mocks/pages/courses/murdehuy.html) · Mur de Huy · 26:00 · Hard
