@@ -179,7 +179,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [172 — Tempelhof Field in Class and Laps](172-tempelhof-field.md)
 - [x] [173 — Teotihuacán in Class and Laps](173-teotihuacan.md)
 - [x] [174 — Times Square New Year's Eve in Class and Laps](174-times-square-new-years-eve.md)
-- [ ] [175 — Toronto Waterfront Trail in Class and Laps](175-toronto-waterfront-trail.md)
+- [x] [175 — Toronto Waterfront Trail in Class and Laps](175-toronto-waterfront-trail.md)
 - [ ] [176 — Tremola, Gotthard Pass in Class and Laps](176-tremola-gotthard-pass.md)
 - [ ] [177 — Col du Tourmalet in Class and Laps](177-col-du-tourmalet.md)
 - [ ] [178 — Trollstigen in Class and Laps](178-trollstigen.md)

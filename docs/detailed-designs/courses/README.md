@@ -351,3 +351,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Teotihuacán](../../mocks/pages/courses/teotihuacan.html) · The Avenue of the Dead · 50:00 · Hard
 
 - [Times Square New Year's Eve](../../mocks/pages/courses/timessquare.html) · Broadway · 20:00 · Moderate
+
+- [Toronto Waterfront Trail](../../mocks/pages/courses/toronto.html) · Queens Quay · 30:00 · Moderate

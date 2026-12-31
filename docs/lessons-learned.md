@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.172 · Toronto Waterfront Trail
+
+The shared test checked the 30:00 boundary in both modes. Matching the 12 course files for toronto against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.171 · Times Square New Year's Eve
 
 The shared test checked the 20:00 boundary in both modes. Matching the 7 course files for timessquare against Ride before release kept the scenery check independent of the clock test.
