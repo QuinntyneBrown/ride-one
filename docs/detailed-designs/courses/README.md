@@ -117,3 +117,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Copacabana Promenade](../../mocks/pages/courses/copacabana.html) · Avenida Atlântica · 10:00 · Easy
 
 - [Copenhagen Cycle Superhighway](../../mocks/pages/courses/copenhagen.html) · The Supercykelsti · 32:00 · Easy
+
+- [Cornish Harbour](../../mocks/pages/courses/cornwall.html) · The harbour quay · 17:00 · Moderate

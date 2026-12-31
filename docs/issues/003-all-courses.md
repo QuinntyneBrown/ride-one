@@ -62,7 +62,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [055 — Coney Island Boardwalk in Class and Laps](055-coney-island-boardwalk.md)
 - [x] [056 — Copacabana Promenade in Class and Laps](056-copacabana-promenade.md)
 - [x] [057 — Copenhagen Cycle Superhighway in Class and Laps](057-copenhagen-cycle-superhighway.md)
-- [ ] [058 — Cornish Harbour in Class and Laps](058-cornish-harbour.md)
+- [x] [058 — Cornish Harbour in Class and Laps](058-cornish-harbour.md)
 - [ ] [059 — Cypress Mountain in Class and Laps](059-cypress-mountain.md)
 - [ ] [060 — Yorkshire Dales in Class and Laps](060-yorkshire-dales.md)
 - [ ] [061 — Daytona Beach Sand in Class and Laps](061-daytona-beach-sand.md)
