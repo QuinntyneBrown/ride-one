@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.188 · Westminster Rush Hour
+
+The shared test checked the 15:00 boundary in both modes. Matching the 7 course files for westminster against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.187 · Vienna Ringstrasse
 
 The shared test checked the 35:00 boundary in both modes. Matching the 7 course files for vienna against Ride before release kept the scenery check independent of the clock test.
