@@ -343,3 +343,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mount Tamalpais](../../mocks/pages/courses/tamalpais.html) · The Panoramic Highway · 30:13 · Hard
 
 - [Lake Tahoe](../../mocks/pages/courses/tahoe.html) · The shore road · 45:00 · Moderate
+
+- [Tel Aviv Promenade](../../mocks/pages/courses/telaviv.html) · The Tayelet · 24:00 · Easy
