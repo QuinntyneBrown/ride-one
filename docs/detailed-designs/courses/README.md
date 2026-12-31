@@ -361,3 +361,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Trollstigen](../../mocks/pages/courses/trollstigen.html) · Trollstigen · 30:00 · Hard
 
 - [Dutch Tulip Fields](../../mocks/pages/courses/tulips.html) · The bulb fields · 25:00 · Easy
+
+- [Utrecht Bike City](../../mocks/pages/courses/utrecht.html) · The canal wharves · 60:00 · Moderate
