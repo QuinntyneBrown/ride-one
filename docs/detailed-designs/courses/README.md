@@ -319,3 +319,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Calgary Stampede](../../mocks/pages/courses/stampede.html) · Stampede Parade · 30:00 · Hard
 
 - [Stanley Park Seawall](../../mocks/pages/courses/stanleypark.html) · Stanley Park Seawall · 15:00 · Easy
+
+- [Great St Bernard Pass](../../mocks/pages/courses/stbernard.html) · The hospice road · 40:00 · Brutal

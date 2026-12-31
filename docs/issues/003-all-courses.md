@@ -163,7 +163,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [156 — South Beach Sunrise in Class and Laps](156-south-beach-sunrise.md)
 - [x] [157 — Calgary Stampede in Class and Laps](157-calgary-stampede.md)
 - [x] [158 — Stanley Park Seawall in Class and Laps](158-stanley-park-seawall.md)
-- [ ] [159 — Great St Bernard Pass in Class and Laps](159-great-st-bernard-pass.md)
+- [x] [159 — Great St Bernard Pass in Class and Laps](159-great-st-bernard-pass.md)
 - [ ] [160 — Stelvio Pass in Class and Laps](160-stelvio-pass.md)
 - [ ] [161 — Mongolian Steppe in Class and Laps](161-mongolian-steppe.md)
 - [ ] [162 — St. Patrick's Day, Dublin in Class and Laps](162-st-patricks-day-dublin.md)
