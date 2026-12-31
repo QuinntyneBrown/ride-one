@@ -275,3 +275,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Prague Old Town](../../mocks/pages/courses/prague.html) · The Royal Way · 50:00 · Moderate
 
 - [The Poggio](../../mocks/pages/courses/poggio.html) · The coast road to San Remo · 28:30 · Hard
+
+- [Prospect Park](../../mocks/pages/courses/prospect.html) · The park drive · 30:00 · Moderate
