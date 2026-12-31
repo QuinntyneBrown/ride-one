@@ -143,3 +143,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Fish Hill, Cotswolds](../../mocks/pages/courses/fishhill.html) · The Broadway escarpment · 30:00 · Hard
 
 - [Mount Fuji Road](../../mocks/pages/courses/fuji.html) · The Subaru Line · 30:00 · Hard
+
+- [Furka Pass](../../mocks/pages/courses/furka.html) · The Furka hairpins · 45:00 · Hard

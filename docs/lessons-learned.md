@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.68 · Furka Pass
+
+The shared test checked the 45:00 boundary in both modes. Matching the 11 course files for furka against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.67 · Mount Fuji Road
 
 The shared test checked the 30:00 boundary in both modes. Matching the 11 course files for fuji against Ride before release kept the scenery check independent of the clock test.
