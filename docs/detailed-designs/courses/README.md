@@ -205,3 +205,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Lake Louise](../../mocks/pages/courses/lakelouise.html) · the Lake Louise lakeshore · 20:00 · Easy
 
 - [Alto de Letras](../../mocks/pages/courses/letras.html) · the Alto de Letras climb · 48:30 · Hard
+
+- [Lisbon Tram Hills](../../mocks/pages/courses/lisbon.html) · the Alfama lanes · 15:00 · Hard

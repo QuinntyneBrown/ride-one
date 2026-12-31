@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.99 · Lisbon Tram Hills
+
+The shared test checked the 15:00 boundary in both modes. Matching the 9 course files for lisbon against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.98 · Alto de Letras
 
 The shared test checked the 48:30 boundary in both modes. Matching the 8 course files for letras against Ride before release kept the scenery check independent of the clock test.
