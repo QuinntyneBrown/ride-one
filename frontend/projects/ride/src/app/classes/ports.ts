@@ -2391,4 +2391,32 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'fens',
+    name: 'Fenland Time Trial',
+    routeName: 'The drove road',
+    place: 'Cambridgeshire, England',
+    distanceKm: 15,
+    climbingM: 9,
+    rating: 'Easy',
+    id: 'fenland-time-trial',
+    thumbnail: 'maps/fenland-time-trial.jpg',
+    still: {
+      url: 'maps/fenland-time-trial-photo.jpg',
+      alt: 'Fenland Time Trial · Cambridgeshire, England',
+    },
+    duration: 2100,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 240, level: 12, cadenceAim: 80 },
+        { kind: 'work', duration: 120, level: 14, cadenceAim: 80 },
+        { kind: 'work', duration: 60, level: 18, cadenceAim: 80 },
+        { kind: 'recover', duration: 120, level: 11, cadenceAim: 80 },
+        { kind: 'work', duration: 600, level: 21, cadenceAim: 90 },
+        { kind: 'recover', duration: 180, level: 11, cadenceAim: 80 },
+        { kind: 'work', duration: 600, level: 21, cadenceAim: 90 },
+        { kind: 'cool-down', duration: 180, level: 11, cadenceAim: 80 },
+      ],
+    }),
+  },
 ];

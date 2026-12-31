@@ -137,3 +137,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Engadin Lakes](../../mocks/pages/courses/engadin.html) · The lakes road · 60:00 · Moderate
 
 - [Mount Etna](../../mocks/pages/courses/etna.html) · The Sapienza road · 30:00 · Hard
+
+- [Fenland Time Trial](../../mocks/pages/courses/fens.html) · The drove road · 35:00 · Easy

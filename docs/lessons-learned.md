@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.65 · Fenland Time Trial
+
+The shared test checked the 35:00 boundary in both modes. Matching the 10 course files for fens against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.64 · Mount Etna
 
 The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for etna against Ride before release kept the scenery check independent of the clock test.
