@@ -369,3 +369,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Valparaíso Stairways](../../mocks/pages/courses/valparaiso.html) · The hillside stairways · 60:00 · Hard
 
 - [Las Vegas Strip](../../mocks/pages/courses/vegas.html) · Las Vegas Boulevard · 20:00 · Hard
+
+- [Pico Veleta](../../mocks/pages/courses/veleta.html) · The Sierra Nevada road · 56:00 · Brutal
