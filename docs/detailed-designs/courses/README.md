@@ -149,3 +149,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Col du Galibier](../../mocks/pages/courses/galibier.html) · The pass road · 60:00 · Hard
 
 - [Passo Gardena](../../mocks/pages/courses/gardena.html) · The road from Selva · 20:00 · Hard
+
+- [Ghent Six-Day](../../mocks/pages/courses/ghent.html) · The Kuipke · 10:00 · Moderate

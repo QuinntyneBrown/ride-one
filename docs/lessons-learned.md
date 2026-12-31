@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.71 · Ghent Six-Day
+
+The shared test checked the 10:00 boundary in both modes. Matching the 3 course files for ghent against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.70 · Passo Gardena
 
 The shared test checked the 20:00 boundary in both modes. Matching the 11 course files for gardena against Ride before release kept the scenery check independent of the clock test.
