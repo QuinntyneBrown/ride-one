@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.53 · Copacabana Promenade
+
+The shared test checked the 10:00 boundary in both modes. Matching the 4 course files for copacabana against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.52 · Coney Island Boardwalk
 
 The shared test checked the 19:00 boundary in both modes. Matching the 2 course files for coney against Ride before release kept the scenery check independent of the clock test.
