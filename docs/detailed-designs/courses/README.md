@@ -87,3 +87,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Indianapolis Brickyard](../../mocks/pages/courses/brickyard.html) · The front straight · 30:00 · Moderate
 
 - [Brighton Pride](../../mocks/pages/courses/brighton.html) · Madeira Drive · 30:00 · Moderate
+
+- [Brooklyn Bridge Commute](../../mocks/pages/courses/brooklyn.html) · The Brooklyn Bridge · 25:00 · Moderate
