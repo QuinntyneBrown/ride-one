@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.148 · San Francisco Hills
+
+The shared test checked the 20:00 boundary in both modes. Matching the 9 course files for sfhills against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.147 · Seven Sisters Cliffs
 
 The shared test checked the 29:20 boundary in both modes. Matching the 12 course files for sevensisters against Ride before release kept the scenery check independent of the clock test.

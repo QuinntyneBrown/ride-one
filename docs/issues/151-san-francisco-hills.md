@@ -1,6 +1,6 @@
 # 151 — San Francisco Hills in Class and Laps
 
-**Status:** Open · **Type:** Slice · **Journey:** J44 · **Effort:** 1 day
+**Status:** Completed · **Type:** Slice · **Journey:** J44 · **Effort:** 1 day
 
 ## Goal
 
@@ -18,16 +18,18 @@ Ride San Francisco Hills for 20:00 or keep crossing the line for unlimited laps.
 
 Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Screen states drawn in docs/mocks/ (UI)
-- [ ] 4. Requirements and relevant ADRs match the mocks (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing
-- [ ] 8. Requirement statuses, journeys and this issue's status updated
-- [ ] 9. Checks recorded and changes pushed
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Screen states drawn in docs/mocks/ (UI)
+- [x] 4. Requirements and relevant ADRs match the mocks (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing
+- [x] 8. Requirement statuses, journeys and this issue's status updated
+- [x] 9. Checks recorded and changes pushed
 
 ## Notes
 
 Ride ca26fefd8, `sfhills`. Preserve 8.9 km and 210 m of climbing. Publish independently under [003](003-all-courses.md).
+
+Verified the named course in Class and Laps with the simulated bike and accelerated clock. Checked the original assets and stages, then ran the full frontend verifier before publication.
