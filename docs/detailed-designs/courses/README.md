@@ -125,3 +125,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Yorkshire Dales](../../mocks/pages/courses/dales.html) · The Buttertubs · 52:48 · Hard
 
 - [Daytona Beach Sand](../../mocks/pages/courses/daytona.html) · Tide Line · 20:00 · Easy
+
+- [Death Valley](../../mocks/pages/courses/deathvalley.html) · Badwater Road · 23:00 · Easy
