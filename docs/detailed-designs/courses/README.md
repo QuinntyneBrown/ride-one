@@ -269,3 +269,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Ffordd Pen Llech](../../mocks/pages/courses/penllech.html) · Ffordd Pen Llech · 45:40 · Hard
 
 - [Pike Place at Dawn](../../mocks/pages/courses/pikeplace.html) · The market street · 25:00 · Moderate
+
+- [Playground Park Loop](../../mocks/pages/courses/playground.html) · The park loop · 30:00 · Easy
