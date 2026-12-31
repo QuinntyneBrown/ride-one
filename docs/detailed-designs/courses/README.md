@@ -197,3 +197,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Koppenberg Cobbles](../../mocks/pages/courses/koppenberg.html) · the Koppenberg · 16:00 · Hard
 
 - [Oude Kwaremont](../../mocks/pages/courses/kwaremont.html) · the Kwaremont cobbles · 40:00 · Hard
+
+- [Kyoto Hanami](../../mocks/pages/courses/kyoto.html) · the Philosopher's Path · 25:00 · Moderate

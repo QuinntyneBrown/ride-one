@@ -102,7 +102,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [095 — Kona Ironman in Class and Laps](095-kona-ironman.md)
 - [x] [096 — Koppenberg Cobbles in Class and Laps](096-koppenberg-cobbles.md)
 - [x] [097 — Oude Kwaremont in Class and Laps](097-oude-kwaremont.md)
-- [ ] [098 — Kyoto Hanami in Class and Laps](098-kyoto-hanami.md)
+- [x] [098 — Kyoto Hanami in Class and Laps](098-kyoto-hanami.md)
 - [ ] [099 — Chicago Lakefront Trail in Class and Laps](099-chicago-lakefront-trail.md)
 - [ ] [100 — Lake Louise in Class and Laps](100-lake-louise.md)
 - [ ] [101 — Alto de Letras in Class and Laps](101-alto-de-letras.md)
