@@ -247,3 +247,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [North Shore, Oahu](../../mocks/pages/courses/northshore.html) · North Shore, Oahu · 20:30 · Easy
 
 - [Notting Hill Carnival](../../mocks/pages/courses/nottinghill.html) · Notting Hill Carnival · 13:45 · Easy
+
+- [Avenida 9 de Julio](../../mocks/pages/courses/nuevedejulio.html) · Avenida 9 de Julio · 40:00 · Moderate

@@ -127,7 +127,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [120 — Napa Vineyards in Class and Laps](120-napa-vineyards.md)
 - [x] [121 — North Shore, Oahu in Class and Laps](121-north-shore-oahu.md)
 - [x] [122 — Notting Hill Carnival in Class and Laps](122-notting-hill-carnival.md)
-- [ ] [123 — Avenida 9 de Julio in Class and Laps](123-avenida-9-de-julio.md)
+- [x] [123 — Avenida 9 de Julio in Class and Laps](123-avenida-9-de-julio.md)
 - [ ] [124 — Okinawa Coast Road in Class and Laps](124-okinawa-coast-road.md)
 - [ ] [125 — Oktoberfest, Munich in Class and Laps](125-oktoberfest-munich.md)
 - [ ] [126 — Oregon Coast in Class and Laps](126-oregon-coast.md)
