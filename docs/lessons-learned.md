@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.163 · Surfers Paradise
+
+The shared test checked the 32:00 boundary in both modes. Matching the 10 course files for surfers against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.162 · Suburban Sunrise
 
 The shared test checked the 15:00 boundary in both modes. Matching the 8 course files for suburbia against Ride before release kept the scenery check independent of the clock test.

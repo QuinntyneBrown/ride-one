@@ -333,3 +333,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Strasbourg Christmas Market](../../mocks/pages/courses/strasbourg.html) · The Grande Île · 25:00 · Moderate
 
 - [Suburban Sunrise](../../mocks/pages/courses/suburbia.html) · Maple Avenue · 15:00 · Easy
+
+- [Surfers Paradise](../../mocks/pages/courses/surfers.html) · The Esplanade · 32:00 · Moderate
