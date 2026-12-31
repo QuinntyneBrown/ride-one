@@ -281,3 +281,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Provence Lavender](../../mocks/pages/courses/provence.html) · The Valensole road · 41:00 · Moderate
 
 - [Andalusian White Villages](../../mocks/pages/courses/pueblos.html) · The white-village road · 50:04 · Moderate
+
+- [Old Québec](../../mocks/pages/courses/quebec.html) · The Côte de la Montagne · 30:00 · Moderate

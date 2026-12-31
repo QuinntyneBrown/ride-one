@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.137 · Old Québec
+
+The shared test checked the 30:00 boundary in both modes. Matching the 11 course files for quebec against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.136 · Andalusian White Villages
 
 The shared test checked the 50:04 boundary in both modes. Matching the 10 course files for pueblos against Ride before release kept the scenery check independent of the clock test.
