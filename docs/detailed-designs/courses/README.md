@@ -335,3 +335,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Suburban Sunrise](../../mocks/pages/courses/suburbia.html) · Maple Avenue · 15:00 · Easy
 
 - [Surfers Paradise](../../mocks/pages/courses/surfers.html) · The Esplanade · 32:00 · Moderate
+
+- [Sydney Harbour Fireworks](../../mocks/pages/courses/sydneyharbour.html) · The Harbour Bridge · 30:00 · Moderate
