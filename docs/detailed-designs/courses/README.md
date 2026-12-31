@@ -289,3 +289,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Rome Colosseum Loop](../../mocks/pages/courses/rome.html) · Via dei Fori Imperiali · 33:30 · Moderate
 
 - [Route 66 Desert](../../mocks/pages/courses/route66.html) · Route 66 · 20:00 · Moderate
+
+- [Saguaro Desert](../../mocks/pages/courses/saguaro.html) · the cactus forest loop · 24:40 · Moderate

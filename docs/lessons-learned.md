@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.141 · Saguaro Desert
+
+The shared test checked the 24:40 boundary in both modes. Matching the 8 course files for saguaro against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.140 · Route 66 Desert
 
 The shared test checked the 20:00 boundary in both modes. Matching the 7 course files for route66 against Ride before release kept the scenery check independent of the clock test.
