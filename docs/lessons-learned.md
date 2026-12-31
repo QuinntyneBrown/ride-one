@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.114 · Día de Muertos Parade
+
+The shared test checked the 20:00 boundary in both modes. Matching the 6 course files for muertos against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.113 · Mount Washington Auto Road
 
 The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for mountwashington against Ride before release kept the scenery check independent of the clock test.

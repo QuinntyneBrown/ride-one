@@ -235,3 +235,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mont Royal](../../mocks/pages/courses/montroyal.html) · the Camillien-Houde climb · 60:00 · Hard
 
 - [Mount Washington Auto Road](../../mocks/pages/courses/mountwashington.html) · the Auto Road · 30:00 · Hard
+
+- [Día de Muertos Parade](../../mocks/pages/courses/muertos.html) · Paseo de la Reforma · 20:00 · Easy
