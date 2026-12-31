@@ -159,3 +159,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Glastonbury Fields](../../mocks/pages/courses/glastonbury.html) · The trackway · 25:00 · Moderate
 
 - [Golden Gate Park](../../mocks/pages/courses/goldengate.html) · JFK Drive · 15:00 · Moderate
+
+- [Grand Canyon South Rim](../../mocks/pages/courses/grandcanyon.html) · Desert View Drive · 30:00 · Hard

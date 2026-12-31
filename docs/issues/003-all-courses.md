@@ -83,7 +83,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [076 — Glasgow World Championships in Class and Laps](076-glasgow-world-championships.md)
 - [x] [077 — Glastonbury Fields in Class and Laps](077-glastonbury-fields.md)
 - [x] [078 — Golden Gate Park in Class and Laps](078-golden-gate-park.md)
-- [ ] [079 — Grand Canyon South Rim in Class and Laps](079-grand-canyon-south-rim.md)
+- [x] [079 — Grand Canyon South Rim in Class and Laps](079-grand-canyon-south-rim.md)
 - [ ] [080 — Great Ocean Road in Class and Laps](080-great-ocean-road.md)
 - [ ] [081 — Han River Parks, Seoul in Class and Laps](081-han-river-parks.md)
 - [ ] [082 — Hardknott Pass in Class and Laps](082-hardknott-pass.md)

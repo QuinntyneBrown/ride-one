@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.76 · Grand Canyon South Rim
+
+The shared test checked the 30:00 boundary in both modes. Matching the 4 course files for grandcanyon against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.75 · Golden Gate Park
 
 The shared test checked the 15:00 boundary in both modes. Matching the 5 course files for goldengate against Ride before release kept the scenery check independent of the clock test.
