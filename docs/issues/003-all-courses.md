@@ -169,7 +169,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [162 — St. Patrick's Day, Dublin in Class and Laps](162-st-patricks-day-dublin.md)
 - [x] [163 — Strade Bianche in Class and Laps](163-strade-bianche.md)
 - [x] [164 — Strasbourg Christmas Market in Class and Laps](164-strasbourg-christmas-market.md)
-- [ ] [165 — Suburban Sunrise in Class and Laps](165-suburban-sunrise.md)
+- [x] [165 — Suburban Sunrise in Class and Laps](165-suburban-sunrise.md)
 - [ ] [166 — Surfers Paradise in Class and Laps](166-surfers-paradise.md)
 - [ ] [167 — Sydney Harbour Fireworks in Class and Laps](167-sydney-harbour-fireworks.md)
 - [ ] [168 — Mount Teide in Class and Laps](168-mount-teide.md)

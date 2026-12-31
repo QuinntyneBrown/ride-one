@@ -331,3 +331,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Strade Bianche](../../mocks/pages/courses/strade.html) · The white roads · 20:00 · Hard
 
 - [Strasbourg Christmas Market](../../mocks/pages/courses/strasbourg.html) · The Grande Île · 25:00 · Moderate
+
+- [Suburban Sunrise](../../mocks/pages/courses/suburbia.html) · Maple Avenue · 15:00 · Easy
