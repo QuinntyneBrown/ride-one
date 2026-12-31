@@ -115,7 +115,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [108 — Mauna Kea in Class and Laps](108-mauna-kea.md)
 - [x] [109 — La Mercè, Barcelona in Class and Laps](109-la-merce-barcelona.md)
 - [x] [110 — Miami Neon Nights in Class and Laps](110-miami-neon-nights.md)
-- [ ] [111 — Moab Slickrock in Class and Laps](111-moab-slickrock.md)
+- [x] [111 — Moab Slickrock in Class and Laps](111-moab-slickrock.md)
 - [ ] [112 — Monaco Street Circuit in Class and Laps](112-monaco-street-circuit.md)
 - [ ] [113 — Montmartre in Class and Laps](113-montmartre.md)
 - [ ] [114 — Montreal Jazz Fest in Class and Laps](114-montreal-jazz-fest.md)
