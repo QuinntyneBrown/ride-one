@@ -171,3 +171,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Havana Malecón](../../mocks/pages/courses/havana.html) · Malecón · 20:00 · Easy
 
 - [Hoover Dam](../../mocks/pages/courses/hoover.html) · The dam road · 30:00 · Moderate
+
+- [Iceland Ring Road](../../mocks/pages/courses/iceland.html) · Route 1 · 30:00 · Moderate
