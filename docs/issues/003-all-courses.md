@@ -86,7 +86,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [079 — Grand Canyon South Rim in Class and Laps](079-grand-canyon-south-rim.md)
 - [x] [080 — Great Ocean Road in Class and Laps](080-great-ocean-road.md)
 - [x] [081 — Han River Parks, Seoul in Class and Laps](081-han-river-parks.md)
-- [ ] [082 — Hardknott Pass in Class and Laps](082-hardknott-pass.md)
+- [x] [082 — Hardknott Pass in Class and Laps](082-hardknott-pass.md)
 - [ ] [083 — Havana Malecón in Class and Laps](083-havana-malecon.md)
 - [ ] [084 — Hoover Dam in Class and Laps](084-hoover-dam.md)
 - [ ] [085 — Iceland Ring Road in Class and Laps](085-iceland-ring-road.md)
