@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.171 · Times Square New Year's Eve
+
+The shared test checked the 20:00 boundary in both modes. Matching the 7 course files for timessquare against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.170 · Teotihuacán
 
 The shared test checked the 50:00 boundary in both modes. Matching the 9 course files for teotihuacan against Ride before release kept the scenery check independent of the clock test.
