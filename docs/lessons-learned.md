@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.109 · Monaco Street Circuit
+
+The shared test checked the 22:15 boundary in both modes. Matching the 8 course files for monaco against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.108 · Moab Slickrock
 
 The shared test checked the 30:00 boundary in both modes. Matching the 8 course files for moab against Ride before release kept the scenery check independent of the clock test.

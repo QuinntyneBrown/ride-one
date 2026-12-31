@@ -225,3 +225,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Miami Neon Nights](../../mocks/pages/courses/miami.html) · the neon boulevard · 20:00 · Moderate
 
 - [Moab Slickrock](../../mocks/pages/courses/moab.html) · the slickrock road · 30:00 · Hard
+
+- [Monaco Street Circuit](../../mocks/pages/courses/monaco.html) · the harbour straight · 22:15 · Moderate
