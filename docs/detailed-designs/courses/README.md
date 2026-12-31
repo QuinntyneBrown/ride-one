@@ -339,3 +339,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Sydney Harbour Fireworks](../../mocks/pages/courses/sydneyharbour.html) · The Harbour Bridge · 30:00 · Moderate
 
 - [Mount Teide](../../mocks/pages/courses/teide.html) · The caldera road · 30:00 · Hard
+
+- [Mount Tamalpais](../../mocks/pages/courses/tamalpais.html) · The Panoramic Highway · 30:13 · Hard
