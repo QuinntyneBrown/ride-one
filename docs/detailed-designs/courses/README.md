@@ -213,3 +213,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Machu Picchu Road](../../mocks/pages/courses/machupicchu.html) · the Hiram Bingham road · 25:07 · Hard
 
 - [Marina Bay Night](../../mocks/pages/courses/marinabay.html) · the bayfront · 25:00 · Easy
+
+- [Marrakech Medina](../../mocks/pages/courses/marrakech.html) · Jemaa el-Fnaa · 29:50 · Easy
