@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.80 · Havana Malecón
+
+The shared test checked the 20:00 boundary in both modes. Matching the 4 course files for havana against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.79 · Hardknott Pass
 
 The shared test checked the 25:00 boundary in both modes. Matching the 5 course files for hardknott against Ride before release kept the scenery check independent of the clock test.

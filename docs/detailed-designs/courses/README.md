@@ -167,3 +167,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Han River Parks, Seoul](../../mocks/pages/courses/hanriver.html) · The riverside path · 20:40 · Easy
 
 - [Hardknott Pass](../../mocks/pages/courses/hardknott.html) · The lane over the fells · 25:00 · Brutal
+
+- [Havana Malecón](../../mocks/pages/courses/havana.html) · Malecón · 20:00 · Easy
