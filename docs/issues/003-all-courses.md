@@ -129,7 +129,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [122 — Notting Hill Carnival in Class and Laps](122-notting-hill-carnival.md)
 - [x] [123 — Avenida 9 de Julio in Class and Laps](123-avenida-9-de-julio.md)
 - [x] [124 — Okinawa Coast Road in Class and Laps](124-okinawa-coast-road.md)
-- [ ] [125 — Oktoberfest, Munich in Class and Laps](125-oktoberfest-munich.md)
+- [x] [125 — Oktoberfest, Munich in Class and Laps](125-oktoberfest-munich.md)
 - [ ] [126 — Oregon Coast in Class and Laps](126-oregon-coast.md)
 - [ ] [127 — Outback Highway in Class and Laps](127-outback-highway.md)
 - [ ] [128 — Overseas Highway in Class and Laps](128-overseas-highway.md)

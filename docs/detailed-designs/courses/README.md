@@ -251,3 +251,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Avenida 9 de Julio](../../mocks/pages/courses/nuevedejulio.html) · Avenida 9 de Julio · 40:00 · Moderate
 
 - [Okinawa Coast Road](../../mocks/pages/courses/okinawa.html) · Okinawa Coast Road · 40:00 · Moderate
+
+- [Oktoberfest, Munich](../../mocks/pages/courses/oktoberfest.html) · Oktoberfest, Munich · 24:48 · Easy
