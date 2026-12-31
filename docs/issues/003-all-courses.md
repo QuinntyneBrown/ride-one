@@ -181,7 +181,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [174 — Times Square New Year's Eve in Class and Laps](174-times-square-new-years-eve.md)
 - [x] [175 — Toronto Waterfront Trail in Class and Laps](175-toronto-waterfront-trail.md)
 - [x] [176 — Tremola, Gotthard Pass in Class and Laps](176-tremola-gotthard-pass.md)
-- [ ] [177 — Col du Tourmalet in Class and Laps](177-col-du-tourmalet.md)
+- [x] [177 — Col du Tourmalet in Class and Laps](177-col-du-tourmalet.md)
 - [ ] [178 — Trollstigen in Class and Laps](178-trollstigen.md)
 - [ ] [179 — Dutch Tulip Fields in Class and Laps](179-dutch-tulip-fields.md)
 - [ ] [180 — Utrecht Bike City in Class and Laps](180-utrecht-bike-city.md)

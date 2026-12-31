@@ -355,3 +355,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Toronto Waterfront Trail](../../mocks/pages/courses/toronto.html) · Queens Quay · 30:00 · Moderate
 
 - [Tremola, Gotthard Pass](../../mocks/pages/courses/tremola.html) · The Tremola · 30:00 · Hard
+
+- [Col du Tourmalet](../../mocks/pages/courses/tourmalet.html) · The road to the col · 26:00 · Hard
