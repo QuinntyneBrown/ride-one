@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.61 · Dubai Marina
+
+The shared test checked the 20:00 boundary in both modes. Matching the 5 course files for dubai against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.60 · Diwali, Marine Drive
 
 The shared test checked the 25:05 boundary in both modes. Matching the 5 course files for diwali against Ride before release kept the scenery check independent of the clock test.
