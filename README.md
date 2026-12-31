@@ -9,9 +9,9 @@
 ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
 
-**Choose a course and ride it once or keep going.** Connect a smart bike, then search Courses by name, route or place. Filter by difficulty, duration and climbing. Sort by recent rides, name, time, distance or elevation. The gallery renders a few rows at a time and retains your place when you return from the preview.
+**Choose from 193 courses and ride once or keep going.** Connect a smart bike, then search Courses by name, route or place. Filter by difficulty, duration and climbing. Sort by recent rides, name, time, distance or elevation. The gallery renders a few rows at a time and retains your place when you return from the preview.
 
-**Class** follows one complete resistance plan. **Laps** repeats at the line until you choose Finish. The 20-minute Intervals to the Beat video remains available from the gallery. Follow [the course rollout](docs/issues/003-all-courses.md) for release status.
+**Class** follows one complete resistance plan. **Laps** repeats at the line until you choose Finish. The 20-minute Intervals to the Beat video remains available from the gallery. See [all 193 courses](docs/issues/003-all-courses.md) for their original distances and durations.
 
 On any course, open **Sound → Manage music** to add YouTube links, rename, reorder or remove videos and save the playlist on this device. Choose **YouTube video** or **YouTube audio** and pick a saved video. It repeats until you change it or end the ride. YouTube playback requires a connection.
 

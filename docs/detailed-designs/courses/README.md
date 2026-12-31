@@ -393,3 +393,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Monte Zoncolan](../../mocks/pages/courses/zoncolan.html) · The Ovaro road · 30:00 · Hard
 
 - [Yosemite Valley](../../mocks/pages/courses/yosemite.html) · Northside Drive · 30:00 · Hard
+
+- [Winterlude, Ottawa](../../mocks/pages/courses/winterlude.html) · The Rideau Canal · 40:00 · Hard

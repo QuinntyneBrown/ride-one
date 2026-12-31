@@ -1,6 +1,6 @@
 # 003 — All courses, Class and Laps
 
-**Status:** Open · **Type:** Epic · **Journey:** J44 · **Effort:** 195 days
+**Status:** Completed · **Type:** Epic · **Journey:** J44 · **Effort:** 195 days
 
 ## Goal
 
@@ -200,4 +200,4 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [193 — Wicklow Gap in Class and Laps](193-wicklow-gap.md)
 - [x] [194 — Monte Zoncolan in Class and Laps](194-monte-zoncolan.md)
 - [x] [195 — Yosemite Valley in Class and Laps](195-yosemite-valley.md)
-- [ ] [196 — Winterlude, Ottawa in Class and Laps](196-winterlude-ottawa.md)
+- [x] [196 — Winterlude, Ottawa in Class and Laps](196-winterlude-ottawa.md)

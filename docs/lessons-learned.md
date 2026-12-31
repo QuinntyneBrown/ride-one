@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.193 · Winterlude, Ottawa
+
+The shared test checked the 40:00 boundary in both modes. Matching the 7 course files for winterlude against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.192 · Yosemite Valley
 
 The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for yosemite against Ride before release kept the scenery check independent of the clock test.
