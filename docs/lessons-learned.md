@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.113 · Mount Washington Auto Road
+
+The shared test checked the 30:00 boundary in both modes. Matching the 7 course files for mountwashington against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.112 · Mont Royal
 
 The shared test checked the 60:00 boundary in both modes. Matching the 5 course files for montroyal against Ride before release kept the scenery check independent of the clock test.

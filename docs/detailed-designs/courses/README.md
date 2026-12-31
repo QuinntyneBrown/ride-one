@@ -233,3 +233,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Montreal Jazz Fest](../../mocks/pages/courses/montreal.html) · Rue Sainte-Catherine · 22:03 · Easy
 
 - [Mont Royal](../../mocks/pages/courses/montroyal.html) · the Camillien-Houde climb · 60:00 · Hard
+
+- [Mount Washington Auto Road](../../mocks/pages/courses/mountwashington.html) · the Auto Road · 30:00 · Hard
