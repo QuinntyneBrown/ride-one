@@ -201,3 +201,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Kyoto Hanami](../../mocks/pages/courses/kyoto.html) · the Philosopher's Path · 25:00 · Moderate
 
 - [Chicago Lakefront Trail](../../mocks/pages/courses/lakefront.html) · the Lakefront Trail · 25:30 · Moderate
+
+- [Lake Louise](../../mocks/pages/courses/lakelouise.html) · the Lake Louise lakeshore · 20:00 · Easy
