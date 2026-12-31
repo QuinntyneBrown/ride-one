@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.191 · Monte Zoncolan
+
+The shared test checked the 30:00 boundary in both modes. Matching the 9 course files for zoncolan against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.190 · Wicklow Gap
 
 The shared test checked the 35:00 boundary in both modes. Matching the 8 course files for wicklow against Ride before release kept the scenery check independent of the clock test.
