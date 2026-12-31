@@ -105,7 +105,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [098 — Kyoto Hanami in Class and Laps](098-kyoto-hanami.md)
 - [x] [099 — Chicago Lakefront Trail in Class and Laps](099-chicago-lakefront-trail.md)
 - [x] [100 — Lake Louise in Class and Laps](100-lake-louise.md)
-- [ ] [101 — Alto de Letras in Class and Laps](101-alto-de-letras.md)
+- [x] [101 — Alto de Letras in Class and Laps](101-alto-de-letras.md)
 - [ ] [102 — Lisbon Tram Hills in Class and Laps](102-lisbon-tram-hills.md)
 - [ ] [103 — Loire Châteaux in Class and Laps](103-loire-chateaux.md)
 - [ ] [104 — Machu Picchu Road in Class and Laps](104-machu-picchu-road.md)

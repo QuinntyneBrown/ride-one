@@ -203,3 +203,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Chicago Lakefront Trail](../../mocks/pages/courses/lakefront.html) · the Lakefront Trail · 25:30 · Moderate
 
 - [Lake Louise](../../mocks/pages/courses/lakelouise.html) · the Lake Louise lakeshore · 20:00 · Easy
+
+- [Alto de Letras](../../mocks/pages/courses/letras.html) · the Alto de Letras climb · 48:30 · Hard
