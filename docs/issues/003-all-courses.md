@@ -147,7 +147,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [140 — Old Québec in Class and Laps](140-old-quebec.md)
 - [x] [141 — La Redoute in Class and Laps](141-la-redoute.md)
 - [x] [142 — Rome Colosseum Loop in Class and Laps](142-rome-colosseum-loop.md)
-- [ ] [143 — Route 66 Desert in Class and Laps](143-route-66-desert.md)
+- [x] [143 — Route 66 Desert in Class and Laps](143-route-66-desert.md)
 - [ ] [144 — Saguaro Desert in Class and Laps](144-saguaro-desert.md)
 - [ ] [145 — Rio Sambadrome in Class and Laps](145-rio-sambadrome.md)
 - [ ] [146 — Santa Monica Pier in Class and Laps](146-santa-monica-pier.md)

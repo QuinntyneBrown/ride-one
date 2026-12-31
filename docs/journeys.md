@@ -47,10 +47,10 @@ Telo Ride 1's journeys, ordered by value added to the product, scaffolding first
 | 41 | Fix a connection | When the bike is not in the list or does not answer (ADR 0051): giving up on it and letting it go, then Fix Connection's steps on a tablet or a laptop: the light, freeing the bike, restarting it, checking this device, and a report when nothing helps. | 12 | 100% |
 | 42 | Caribana Parade laps | Repeat 15-minute laps, finish at will and compare completed laps. | 3 | 100% |
 | 43 | YouTube playlist | Choose, repeat and manage music during a course ride. | 3 | 100% |
-| 44 | Courses | Choose a course and ride Class or Laps. | 195 | 72.3% |
+| 44 | Courses | Choose a course and ride Class or Laps. | 195 | 72.8% |
 | 38  | Diagnose a bike that misbehaves           | A diagnostic recording, off unless the app is opened with `?diagnose`: every byte both ways with what the app decoded, the link's events, the readouts shown, notes and screen captures, saved as files.                              | 11   | 100%       |
 
-**Total:** 373 days. **Complete:** 319 days (86%), 27 of them carried over. **To build:** 54 course releases.
+**Total:** 373 days. **Complete:** 320 days (86%), 27 of them carried over. **To build:** 53 course releases.
 Journey 37 was added by slice 30.2 and is built after journey 31, so its number is out of order.
 Journey 38 was added for L2-178 (ADR 0048). It is not a journey of the rider's: the person
 diagnosing takes it, with the app opened at `/?diagnose`.

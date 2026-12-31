@@ -287,3 +287,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [La Redoute](../../mocks/pages/courses/redoute.html) · The Redoute · 40:00 · Hard
 
 - [Rome Colosseum Loop](../../mocks/pages/courses/rome.html) · Via dei Fori Imperiali · 33:30 · Moderate
+
+- [Route 66 Desert](../../mocks/pages/courses/route66.html) · Route 66 · 20:00 · Moderate
