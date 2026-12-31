@@ -241,3 +241,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Mulholland Drive](../../mocks/pages/courses/mulholland.html) · Mulholland Drive · 40:00 · Moderate
 
 - [Mur de Huy](../../mocks/pages/courses/murdehuy.html) · Mur de Huy · 26:00 · Hard
+
+- [Napa Vineyards](../../mocks/pages/courses/napa.html) · Napa Vineyards · 20:00 · Easy

@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.117 · Napa Vineyards
+
+The shared test checked the 20:00 boundary in both modes. Matching the 9 course files for napa against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.116 · Mur de Huy
 
 The shared test checked the 26:00 boundary in both modes. Matching the 10 course files for murdehuy against Ride before release kept the scenery check independent of the clock test.
