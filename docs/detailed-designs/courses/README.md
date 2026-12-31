@@ -359,3 +359,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Col du Tourmalet](../../mocks/pages/courses/tourmalet.html) · The road to the col · 26:00 · Hard
 
 - [Trollstigen](../../mocks/pages/courses/trollstigen.html) · Trollstigen · 30:00 · Hard
+
+- [Dutch Tulip Fields](../../mocks/pages/courses/tulips.html) · The bulb fields · 25:00 · Easy

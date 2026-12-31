@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.176 · Dutch Tulip Fields
+
+The shared test checked the 25:00 boundary in both modes. Matching the 9 course files for tulips against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.175 · Trollstigen
 
 The shared test checked the 30:00 boundary in both modes. Matching the 13 course files for trollstigen against Ride before release kept the scenery check independent of the clock test.
