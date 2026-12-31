@@ -365,3 +365,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Utrecht Bike City](../../mocks/pages/courses/utrecht.html) · The canal wharves · 60:00 · Moderate
 
 - [Valais Ski Stations](../../mocks/pages/courses/valais.html) · The station road · 30:00 · Moderate
+
+- [Valparaíso Stairways](../../mocks/pages/courses/valparaiso.html) · The hillside stairways · 60:00 · Hard
