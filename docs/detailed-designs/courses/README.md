@@ -375,3 +375,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Lee Valley Velodrome](../../mocks/pages/courses/velodrome.html) · The boards · 20:00 · Hard
 
 - [Venice Beach Boardwalk](../../mocks/pages/courses/venice.html) · Ocean Front Walk · 17:00 · Hard
+
+- [Mont Ventoux](../../mocks/pages/courses/ventoux.html) · Chalet Reynard · 20:00 · Brutal
