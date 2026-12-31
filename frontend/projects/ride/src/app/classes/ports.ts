@@ -6344,4 +6344,31 @@ export const PORTS: readonly Port[] = [
       ],
     }),
   },
+  {
+    world: 'tremola',
+    name: 'Tremola, Gotthard Pass',
+    routeName: 'The Tremola',
+    place: 'Ticino, Switzerland',
+    distanceKm: 10.875,
+    climbingM: 654,
+    rating: 'Hard',
+    id: 'tremola-gotthard-pass',
+    thumbnail: 'maps/tremola-gotthard-pass.jpg',
+    still: {
+      url: 'maps/tremola-gotthard-pass-photo.jpg',
+      alt: 'Tremola, Gotthard Pass · Ticino, Switzerland',
+    },
+    duration: 1800,
+    plan: () => ({
+      segments: [
+        { kind: 'warm-up', duration: 180, level: 13, cadenceAim: 90 },
+        { kind: 'work', duration: 300, level: 19, cadenceAim: 55 },
+        { kind: 'recover', duration: 180, level: 13, cadenceAim: 90 },
+        { kind: 'work', duration: 300, level: 19, cadenceAim: 55 },
+        { kind: 'recover', duration: 180, level: 13, cadenceAim: 90 },
+        { kind: 'work', duration: 300, level: 19, cadenceAim: 55 },
+        { kind: 'cool-down', duration: 360, level: 13, cadenceAim: 90 },
+      ],
+    }),
+  },
 ];

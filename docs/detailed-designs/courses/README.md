@@ -353,3 +353,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Times Square New Year's Eve](../../mocks/pages/courses/timessquare.html) · Broadway · 20:00 · Moderate
 
 - [Toronto Waterfront Trail](../../mocks/pages/courses/toronto.html) · Queens Quay · 30:00 · Moderate
+
+- [Tremola, Gotthard Pass](../../mocks/pages/courses/tremola.html) · The Tremola · 30:00 · Hard

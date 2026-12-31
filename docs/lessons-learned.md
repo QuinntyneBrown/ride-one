@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 44.173 · Tremola, Gotthard Pass
+
+The shared test checked the 30:00 boundary in both modes. Matching the 13 course files for tremola against Ride before release kept the scenery check independent of the clock test.
+
 ### 44.172 · Toronto Waterfront Trail
 
 The shared test checked the 30:00 boundary in both modes. Matching the 12 course files for toronto against Ride before release kept the scenery check independent of the clock test.
