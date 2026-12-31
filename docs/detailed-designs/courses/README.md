@@ -325,3 +325,5 @@ On production builds, stage the ported files outside the app before building. Co
 - [Stelvio Pass](../../mocks/pages/courses/stelvio.html) · Passo dello Stelvio · 20:00 · Brutal
 
 - [Mongolian Steppe](../../mocks/pages/courses/steppe.html) · The steppe track · 45:00 · Moderate
+
+- [St. Patrick's Day, Dublin](../../mocks/pages/courses/stpatricks.html) · O’Connell Street · 30:01 · Moderate

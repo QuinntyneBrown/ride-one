@@ -166,7 +166,7 @@ Select any Ride course and ride once or indefinitely with the Ride 1 cyclist. Re
 - [x] [159 — Great St Bernard Pass in Class and Laps](159-great-st-bernard-pass.md)
 - [x] [160 — Stelvio Pass in Class and Laps](160-stelvio-pass.md)
 - [x] [161 — Mongolian Steppe in Class and Laps](161-mongolian-steppe.md)
-- [ ] [162 — St. Patrick's Day, Dublin in Class and Laps](162-st-patricks-day-dublin.md)
+- [x] [162 — St. Patrick's Day, Dublin in Class and Laps](162-st-patricks-day-dublin.md)
 - [ ] [163 — Strade Bianche in Class and Laps](163-strade-bianche.md)
 - [ ] [164 — Strasbourg Christmas Market in Class and Laps](164-strasbourg-christmas-market.md)
 - [ ] [165 — Suburban Sunrise in Class and Laps](165-suburban-sunrise.md)
