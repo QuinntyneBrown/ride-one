@@ -63,8 +63,8 @@ function expectFits(layout: RideLayout, window: { width: number; height: number 
   expect(layout.panel.y + layout.panel.height).toBeCloseTo(window.height - PAD, 0);
   // The video is never squeezed to a strip: 8 rem at least.
   expect(layout.box.height).toBeGreaterThanOrEqual(128);
-  // One row of four (L2-089 AC5).
-  expect(layout.cells).toHaveLength(4);
+  // One row of five (L2-089 AC5).
+  expect(layout.cells).toHaveLength(5);
   expect(new Set(layout.cells.map((cell) => Math.round(cell.y))).size).toBe(1);
 }
 
@@ -253,7 +253,7 @@ test.describe('Class Ride as designed: the bike panel', () => {
     }
   });
 
-  test('the bike panel is two columns on a phone and one row of four from md (L2-089 AC5)', async ({
+  test('the bike panel is two columns on a phone and one row of five from md (L2-089 AC5)', async ({
     page,
     bluetooth,
     api,
@@ -263,13 +263,15 @@ test.describe('Class Ride as designed: the bike panel', () => {
 
     await page.setViewportSize({ width: 767, height: 1024 });
     let { cells, panel } = await ride.layout();
-    // The segment card and the stepper span the panel; Power and Cadence share a row between them.
-    expect(cells).toHaveLength(4);
+    // The segment card, Heart rate and the stepper span the panel; Power and Cadence share a row between them.
+    expect(cells).toHaveLength(5);
     expect(cells[0].width).toBeCloseTo(panel.width, 0);
     expect(cells[3].width).toBeCloseTo(panel.width, 0);
+    expect(cells[4].width).toBeCloseTo(panel.width, 0);
     expect(cells[1].y).toBe(cells[2].y);
     expect(cells[1].y).toBeGreaterThan(cells[0].y);
     expect(cells[3].y).toBeGreaterThan(cells[1].y);
+    expect(cells[4].y).toBeGreaterThan(cells[3].y);
 
     await page.setViewportSize({ width: 768, height: 1024 });
     ({ cells, panel } = await ride.layout());
@@ -277,7 +279,7 @@ test.describe('Class Ride as designed: the bike panel', () => {
     expect(new Set(cells.map((cell) => Math.round(cell.height))).size).toBe(1);
     const xs = cells.map((cell) => cell.x);
     expect(xs).toEqual([...xs].sort((a, b) => a - b));
-    const last = cells[3];
+    const last = cells[4];
     expect(last.x + last.width).toBeCloseTo(panel.x + panel.width, 0);
   });
 });

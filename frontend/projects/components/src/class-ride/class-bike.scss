@@ -9,6 +9,19 @@
   gap: var(--space-3);
 
   @media (min-width: 48rem) {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    // Five cells are narrow here: the segment keeps room for its countdown and the numbers go one size down.
+    --class-bike-number: var(--font-size-4xl);
+    --class-bike-pad: var(--space-3);
+
+    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr)) auto;
+  }
+
+  @media (min-width: 64rem) {
+    --class-bike-number: var(--font-size-5xl);
+    --class-bike-pad: var(--space-4);
+
+    gap: var(--space-3);
+    grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)) auto;
   }
 }

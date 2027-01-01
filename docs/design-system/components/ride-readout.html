@@ -103,7 +103,8 @@
       <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don't</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
     </header>
 <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
-<p>The bike panel (<code>.class-bike</code>) is the foot of Class Ride. It holds four cells: the <a href="plan-chart.html">segment</a> being ridden, <b>Power</b>, <b>Cadence</b> and the <a href="number-stepper.html">resistance stepper</a>. Power and cadence are what the bike reports, once a second; the hint under each says how the rider is doing against the plan.</p>
+<p>The bike panel (<code>.class-bike</code>) is the foot of Class Ride. It holds five cells: the <a href="plan-chart.html">segment</a> being ridden, <b>Power</b>, <b>Cadence</b>, <b>Heart rate</b> and the <a href="number-stepper.html">resistance stepper</a>. Power and cadence are what the bike reports, once a second; the hint under each says how the rider is doing against the plan.</p>
+<p>Heart rate comes from a smart band the rider may connect (<code>.class-heart</code>). With no band the cell holds its one action, “Connect band”; connected, it holds the number and “Disconnect band”. See it <a href="../../mocks/pages/class-ride/heart-rate.html">connected</a>, <a href="../../mocks/pages/class-ride/heart-rate-connecting.html">connecting</a>, <a href="../../mocks/pages/class-ride/heart-rate-reconnecting.html">reconnecting</a> and <a href="../../mocks/pages/class-ride/heart-rate-failed.html">failed</a>.</p>
 <p>Use a cell (<code>.class-stat</code>) only for a number the bike reports during a ride. A number that describes a finished ride is a <a href="stat.html">stat</a>.</p>
 </section>
 
@@ -128,16 +129,20 @@
 <div class="class-stat__value"><span class="class-stat__number">91</span><span class="class-stat__unit">rpm</span></div>
 <div class="class-stat__hint">Aim 90</div>
 </div>
-<div class="class-resist class-stat--wide">
+<div class="class-heart class-stat--wide">
+          <div class="class-heart__label">Heart rate</div>
+          <button class="class-heart__action" type="button">Connect band</button>
+        </div>
+        <div class="class-resist class-stat--wide">
 <button aria-label="Lower resistance" class="class-resist__btn" type="button"><svg aria-hidden="true" class="icon icon--lg" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 <div aria-label="Resistance 13 of 32" class="class-resist__value"><div class="class-resist__level">13</div><div class="class-resist__of">of 32</div></div>
 <button aria-label="Raise resistance" class="class-resist__btn" type="button"><svg aria-hidden="true" class="icon icon--lg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
 </div>
 </div></div></figure>
 <ol class="ds-anatomy__list">
-<li><div><b>Panel</b><small>A grid with 12px gaps: two columns below 768px (segment and stepper span both), four from 768px (1.2fr, 1fr, 1fr, auto).</small></div></li>
+<li><div><b>Panel</b><small>A grid with 12px gaps: two columns below 768px (segment, heart rate and stepper span both), five from 768px (1.8fr, 1fr, 1fr, 1fr, auto, with 8px gaps and 36px numbers) and from 1024px (1.2fr, 1fr, 1fr, 1fr, auto).</small></div></li>
 <li><div><b>Cell</b><small><code>--color-panel</code>, 12px radius, 12 × 16px padding.</small></div></li>
-<li><div><b>Label</b><small>12px, muted: “Power”, “Cadence”.</small></div></li>
+<li><div><b>Label</b><small>12px, muted: “Power”, “Cadence”, “Heart rate”.</small></div></li>
 <li><div><b>Number and unit</b><small>The display face with tabular numerals, 48px; the unit 14px and faint, on the number’s baseline.</small></div></li>
 <li><div><b>Hint</b><small>12px under the number: “On target”, “Aim 90”, or how far off (“-39 W”).</small></div></li>
 </ol>
@@ -186,7 +191,7 @@
 </section>
 
 <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
-<ul><li><b>Below 768px:</b> two columns; the segment and the stepper each take a full row, Power and Cadence share one.</li><li><b>From 768px:</b> one row of four. In a landscape window the panel keeps its height and the video’s box takes the rest.</li></ul>
+<ul><li><b>Below 768px:</b> two columns; the segment, Heart rate and the stepper each take a full row, Power and Cadence share one.</li><li><b>From 768px:</b> one row of five. In a landscape window the panel keeps its height and the video’s box takes the rest.</li></ul>
 </section>
 
 <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>

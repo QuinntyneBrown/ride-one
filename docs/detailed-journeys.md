@@ -184,3 +184,11 @@ Frame timing and preparation of the first bloom for journey 37.7 are 100% implem
 1. Choose Class or Laps. The remembered selection survives connecting a bike.
 2. Ride through each finish line on the original plan with continuous sound and the solo cyclist.
 3. Finish at will, check session totals and return to the separate lap record.
+
+## 45. Heart rate
+
+**Effort** 2 days. **% complete** 100%.
+
+1. Press Connect band on Class Ride and pick the band in the browser's list.
+2. See heart rate beside power and cadence, through the band's own drops.
+3. Disconnect the band, or ride on without one.

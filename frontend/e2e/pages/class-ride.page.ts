@@ -24,7 +24,7 @@ export interface RideLayout {
   readonly header: DrawnBox;
   /** The video's box, which the course takes in Ibiza (L2-087 AC6). */
   readonly box: DrawnBox;
-  /** The bike panel and its four cells, in the order they are drawn. */
+  /** The bike panel and its five cells, in the order they are drawn. */
   readonly panel: DrawnBox;
   readonly cells: readonly DrawnBox[];
 }
@@ -125,6 +125,16 @@ export class ClassRidePage {
   readonly levelOf: Locator;
   readonly cadence: Locator;
   readonly cadenceHint: Locator;
+  /** The Heart rate tile (L2-196): its number and hint, and the one button each state has. */
+  readonly heartRate: Locator;
+  readonly heartRateNumber: Locator;
+  readonly heartRateHint: Locator;
+  readonly connectBand: Locator;
+  readonly cancelBand: Locator;
+  readonly retryBand: Locator;
+  readonly disconnectBand: Locator;
+  /** The notice under the bike panel when the band did not answer. */
+  readonly bandNotice: Locator;
   readonly resistance: Locator;
   readonly level: Locator;
   readonly raise: Locator;
@@ -228,6 +238,14 @@ export class ClassRidePage {
     this.levelOf = page.locator('.class-resist__of');
     this.cadence = stat('Cadence').locator('.class-stat__number');
     this.cadenceHint = stat('Cadence').locator('.class-stat__hint');
+    this.heartRate = page.locator('.class-heart');
+    this.heartRateNumber = this.heartRate.locator('.class-heart__number');
+    this.heartRateHint = this.heartRate.locator('.class-heart__hint');
+    this.connectBand = page.getByRole('button', { name: 'Connect band', exact: true });
+    this.cancelBand = page.getByRole('button', { name: 'Connecting… Cancel' });
+    this.retryBand = this.heartRate.getByRole('button', { name: 'Try again' });
+    this.disconnectBand = page.getByRole('button', { name: 'Disconnect band' });
+    this.bandNotice = page.getByRole('status').filter({ hasText: 'Your band didn’t answer' });
     this.resistance = page.locator('.class-resist__value');
     this.level = page.locator('.class-resist__level');
     this.raise = page.getByRole('button', { name: 'Raise resistance' });
@@ -324,7 +342,9 @@ export class ClassRidePage {
       box: await drawn(this.box),
       panel: await drawn(this.panel),
       cells: await Promise.all(
-        (await this.panel.locator('.class-segment, .class-stat, .class-resist').all()).map(drawn),
+        (
+          await this.panel.locator('.class-segment, .class-stat, .class-heart, .class-resist').all()
+        ).map(drawn),
       ),
     };
   }

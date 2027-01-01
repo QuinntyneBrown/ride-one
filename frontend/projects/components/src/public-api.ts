@@ -25,6 +25,7 @@ export { TheClassBike } from './the-class/the-class-bike';
 export { RideWith } from './ride-with/ride-with';
 export { ScreenHeader } from './screen-header/screen-header';
 export { ClassBike } from './class-ride/class-bike';
+export { ClassHeart } from './class-ride/class-heart';
 export { ClassHeader } from './class-ride/class-header';
 export { ClassLost } from './class-ride/class-lost';
 export { ClassInset } from './class-ride/class-inset';

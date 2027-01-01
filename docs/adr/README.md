@@ -57,3 +57,4 @@
 | [0053](0053-caribana-parade-laps.md) | Caribana Parade laps alongside Class | Accepted |
 | [0054](0054-youtube-playlist.md) | Local YouTube playlist for courses | Accepted |
 - [0055. Courses for Class and Laps](0055-courses.md)
+- [0056. Heart rate from a smart band](0056-heart-rate-from-a-smart-band.md)

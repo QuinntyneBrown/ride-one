@@ -1,0 +1,39 @@
+<div class="class-heart">
+  <div class="class-heart__label">Heart rate</div>
+  @switch (state()) {
+    @case ('off') {
+      <button class="class-heart__action" type="button" (click)="connect.emit()">
+        Connect band
+      </button>
+    }
+    @case ('connecting') {
+      <button class="class-heart__action" type="button" (click)="disconnect.emit()">
+        <span>Connecting…</span> <span class="class-heart__cancel">Cancel</span>
+      </button>
+    }
+    @case ('failed') {
+      <button class="class-heart__action" type="button" (click)="connect.emit()">Try again</button>
+    }
+    @default {
+      <div class="class-heart__value">
+        <span class="class-heart__number">{{ value() }}</span><span class="class-heart__unit"
+          >bpm</span
+        >
+      </div>
+      @if (state() === 'reconnecting') {
+        <div class="class-heart__hint">Reconnecting…</div>
+      }
+      <button
+        class="class-heart__off"
+        type="button"
+        aria-label="Disconnect band"
+        (click)="disconnect.emit()"
+      >
+        <svg class="class-heart__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    }
+  }
+</div>

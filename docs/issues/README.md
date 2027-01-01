@@ -224,3 +224,4 @@ Use the same number in the first heading and keep the metadata on one line.
   - [194 — Monte Zoncolan in Class and Laps](194-monte-zoncolan.md)
   - [195 — Yosemite Valley in Class and Laps](195-yosemite-valley.md)
   - [196 — Winterlude, Ottawa in Class and Laps](196-winterlude-ottawa.md)
+- [198 — Heart rate from a smart band](198-heart-rate-from-a-smart-band.md)

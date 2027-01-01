@@ -195,7 +195,8 @@
         "L2-182",
         "L2-183",
         "L2-185",
-        "L2-186"
+        "L2-186",
+        "L2-196"
       ],
       "states": [
         "playlist",
@@ -232,6 +233,10 @@
         "rolling-on-ibiza",
         "finish-by-hand",
         "rolling-on-by-hand",
+        "heart-rate",
+        "heart-rate-connecting",
+        "heart-rate-reconnecting",
+        "heart-rate-failed",
         "recording"
       ],
       "not_applicable": {

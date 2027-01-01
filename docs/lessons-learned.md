@@ -284,6 +284,10 @@ The same step updates **% complete** in [`detailed-journeys.md`](detailed-journe
 
 ## Log
 
+### 45 · Heart rate
+
+Drawing five cells in the mock first showed the segment countdown clipped from 768 to 900 px before any component was written. Capture the narrowest row when adding to the bike panel. Serving the two builds with serve-dist.mjs on E2E_PORT and the port after it lets the specs reuse them, which took a focused run from over two minutes to under 30 seconds. Run the specs from one background job and rebuild only when it has finished. On Windows the specs that draw a course starve in software rendering: launch Chromium with `--enable-gpu --use-angle=d3d11`, and keep the computer out of standby.
+
 ### 44.193 · Winterlude, Ottawa
 
 The shared test checked the 40:00 boundary in both modes. Matching the 7 course files for winterlude against Ride before release kept the scenery check independent of the clock test.

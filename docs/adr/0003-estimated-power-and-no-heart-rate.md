@@ -1,6 +1,6 @@
 # 0003. Estimated power, and no heart-rate sensor
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0056](0056-heart-rate-from-a-smart-band.md) (a smart band gives heart rate on Class Ride)
 - **Date:** 2026-11-15
 
 ## Context

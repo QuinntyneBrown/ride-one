@@ -6,6 +6,7 @@ import {
   inject,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HEART_RATE_BAND } from '@telo/api';
 import {
   Button,
   ClassBike,
@@ -13,6 +14,7 @@ import {
   ClassRollout,
   ClassCourse,
   ClassHeader,
+  ClassHeart,
   ClassInset,
   FinishBanner,
   ClassIntensity,
@@ -48,6 +50,7 @@ import { CourseSceneHost } from './course-scene-host';
     FinishBanner,
     ClassRollout,
     ClassHeader,
+    ClassHeart,
     ClassInset,
     ClassIntensity,
     ClassLost,
@@ -67,6 +70,8 @@ import { CourseSceneHost } from './course-scene-host';
 })
 export default class ClassRidePage {
   protected readonly store = inject(ClassRideStore);
+  /** The rider's smart band, apart from the ride: nothing in it waits for a heart rate (L2-196 AC10). */
+  protected readonly band = inject(HEART_RATE_BAND);
   /** The selected course and loading still. */
   protected readonly course = this.store.course;
 

@@ -1,0 +1,136 @@
+// Block class-heart (docs/design-system/assets/components.css, Class Ride): one line on a phone, a cell of the bike
+// panel's row from md. Its buttons are 48 px, mid-ride targets.
+:host {
+  display: block;
+  grid-column: span 2;
+  min-width: 0;
+
+  @media (min-width: 48rem) {
+    grid-column: span 1;
+  }
+}
+
+.class-heart {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--color-panel);
+  padding: var(--space-3) var(--class-bike-pad, var(--space-4));
+
+  @media (min-width: 48rem) {
+    display: block;
+    min-height: 0;
+  }
+}
+
+.class-heart__label {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  color: var(--color-muted);
+}
+
+.class-heart__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-left: auto;
+
+  @media (min-width: 48rem) {
+    margin-left: 0;
+  }
+}
+
+.class-heart__number {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  font-feature-settings: 'tnum' 1;
+  font-size: var(--class-bike-number, var(--font-size-5xl));
+  line-height: var(--line-height-none);
+}
+
+.class-heart__unit {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-faint);
+}
+
+.class-heart__hint {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  color: var(--color-warn-fg);
+
+  @media (min-width: 48rem) {
+    margin-top: var(--space-1);
+  }
+}
+
+.class-heart__action {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-width: 8rem;
+  min-height: var(--target-ride);
+  border-radius: var(--radius-lg);
+  background: var(--color-raised);
+  padding-inline: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  color: var(--color-fg);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-line);
+  }
+
+  @media (min-width: 48rem) {
+    width: 100%;
+    min-width: 0;
+    margin-top: var(--space-1);
+  }
+}
+
+.class-heart__cancel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-muted);
+}
+
+.class-heart__off {
+  display: grid;
+  place-items: center;
+  width: var(--target-ride);
+  height: var(--target-ride);
+  margin-right: calc(-1 * var(--space-3));
+  border-radius: var(--radius-lg);
+  color: var(--color-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-fg);
+  }
+
+  @media (min-width: 48rem) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-right: 0;
+  }
+}
+
+.class-heart__icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

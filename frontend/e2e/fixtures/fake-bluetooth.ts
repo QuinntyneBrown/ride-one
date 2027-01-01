@@ -15,6 +15,8 @@ export interface FakeBike {
    * does not list has none. Only a diagnostic recording reads them (L2-178 AC6).
    */
   properties?: Record<string, string[]>;
+  /** A smart band (L2-196), which the chooser lists, drops and switches off apart from the bike. */
+  band?: boolean;
 }
 
 /** Telo Ride 1's record of the remembered bike, as it lies in the browser's storage. */
@@ -30,7 +32,12 @@ export interface RecordedWrite {
 
 /** The options the page passed to `requestDevice`, as JSON (numbers stay numbers, UUIDs strings). */
 export interface RecordedRequest {
-  filters: { services?: (string | number)[]; namePrefix?: string }[];
+  filters: {
+    services?: (string | number)[];
+    namePrefix?: string;
+    name?: string;
+    manufacturerData?: { companyIdentifier: number }[];
+  }[];
   optionalServices?: (string | number)[];
 }
 
@@ -112,6 +119,28 @@ export class FakeBluetooth {
     await this.page.evaluate((offered) => Object.assign(window, { __fakeBike: offered }), bike);
   }
 
+  /** Offers `band` to a `requestDevice` that asks for the band's service, on the current page (L2-196). */
+  async offerBand(band: FakeBike): Promise<void> {
+    await this.page.evaluate((offered) => Object.assign(window, { __fakeBand: offered }), {
+      ...band,
+      band: true,
+    });
+  }
+
+  /** The band hangs up, and the bike does not. */
+  async dropBand(): Promise<void> {
+    await this.page.evaluate(() =>
+      (
+        window as unknown as { __fakeBluetooth: { drop(band: boolean): void } }
+      ).__fakeBluetooth.drop(true),
+    );
+  }
+
+  /** The band is out of reach, or back: every connection attempt to it fails until then. */
+  async bandInReach(on: boolean): Promise<void> {
+    await this.page.evaluate((value) => Object.assign(window, { __fakeBandOn: value }), on);
+  }
+
   /**
    * A bike this browser paired earlier, so its rider is a returning one: Telo Ride 1's record of it (`telo-ride.bike`
    * in localStorage, the identifier and the name) and the permission `getDevices()` returns it by, so the app opens on
@@ -167,6 +196,15 @@ export class FakeBluetooth {
   held(): Promise<boolean> {
     return this.page.evaluate(() =>
       (window as unknown as { __fakeBluetooth: { held(): boolean } }).__fakeBluetooth.held(),
+    );
+  }
+
+  /** Whether the page still holds a GATT connection to a band. */
+  holdsBand(): Promise<boolean> {
+    return this.page.evaluate(() =>
+      (
+        window as unknown as { __fakeBluetooth: { heldBand(): boolean } }
+      ).__fakeBluetooth.heldBand(),
     );
   }
 
@@ -316,6 +354,7 @@ function installInPage(): void {
     values?: Record<string, number[]>;
     id?: string;
     properties?: Record<string, string[]>;
+    band?: boolean;
   }
   const report = (window as unknown as { __fakeBluetoothReport(r: unknown): Promise<void> })
     .__fakeBluetoothReport;
@@ -345,7 +384,9 @@ function installInPage(): void {
     ).join(' ');
 
   const subscriptions = new Map<string, EventTarget[]>();
-  const devices: { device: EventTarget; server: { connected: boolean } }[] = [];
+  const devices: { bike: Bike; device: EventTarget; server: { connected: boolean } }[] = [];
+  const bandOn = (): boolean =>
+    (window as unknown as { __fakeBandOn?: boolean }).__fakeBandOn !== false;
   /** The devices the page watches for advertisements, each until its signal aborts. */
   const watching = new Set<EventTarget>();
   const bikeOn = (): boolean =>
@@ -412,7 +453,7 @@ function installInPage(): void {
       connected: false,
       device: null as unknown,
       connect: async () => {
-        if (!bikeOn())
+        if (bike.band ? !bandOn() : !bikeOn())
           throw new DOMException('Bluetooth Device is no longer in range.', 'NetworkError');
         server.connected = true;
         return gatt;
@@ -442,7 +483,7 @@ function installInPage(): void {
       'device',
     );
     server.device = d;
-    devices.push({ device: d, server });
+    devices.push({ bike, device: d, server });
     return d;
   };
 
@@ -466,6 +507,11 @@ function installInPage(): void {
           );
         if (mode === 'fail')
           throw new DOMException('Bluetooth adapter not available.', 'NotSupportedError');
+        const band = (window as unknown as { __fakeBand?: Bike }).__fakeBand;
+        const asked = (options as { filters?: { services?: unknown[] }[] }).filters ?? [];
+        const services = asked.flatMap((filter) => filter.services ?? []);
+        if (band && Object.keys(band.services).some((service) => services.includes(service)))
+          return device(band);
         const bike = offered();
         return bike ? device(bike) : refuse('requestDevice');
       },
@@ -483,10 +529,15 @@ function installInPage(): void {
   Object.assign(window, {
     __fakeBluetooth: {
       advertise,
-      held: () => devices.some(({ server }) => server.connected),
-      drop: () => {
-        subscriptions.clear();
-        for (const { device, server } of devices.filter(({ server }) => server.connected)) {
+      held: () => devices.some(({ bike, server }) => !bike.band && server.connected),
+      heldBand: () => devices.some(({ bike, server }) => bike.band && server.connected),
+      drop: (band = false) => {
+        const dropped = devices.filter(
+          ({ bike, server }) => server.connected && (bike.band ?? false) === band,
+        );
+        for (const { bike } of dropped)
+          for (const uuid of Object.values(bike.services).flat()) subscriptions.delete(uuid);
+        for (const { device, server } of dropped) {
           server.connected = false;
           device.dispatchEvent(new Event('gattserverdisconnected'));
         }

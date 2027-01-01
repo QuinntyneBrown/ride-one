@@ -34,6 +34,12 @@ The prototype's flow: a **new** rider opens on Connect Bike and lands on The Cla
 draws The Class at 11" tablet landscape (1194 × 834), desktop (1440 × 900), tablet portrait
 (834 × 1194) and phone (390 × 844); the mocks follow it.
 
+**Heart rate** is an addition: the design has none (L2-196, ADR 0056). Every Class Ride mock draws the
+tile with no band, and it is drawn [connecting](pages/class-ride/heart-rate-connecting.html),
+[connected](pages/class-ride/heart-rate.html),
+[reconnecting](pages/class-ride/heart-rate-reconnecting.html) and
+[failed](pages/class-ride/heart-rate-failed.html).
+
 ## The shape of a ride
 
 The thread *Ride 1 Class Flow* redrew the prototype so that a ride runs like a race against nobody:

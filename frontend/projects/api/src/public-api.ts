@@ -1,5 +1,6 @@
 export type { BikeStatusTone, BikeStatusView, BleState } from './bike/bike-status';
 export { BIKE_TABS, type BikeHolder, type BikeTabs } from './bike/bike-tabs';
+export { HEART_RATE_BAND, type BandState, type HeartRateBand } from './band/heart-rate-band';
 export { BikeConnectionError, type BikeConnectionErrorCode } from './bike/bike-connection-error';
 export {
   BIKE_CONNECTION,

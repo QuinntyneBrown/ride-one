@@ -1,4 +1,6 @@
 export { SIMULATED_BIKE, SimulatedBikeConnection } from './bluetooth/simulated-bike-connection';
+export { SimulatedHeartRateBand } from './bluetooth/simulated-heart-rate-band';
+export { WebBluetoothHeartRateBand } from './bluetooth/web-bluetooth-heart-rate-band';
 export { BroadcastBikeTabs } from './bluetooth/broadcast-bike-tabs';
 export { bikeStatus } from './bluetooth/bike-status';
 export { type BikeIdentity, bikeIdentity } from './bluetooth/bike-identity';

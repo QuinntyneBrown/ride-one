@@ -194,6 +194,12 @@
               [value]="store.cadence().value"
               [hint]="store.cadence().hint"
             />
+            <wz-class-heart
+              [state]="band.state()"
+              [bpm]="band.bpm()"
+              (connect)="band.connect()"
+              (disconnect)="band.disconnect()"
+            />
             <wz-class-resist
               [level]="store.level()"
               [disabled]="store.stepperOff()"
@@ -201,6 +207,12 @@
               (raise)="store.raise()"
             />
           </wz-class-bike>
+        }
+        @if (band.state() === 'failed') {
+          <wz-inline-message class="class-ride__notice" tone="warn" role="status"
+            >Your band didn’t answer. Disconnect it from the FitPro2 phone app, then try
+            again.</wz-inline-message
+          >
         }
         @if (store.byHand()) {
           <!-- The bike gives no control of its resistance: the rider sets it (class-ride/by-hand, L2-014 AC3). -->

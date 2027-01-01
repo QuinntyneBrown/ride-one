@@ -1060,18 +1060,40 @@ textarea.input { height: auto; min-height: var(--space-28); padding-block: var(-
 
 /* The bike, under the video */
 .class-bike { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-@media (min-width: 48rem) { .class-bike { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; } }
-.class-stat { border-radius: var(--radius-xl); background: var(--color-panel); padding: var(--space-3) var(--space-4); }
+/* Between md and lg five cells are narrow: the segment keeps room for its countdown and the numbers go one size down */
+@media (min-width: 48rem) { .class-bike { --class-bike-number: var(--font-size-4xl); --class-bike-pad: var(--space-3); gap: var(--space-2); grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr)) auto; } }
+@media (min-width: 64rem) { .class-bike { --class-bike-number: var(--font-size-5xl); --class-bike-pad: var(--space-4); gap: var(--space-3); grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)) auto; } }
+.class-stat { border-radius: var(--radius-xl); background: var(--color-panel); padding: var(--space-3) var(--class-bike-pad, var(--space-4)); }
 .class-stat--wide { grid-column: span 2; }
 @media (min-width: 48rem) { .class-stat--wide { grid-column: span 1; } }
 .class-stat__label { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--color-muted); }
 .class-stat__value { display: flex; align-items: baseline; gap: var(--space-1); }
-.class-stat__number { font-family: var(--font-family-display); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-display); font-feature-settings: 'tnum' 1; font-size: var(--font-size-5xl); line-height: var(--line-height-none); }
+.class-stat__number { font-family: var(--font-family-display); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-display); font-feature-settings: 'tnum' 1; font-size: var(--class-bike-number, var(--font-size-5xl)); line-height: var(--line-height-none); }
 .class-stat__unit { font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--color-faint); }
 .class-stat__hint { margin-top: var(--space-1); font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--color-muted); }
 .class-stat__hint--on { font-weight: var(--font-weight-medium); color: var(--color-volt-fg); }
 .class-stat__hint--under { font-weight: var(--font-weight-medium); color: var(--color-warn-fg); }
 .class-stat__hint--over { font-weight: var(--font-weight-medium); }
+
+/* Heart rate from a smart band (L2-196): one line on a phone, a cell of the row from md */
+.class-heart { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 4.5rem; border-radius: var(--radius-xl); background: var(--color-panel); padding: var(--space-3) var(--class-bike-pad, var(--space-4)); }
+.class-heart__label { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--color-muted); }
+.class-heart__value { display: flex; align-items: baseline; gap: var(--space-1); margin-left: auto; }
+.class-heart__number { font-family: var(--font-family-display); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-display); font-feature-settings: 'tnum' 1; font-size: var(--class-bike-number, var(--font-size-5xl)); line-height: var(--line-height-none); }
+.class-heart__unit { font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--color-faint); }
+.class-heart__hint { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--color-warn-fg); }
+.class-heart__action { display: grid; place-content: center; justify-items: center; min-width: 8rem; min-height: var(--target-ride); border-radius: var(--radius-lg); background: var(--color-raised); padding-inline: var(--space-2); font-size: var(--font-size-sm); line-height: var(--line-height-xs); font-weight: var(--font-weight-semibold); text-align: center; color: var(--color-fg); }
+.class-heart__action:hover { background: var(--color-line); }
+.class-heart__cancel { font-size: var(--font-size-xs); font-weight: var(--font-weight-normal); color: var(--color-muted); }
+.class-heart__off { display: grid; place-items: center; width: var(--target-ride); height: var(--target-ride); margin-right: calc(-1 * var(--space-3)); border-radius: var(--radius-lg); color: var(--color-muted); }
+.class-heart__off:hover { color: var(--color-fg); }
+@media (min-width: 48rem) {
+  .class-heart { display: block; min-height: 0; }
+  .class-heart__value { margin-left: 0; }
+  .class-heart__hint { margin-top: var(--space-1); }
+  .class-heart__action { width: 100%; min-width: 0; margin-top: var(--space-1); }
+  .class-heart__off { position: absolute; top: 0; right: 0; margin-right: 0; }
+}
 
 /* Segment: kind + countdown, progress, plan */
 .class-segment__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }

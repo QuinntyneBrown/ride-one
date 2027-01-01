@@ -13,7 +13,8 @@ Telo Ride 1 pairs a smart bike and rides the courses from Telo Ride with the Rid
 4. **Class Ride**: a countdown ("3, 2, 1, Go!"), then the video in sync, or the course drawn as
    the rider rides, while the class's plan sets target resistance; the rider just pedals. An
    intensity control from 0 to 10, like a volume control, makes every interval from then on
-   harder or easier (5 is the class as it is). On every course the rider chooses the sound: one track,
+   harder or easier (5 is the class as it is). A rider who wears a smart band can connect it from
+   the Heart rate tile and see their heart rate; a ride never needs one (ADR 0056). On every course the rider chooses the sound: one track,
    *Beautiful Boom Bap* (Music_Unlimited, Pixabay), the marketing film's music, self-hosted; no
    music; a YouTube video in the course's top-right corner from a device-local playlist or the class video
    in time with the ride, or that video's audio alone (ADRs 0050 and 0054). Sound opens Manage music
@@ -119,7 +120,8 @@ Use the words the specs use in code, docs and UI; no synonyms. The bike's report
 "resistance", the requested one "target resistance"; the Bluetooth link state is `ble`. The
 screens are Connect Bike, Courses, The Class, Ibiza Flyover, Class Ride and Class Done; the ride's setting from 0 to 10 is
 its "intensity", and what plays on a course its "sound"; a ride's result
-is its "output" in kJ, and the class's hard intervals are its "efforts". The course seen from
+is its "output" in kJ, and the class's hard intervals are its "efforts". The smart band is the "band", and what it
+reports is "heart rate" in bpm. The course seen from
 above is the "flyover", the three seconds before the clock starts the "countdown", the banner
 at the class finish the "finish banner", and the seconds after it the "roll-out".
 

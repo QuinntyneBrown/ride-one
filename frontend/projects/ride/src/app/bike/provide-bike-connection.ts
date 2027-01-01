@@ -1,10 +1,18 @@
 import type { Provider } from '@angular/core';
-import { APP_LOGGER, BIKE_CONNECTION, BLUETOOTH_SUPPORT, REMEMBERED_BIKE, TICKER } from '@telo/api';
+import {
+  APP_LOGGER,
+  BIKE_CONNECTION,
+  BLUETOOTH_SUPPORT,
+  HEART_RATE_BAND,
+  REMEMBERED_BIKE,
+  TICKER,
+} from '@telo/api';
 import {
   ConsoleAppLogger,
   RememberedBikeStore,
   SecondTicker,
   WebBluetoothBikeConnection,
+  WebBluetoothHeartRateBand,
   WebBluetoothSupport,
 } from '@telo/domain';
 import { SIMULATOR_ENABLED, simulatedBike } from './simulated-bike.provider';
@@ -27,6 +35,8 @@ export function provideBikeConnection(search: string = location.search): Provide
       : [
           { provide: BIKE_CONNECTION, useClass: WebBluetoothBikeConnection },
           { provide: BLUETOOTH_SUPPORT, useClass: WebBluetoothSupport },
+          // The rider's smart band, a second link that lasts from one ride to the next (L2-196 AC9).
+          { provide: HEART_RATE_BAND, useClass: WebBluetoothHeartRateBand },
         ]),
   ];
 }
