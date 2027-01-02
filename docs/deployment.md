@@ -114,7 +114,7 @@ Then, in Chrome or Edge:
   is what to send someone whose bike misbehaves.
 
 If an answer differs from the comment beside it, the host reads the file differently from the
-spec server (`frontend/scripts/serve-dist.mjs`, which follows `globalHeaders`, `routes`,
+spec server (`frontend/scripts/static-host.mjs`, which follows `globalHeaders`, `routes`,
 `mimeTypes` and `navigationFallback` only): correct the file, and the spec server with it.
 
 ## Serve a production build locally
@@ -124,6 +124,25 @@ cd frontend
 npm run build
 node scripts/serve-dist.mjs 4300          # http://localhost:4300, as staticwebapp.config.json says
 ```
+
+## Install at https://ride.local
+
+On a Windows computer where Tutti is installed, run from `frontend/` (PowerShell 7 is needed):
+
+| Command | Purpose |
+|---------|---------|
+| `npm run deploy:local` | Build the last commit and install or update it. Uncommitted changes are never deployed. Add `-- -Force` to deploy the same commit again. |
+| `npm run remove:local` | Take it off this computer. |
+
+Everything is in `%LOCALAPPDATA%\Telo Ride 1`. Windows asks for an administrator once, to change the hosts file.
+
+- **The build:** `wwwroot`, with the commit in `version.txt`. It holds every course, as `stage-courses.mjs` is not run.
+- **The name:** a line in the hosts file points `ride.local` at `127.0.0.3`, which is only this computer.
+- **The certificate:** `tls\ride.local.pem`, signed by Tutti's local authority, which this computer already trusts.
+- **The server:** the scheduled task `Telo Ride 1` runs `serve-local.mjs` from sign-in. It answers as
+  `staticwebapp.config.json` says and redirects `http` to `https`. Tutti's gateway is not changed.
+
+The browser keeps a rider's bike and rides for each address, so those of another address do not appear here.
 
 ## Course storage
 

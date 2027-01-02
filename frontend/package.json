@@ -8,6 +8,8 @@
     "issues": "node ../tools/issues-viewer/server.mjs",
     "start": "ng serve ride",
     "build": "ng build ride",
+    "deploy:local": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-local.ps1",
+    "remove:local": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-local.ps1 -Remove",
     "bundle:size": "node scripts/bundle-size.mjs",
     "watch": "ng build ride --watch --configuration development",
     "test": "ng test ride --watch=false",
